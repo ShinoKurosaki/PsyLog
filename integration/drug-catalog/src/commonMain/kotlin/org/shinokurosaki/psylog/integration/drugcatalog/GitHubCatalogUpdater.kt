@@ -3,6 +3,7 @@ package org.shinokurosaki.psylog.integration.drugcatalog
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.shinokurosaki.psylog.core.domain.repository.DrugCatalogRepository
+import org.shinokurosaki.psylog.core.domain.repository.PkProfileRepository
 
 const val DEFAULT_GITHUB_CATALOG_PATH =
     "app/shared/src/commonMain/resources/catalog/bundled_catalog.json"
@@ -77,6 +78,7 @@ sealed interface CatalogUpdateResult {
 class GitHubCatalogUpdater(
     private val importer: DrugCatalogJsonImporter,
     private val repository: DrugCatalogRepository,
+    private val pkProfileRepository: PkProfileRepository? = null,
     private val fetcher: RemoteTextFetcher = createDefaultRemoteTextFetcher(),
 ) {
     private val json = Json {
@@ -124,7 +126,12 @@ class GitHubCatalogUpdater(
         val matchingBatches = repository.getImportBatches()
             .filter { it.sourceName == sourceName }
 
-        if (!force && matchingBatches.isNotEmpty()) {
+        val expectedPkCount = parsed.items.sumOf { it.pkProfiles.size }.toLong()
+        val missingPkProfiles = pkProfileRepository != null &&
+            expectedPkCount > 0L &&
+            pkProfileRepository.countCatalogProfiles() < expectedPkCount
+
+        if (!force && !missingPkProfiles && matchingBatches.isNotEmpty()) {
             val latestBatch = matchingBatches.maxWithOrNull { a, b ->
                 val verCmp = compareVersions(a.sourceVersion, b.sourceVersion)
                 if (verCmp != 0) verCmp else a.importedAt.epochMillis.compareTo(b.importedAt.epochMillis)

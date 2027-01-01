@@ -7,6 +7,7 @@ import org.shinokurosaki.psylog.core.domain.model.PkParameterProfile
 
 interface PkProfileRepository {
     suspend fun getCatalogProfiles(catalogDrugId: EntityId): List<PkParameterProfile>
+    suspend fun countCatalogProfiles(): Long
     suspend fun upsertCatalogProfile(profile: PkParameterProfile)
     suspend fun deleteCatalogProfile(id: EntityId)
 

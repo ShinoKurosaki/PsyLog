@@ -301,6 +301,9 @@ SELECT * FROM drug_pk_profile
 WHERE drug_id = ?
 ORDER BY route ASC;
 
+countAllDrugPkProfiles:
+SELECT COUNT(*) FROM drug_pk_profile;
+
 selectPkProfileById:
 SELECT * FROM drug_pk_profile
 WHERE id = ?;

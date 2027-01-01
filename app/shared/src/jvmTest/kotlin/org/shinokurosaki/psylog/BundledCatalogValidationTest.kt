@@ -2,8 +2,13 @@ package org.shinokurosaki.psylog
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
+import org.shinokurosaki.psylog.core.common.EntityId
+import org.shinokurosaki.psylog.core.common.RecordedTime
 import org.shinokurosaki.psylog.core.data.PsyLogDataContainer
 import org.shinokurosaki.psylog.core.database.JvmDatabaseDriverFactory
+import org.shinokurosaki.psylog.core.domain.model.AdministrationRoute
+import org.shinokurosaki.psylog.core.domain.model.MedicationInstance
+import org.shinokurosaki.psylog.core.domain.model.MedicationStatus
 import org.shinokurosaki.psylog.engine.pk.PkDoseEvent
 import org.shinokurosaki.psylog.engine.pk.PkEngine
 import org.shinokurosaki.psylog.engine.pk.PkPatientCovariates
@@ -67,6 +72,105 @@ class BundledCatalogValidationTest {
         assertEquals(2, thirdReport.importedCount)
         assertEquals(2, container.drugCatalogRepository.getAll().size, "CAS dedup must prevent duplicate drugs")
         assertEquals(2, container.drugCatalogRepository.getImportBatches().size)
+    }
+
+    @Test
+    fun bundledCatalogAutoHealsMissingFormulationsAndResolvesDistinctCurves(): Unit = runBlocking {
+        val raw = loadBundledCatalogResource()
+        assertNotNull(raw)
+        val pkg = json.decodeFromString(CatalogImportPackage.serializer(), raw)
+        if (pkg.items.isEmpty()) return@runBlocking
+
+        val container = PsyLogDataContainer(JvmDatabaseDriverFactory.inMemory())
+        val importer = DrugCatalogJsonImporter(container.drugCatalogRepository, container.pkProfileRepository)
+        val loader = BundledCatalogSeedLoader(
+            importer = importer,
+            repository = container.drugCatalogRepository,
+            pkProfileRepository = container.pkProfileRepository,
+        )
+
+        val expectedPkTotal = pkg.items.sumOf { it.pkProfiles.size }.toLong()
+        assertNotNull(loader.loadBundledJsonIfNewer(raw))
+        assertEquals(expectedPkTotal, container.pkProfileRepository.countCatalogProfiles())
+
+        // Simulate a v0.1.0/v0.1.1 DB missing a second formulation on a multi-formulation drug
+        val multiDrug = container.drugCatalogRepository.getAll().firstOrNull { d ->
+            container.pkProfileRepository.getCatalogProfiles(d.id).count { it.route == AdministrationRoute.ORAL } >= 2
+        }
+        if (multiDrug != null) {
+            val profilesBefore = container.pkProfileRepository.getCatalogProfiles(multiDrug.id)
+                .filter { it.route == AdministrationRoute.ORAL }
+            container.pkProfileRepository.deleteCatalogProfile(profilesBefore.last().id)
+            assertTrue(container.pkProfileRepository.countCatalogProfiles() < expectedPkTotal)
+
+            // Same sourceVersion must auto-heal and restore the missing formulation!
+            val healed = loader.loadBundledJsonIfNewer(raw)
+            assertNotNull(healed, "Seed loader must auto-heal when catalog PK profiles are missing")
+            assertEquals(expectedPkTotal, container.pkProfileRepository.countCatalogProfiles())
+
+            // Verify two MedicationInstances with different formulations resolve distinct PK profiles & Tmax
+            val restoredProfiles = container.pkProfileRepository.getCatalogProfiles(multiDrug.id)
+                .filter { it.route == AdministrationRoute.ORAL }
+            assertTrue(restoredProfiles.size >= 2)
+            val p1 = restoredProfiles[0]
+            val p2 = restoredProfiles[1]
+            val now = RecordedTime.now()
+            val med1 = MedicationInstance(
+                id = EntityId.random(),
+                catalogDrugId = multiDrug.id,
+                displayName = "${multiDrug.displayName}（${p1.formulation}）",
+                ingredientSnapshot = multiDrug.genericName,
+                strengthSnapshot = null,
+                dosageForm = p1.formulation,
+                createdAt = now,
+                status = MedicationStatus.ACTIVE,
+            )
+            val med2 = MedicationInstance(
+                id = EntityId.random(),
+                catalogDrugId = multiDrug.id,
+                displayName = "${multiDrug.displayName}（${p2.formulation}）",
+                ingredientSnapshot = multiDrug.genericName,
+                strengthSnapshot = null,
+                dosageForm = p2.formulation,
+                createdAt = now,
+                status = MedicationStatus.ACTIVE,
+            )
+            container.medicationRepository.insert(med1)
+            container.medicationRepository.insert(med2)
+
+            val r1 = container.pkProfileRepository.resolveEffectiveProfile(med1.id, multiDrug.id, AdministrationRoute.ORAL, med1.dosageForm)
+            val r2 = container.pkProfileRepository.resolveEffectiveProfile(med2.id, multiDrug.id, AdministrationRoute.ORAL, med2.dosageForm)
+            assertNotNull(r1)
+            assertNotNull(r2)
+            assertTrue(r1.id != r2.id, "Distinct formulations must resolve to distinct PK profiles")
+
+            val sim1 = PkEngine.simulate(
+                PkSimulationRequest(
+                    profile = r1,
+                    doses = listOf(PkDoseEvent(0.0, 100.0, AdministrationRoute.ORAL)),
+                    covariates = PkPatientCovariates(70.0),
+                    startHours = 0.0,
+                    endHours = 24.0,
+                    sampleCount = 80,
+                    monteCarloSamples = 20,
+                )
+            )
+            val sim2 = PkEngine.simulate(
+                PkSimulationRequest(
+                    profile = r2,
+                    doses = listOf(PkDoseEvent(0.0, 100.0, AdministrationRoute.ORAL)),
+                    covariates = PkPatientCovariates(70.0),
+                    startHours = 0.0,
+                    endHours = 24.0,
+                    sampleCount = 80,
+                    monteCarloSamples = 20,
+                )
+            )
+            assertTrue(
+                sim1.metrics.tmaxHours != sim2.metrics.tmaxHours || sim1.metrics.cmax != sim2.metrics.cmax,
+                "Distinct formulations must produce distinct PK curves",
+            )
+        }
     }
 
     private suspend fun validateCatalogPackage(rawJson: String, allowEmptyItems: Boolean) {

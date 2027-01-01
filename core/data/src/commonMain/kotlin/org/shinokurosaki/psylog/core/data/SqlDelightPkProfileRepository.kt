@@ -35,6 +35,10 @@ class SqlDelightPkProfileRepository(
             catalogQueries.selectPkProfilesByDrug(catalogDrugId.value).executeAsList().map { it.toDomain() }
         }
 
+    override suspend fun countCatalogProfiles(): Long = withContext(dispatcher) {
+        catalogQueries.countAllDrugPkProfiles().executeAsOne()
+    }
+
     override suspend fun upsertCatalogProfile(profile: PkParameterProfile): Unit = withContext(dispatcher) {
         val drugId = requireNotNull(profile.catalogDrugId) {
             "catalogDrugId is required when saving a catalog PK profile"
@@ -284,13 +288,11 @@ class SqlDelightPkProfileRepository(
             .executeAsList()
             .filter { it.route == route.name }
         if (userProfiles.isNotEmpty()) {
-            val matchedUser = if (targetForm != null) {
-                userProfiles.firstOrNull { normalizeFormulation(it.formulation) == targetForm }
-                    ?: userProfiles.firstOrNull { normalizeFormulation(it.formulation) == null }
-                    ?: userProfiles.first()
-            } else {
-                userProfiles.first()
-            }
+            val matchedUser = pickBestFormulationMatch(
+                candidates = userProfiles,
+                targetForm = targetForm,
+                formulationOf = { it.formulation },
+            )
             return@withContext matchedUser.toDomain()
         }
 
@@ -300,17 +302,54 @@ class SqlDelightPkProfileRepository(
                 .executeAsList()
                 .filter { it.route == route.name }
             if (catalogProfiles.isNotEmpty()) {
-                val matchedCatalog = if (targetForm != null) {
-                    catalogProfiles.firstOrNull { normalizeFormulation(it.formulation) == targetForm }
-                        ?: catalogProfiles.firstOrNull { normalizeFormulation(it.formulation) == null }
-                        ?: catalogProfiles.first()
-                } else {
-                    catalogProfiles.first()
-                }
+                val matchedCatalog = pickBestFormulationMatch(
+                    candidates = catalogProfiles,
+                    targetForm = targetForm,
+                    formulationOf = { it.formulation },
+                )
                 return@withContext matchedCatalog.toDomain()
             }
         }
         null
+    }
+
+    private fun <T> pickBestFormulationMatch(
+        candidates: List<T>,
+        targetForm: String?,
+        formulationOf: (T) -> String?,
+    ): T {
+        if (candidates.size == 1 || targetForm == null) return candidates.first()
+
+        // 1. Exact normalized match
+        candidates.firstOrNull { normalizeFormulation(formulationOf(it)) == targetForm }?.let { return it }
+
+        // 2. Substring containment match
+        candidates.firstOrNull { c ->
+            val f = normalizeFormulation(formulationOf(c)) ?: return@firstOrNull false
+            f.contains(targetForm) || targetForm.contains(f)
+        }?.let { return it }
+
+        // 3. Pharmacokinetic release-class keyword match (XL/24h vs SR/12h vs ER/XR vs IR vs LAI)
+        val targetClass = classifyReleaseType(targetForm)
+        if (targetClass != null) {
+            candidates.firstOrNull { c ->
+                val f = normalizeFormulation(formulationOf(c)) ?: return@firstOrNull false
+                classifyReleaseType(f) == targetClass
+            }?.let { return it }
+        }
+
+        // 4. Generic (null formulation) fallback, then first candidate
+        return candidates.firstOrNull { normalizeFormulation(formulationOf(it)) == null } ?: candidates.first()
+    }
+
+    private fun classifyReleaseType(normalized: String): String? = when {
+        normalized.contains("xl") || normalized.contains("24") || normalized.contains("控释") -> "XL"
+        normalized.contains("sr") || normalized.contains("12") -> "SR"
+        normalized.contains("lai") || normalized.contains("油剂") || normalized.contains("长效") -> "LAI"
+        normalized.contains("xr") || normalized.contains("er") || normalized.contains("cr") || normalized.contains("缓释") -> "ER"
+        normalized.contains("dr") || normalized.contains("肠溶") -> "DR"
+        normalized.contains("ir") || normalized.contains("速释") || normalized.contains("普通") || normalized.contains("口崩") -> "IR"
+        else -> null
     }
 
     private fun normalizeFormulation(raw: String?): String? =

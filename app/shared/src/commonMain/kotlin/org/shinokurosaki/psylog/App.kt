@@ -155,7 +155,11 @@ fun App(
         }
         val githubUpdater = remember(dataContainer, importer) {
             if (dataContainer != null && importer != null) {
-                GitHubCatalogUpdater(importer = importer, repository = dataContainer.drugCatalogRepository)
+                GitHubCatalogUpdater(
+                    importer = importer,
+                    repository = dataContainer.drugCatalogRepository,
+                    pkProfileRepository = dataContainer.pkProfileRepository,
+                )
             } else {
                 null
             }
@@ -305,6 +309,7 @@ fun App(
                 val seedLoader = BundledCatalogSeedLoader(
                     importer = importer,
                     repository = dataContainer.drugCatalogRepository,
+                    pkProfileRepository = dataContainer.pkProfileRepository,
                 )
                 seedLoader.loadBundledJsonIfNewer(loadBundledCatalogResource())
             }

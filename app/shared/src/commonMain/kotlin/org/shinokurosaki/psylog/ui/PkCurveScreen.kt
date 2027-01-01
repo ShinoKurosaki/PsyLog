@@ -631,8 +631,13 @@ fun PkCurveScreen(
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                     )
+                                    val subParts = listOfNotNull(
+                                        series.profile.formulation?.takeIf { !series.medication.displayName.contains(it) },
+                                        "峰值 ${fmtNum(series.peakInWindow)} $displayUnit",
+                                        displayBadge,
+                                    ).joinToString(" · ")
                                     Text(
-                                        text = "峰值 ${fmtNum(series.peakInWindow)} $displayUnit · $displayBadge",
+                                        text = subParts,
                                         style = MaterialTheme.typography.bodySmall,
                                         color = c.inkTertiary,
                                         maxLines = 1,

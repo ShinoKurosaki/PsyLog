@@ -348,7 +348,8 @@ class DrugCatalogJsonImporter(
  */
 class BundledCatalogSeedLoader(
     private val importer: DrugCatalogJsonImporter,
-    private val repository: DrugCatalogRepository? = null
+    private val repository: DrugCatalogRepository? = null,
+    private val pkProfileRepository: PkProfileRepository? = null,
 ) {
     private val json = Json {
         ignoreUnknownKeys = true
@@ -362,8 +363,10 @@ class BundledCatalogSeedLoader(
     }
 
     /**
-     * Imports the bundled catalog only when it contains items and has not yet been imported
-     * with the same (sourceName, sourceVersion, itemCount). Safe to run on every app launch.
+     * Imports the bundled catalog when it contains items and either:
+     * 1. Has not yet been imported with the same `(sourceName, sourceVersion, itemCount)`, OR
+     * 2. Local `drug_pk_profile` count is smaller than the bundled package's PK profile count
+     *    (auto-heals multi-formulation profiles lost in earlier versions).
      */
     suspend fun loadBundledJsonIfNewer(jsonContent: String?): CatalogImportReport? {
         val payload = jsonContent?.trim() ?: return null
@@ -376,8 +379,13 @@ class BundledCatalogSeedLoader(
         val sourceName = parsed.sourceName.trim().ifEmpty { "manual-json" }
         val sourceVersion = parsed.sourceVersion?.trim()?.ifEmpty { null }
         val expectedCount = parsed.items.size
+        val expectedPkCount = parsed.items.sumOf { it.pkProfiles.size }.toLong()
 
-        if (repository != null) {
+        val missingPkProfiles = pkProfileRepository != null &&
+            expectedPkCount > 0L &&
+            pkProfileRepository.countCatalogProfiles() < expectedPkCount
+
+        if (repository != null && !missingPkProfiles) {
             val alreadyImported = repository.getImportBatches().any { batch ->
                 batch.sourceName == sourceName &&
                     batch.sourceVersion == sourceVersion &&

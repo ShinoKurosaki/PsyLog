@@ -676,25 +676,50 @@ private fun formatMedicationTitle(med: MedicationInstance?): String {
     }
 }
 
+private data class FormulationChoice(
+    val value: String,
+    val displayLabel: String,
+    val route: AdministrationRoute?,
+)
+
 private fun extractFormulationChoices(
     drug: CatalogDrug,
     profiles: List<PkParameterProfile>,
-): List<Pair<String, AdministrationRoute?>> {
+): List<FormulationChoice> {
     val seen = mutableSetOf<String>()
-    val result = mutableListOf<Pair<String, AdministrationRoute?>>()
-    profiles.forEach { p ->
-        val form = p.formulation?.trim()?.takeIf { it.isNotEmpty() } ?: return@forEach
-        if (seen.add(form.lowercase())) {
-            result += form to p.route
+    val result = mutableListOf<FormulationChoice>()
+
+    // Prefer actual PK profiles so every pill corresponds to a real pharmacokinetic release profile.
+    if (profiles.isNotEmpty()) {
+        val showPkHint = profiles.size > 1
+        profiles.forEach { p ->
+            val form = p.formulation?.trim()?.takeIf { it.isNotEmpty() } ?: p.route.zhLabel()
+            if (seen.add("${p.route.name}|${form.lowercase()}")) {
+                val hint = if (showPkHint) {
+                    val tmax = p.nca.tmaxHours?.let { "Tmax ${fmtNum(it)}h" }
+                    val hl = p.nca.halfLifeHours?.let { "t½ ${fmtNum(it)}h" }
+                    listOfNotNull(tmax, hl).joinToString(" · ").takeIf { it.isNotEmpty() }
+                } else {
+                    null
+                }
+                val label = if (hint != null) "$form · $hint" else form
+                result += FormulationChoice(value = form, displayLabel = label, route = p.route)
+            }
         }
+        return result
     }
-    drug.dosageForm
+
+    // Fallback when catalog drug has no PK profiles yet: strip parenthetical salt/CAS metadata before splitting.
+    val cleaned = drug.dosageForm
+        ?.replace(Regex("（[^）]*）"), "")
+        ?.replace(Regex("\\([^)]*\\)"), "")
+    cleaned
         ?.split("/", "、", ",", "，", "|")
         ?.map { it.trim() }
         ?.filter { it.isNotEmpty() }
         ?.forEach { form ->
             if (seen.add(form.lowercase())) {
-                result += form to null
+                result += FormulationChoice(value = form, displayLabel = form, route = null)
             }
         }
     return result
@@ -753,8 +778,8 @@ private fun DoseComposerPlate(
             val choices = extractFormulationChoices(selectedCatalog, loaded)
             if (choices.isNotEmpty()) {
                 val first = choices.first()
-                formulationText = first.first
-                first.second?.let { route = it }
+                formulationText = first.value
+                first.route?.let { route = it }
             } else {
                 formulationText = selectedCatalog.dosageForm.orEmpty()
                 loaded.firstOrNull()?.route?.let { route = it }
@@ -854,19 +879,27 @@ private fun DoseComposerPlate(
 
             if (selectedCatalog != null) {
                 if (formulationChoices.isNotEmpty()) {
-                    Text("片剂种类 / 剂型", style = MaterialTheme.typography.labelMedium, color = c.inkSecondary)
+                    Text(
+                        text = if (formulationChoices.size > 1) {
+                            "片剂种类 / 剂型（含 ${formulationChoices.size} 组独立 PK 曲线）"
+                        } else {
+                            "片剂种类 / 剂型"
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        color = c.inkSecondary,
+                    )
                     Row(
                         modifier = Modifier.horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        formulationChoices.forEach { (formLabel, formRoute) ->
-                            val isChosen = formulationText.trim().equals(formLabel, ignoreCase = true)
+                        formulationChoices.forEach { choice ->
+                            val isChosen = formulationText.trim().equals(choice.value, ignoreCase = true)
                             QuietPill(
-                                text = formLabel,
+                                text = choice.displayLabel,
                                 highlighted = isChosen,
                                 onClick = {
-                                    formulationText = formLabel
-                                    formRoute?.let { route = it }
+                                    formulationText = choice.value
+                                    choice.route?.let { route = it }
                                 },
                             )
                         }
