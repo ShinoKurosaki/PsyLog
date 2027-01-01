@@ -3,9 +3,9 @@
   "sourceVersion": "0.1.0",
   "items": [
   {
-  "sourceName": "psylog-common-psychotropics-catalog",
-  "sourceVersion": "1.0.0",
-  "items": [
+    "sourceName": "psylog-common-psychotropics-catalog",
+    "sourceVersion": "1.0.0",
+    "items": [
     {
       "id": "catalog-sertraline",
       "displayName": "舍曲林",
