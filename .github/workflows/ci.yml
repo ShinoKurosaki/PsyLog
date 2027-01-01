@@ -23,17 +23,18 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run all JVM unit & catalog validation tests
-        run: >
-          ./gradlew
-          :core:common:jvmTest
-          :core:security:jvmTest
-          :core:database:jvmTest
-          :core:data:jvmTest
-          :engine:pk-engine:jvmTest
-          :engine:report-engine:jvmTest
-          :integration:drug-catalog:jvmTest
-          :integration:import-export:jvmTest
-          :integration:backup:jvmTest
-          :app:shared:jvmTest
-          :app:desktopApp:compileKotlin
-          --console=plain
+        run: |
+          chmod +x gradlew
+          ./gradlew \
+            :core:common:jvmTest \
+            :core:security:jvmTest \
+            :core:database:jvmTest \
+            :core:data:jvmTest \
+            :engine:pk-engine:jvmTest \
+            :engine:report-engine:jvmTest \
+            :integration:drug-catalog:jvmTest \
+            :integration:import-export:jvmTest \
+            :integration:backup:jvmTest \
+            :app:shared:jvmTest \
+            :app:desktopApp:compileKotlin \
+            --console=plain
