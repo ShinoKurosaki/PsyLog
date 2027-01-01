@@ -42,9 +42,13 @@ fun QuietPkProfileEditor(
     catalogDrugId: EntityId? = null,
     medicationInstanceId: EntityId? = null,
     initial: PkParameterProfile?,
+    defaultFormulation: String? = null,
     onSave: (PkParameterProfile) -> Unit,
 ) {
     val c = QLColors
+    var formulation by remember(initial, route, defaultFormulation) {
+        mutableStateOf(initial?.formulation ?: defaultFormulation.orEmpty())
+    }
     var halfLife by remember(initial, route) { mutableStateOf(initial?.nca?.halfLifeHours?.toString().orEmpty()) }
     var tmax by remember(initial, route) { mutableStateOf(initial?.nca?.tmaxHours?.toString().orEmpty()) }
     var refDose by remember(initial, route) { mutableStateOf(initial?.nca?.referenceDoseMg?.toString().orEmpty()) }
@@ -73,6 +77,12 @@ fun QuietPkProfileEditor(
                 )
             }
         }
+
+        QuietTextField(
+            value = formulation,
+            onValueChange = { formulation = it },
+            label = "片剂种类 / 剂型（可选，如 速释片 / 缓释片 / 肠溶片）",
+        )
 
         Text("说明书 NCA 参数", style = MaterialTheme.typography.labelMedium, color = c.inkSecondary)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -113,7 +123,11 @@ fun QuietPkProfileEditor(
                 } else {
                     null
                 }
-                val preserveId = initial != null && initial.source == source && initial.route == route
+                val normalizedForm = formulation.trim().ifBlank { null }
+                val preserveId = initial != null &&
+                    initial.source == source &&
+                    initial.route == route &&
+                    initial.formulation?.trim()?.lowercase() == normalizedForm?.lowercase()
                 onSave(
                     PkParameterProfile(
                         id = if (preserveId) initial.id else EntityId.random(),
@@ -121,6 +135,7 @@ fun QuietPkProfileEditor(
                         catalogDrugId = if (source == PkParameterSource.CATALOG_BUNDLED) catalogDrugId else null,
                         medicationInstanceId = if (source == PkParameterSource.USER_CUSTOM) medicationInstanceId else null,
                         route = route,
+                        formulation = normalizedForm,
                         compartment = PkCompartmentParams(
                             v1Liters = v1.toDoubleOrNull(),
                             clLitersPerHour = cl.toDoubleOrNull(),

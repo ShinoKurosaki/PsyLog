@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,6 +32,7 @@ import org.shinokurosaki.psylog.core.common.RecordedTime
 import org.shinokurosaki.psylog.core.common.toLocalParts
 import org.shinokurosaki.psylog.core.domain.model.AdministrationRoute
 import org.shinokurosaki.psylog.core.domain.model.AuditEvent
+import org.shinokurosaki.psylog.core.domain.model.CatalogDrug
 import org.shinokurosaki.psylog.core.domain.model.DoseRecord
 import org.shinokurosaki.psylog.core.domain.model.DoseRecordStatus
 import org.shinokurosaki.psylog.core.domain.model.EffectRecord
@@ -42,6 +44,7 @@ import org.shinokurosaki.psylog.core.domain.model.MedicationStatus
 import org.shinokurosaki.psylog.core.domain.model.ObservedEffectCategory
 import org.shinokurosaki.psylog.core.domain.model.PkCurveSnapshot
 import org.shinokurosaki.psylog.core.domain.model.PkObservation
+import org.shinokurosaki.psylog.core.domain.model.PkParameterProfile
 import org.shinokurosaki.psylog.core.domain.model.PlanRevision
 import org.shinokurosaki.psylog.core.domain.model.PlanStatus
 import org.shinokurosaki.psylog.ui.theme.QLColors
@@ -93,6 +96,7 @@ private data class TimelineRowModel(
 @Composable
 fun RecordHubScreen(
     medications: List<MedicationInstance>,
+    catalogDrugs: List<CatalogDrug>,
     plans: List<MedicationPlan>,
     doseRecords: List<DoseRecord>,
     pkObservations: List<PkObservation>,
@@ -102,6 +106,7 @@ fun RecordHubScreen(
     recentAudits: List<AuditEvent>,
     enabled: Boolean,
     bottomPadding: PaddingValues,
+    onLoadCatalogPkProfiles: suspend (EntityId) -> List<PkParameterProfile>,
     onAddDose: (
         medication: MedicationInstance,
         planId: EntityId?,
@@ -112,7 +117,18 @@ fun RecordHubScreen(
         status: DoseRecordStatus,
         notes: String,
     ) -> Unit,
+    onAddDoseFromCatalog: (
+        catalogDrug: CatalogDrug,
+        formulation: String?,
+        amountRaw: String,
+        unit: String,
+        route: AdministrationRoute,
+        takenAt: RecordedTime,
+        status: DoseRecordStatus,
+        notes: String,
+    ) -> Unit,
     onCorrectDose: (DoseRecord, String, String, String, () -> Unit) -> Unit,
+    onDeleteDose: (EntityId) -> Unit,
     onCreatePlan: (MedicationInstance, String, String, AdministrationRoute, String, String) -> Unit,
     onRevisePlan: (MedicationPlan, PlanStatus, String, String, AdministrationRoute, String, String, () -> Unit) -> Unit,
     onLoadPlanRevisions: suspend (EntityId) -> List<PlanRevision>,
@@ -141,7 +157,8 @@ fun RecordHubScreen(
     ) {
         val all = buildList {
             doseRecords.forEach { d ->
-                val medName = medById[d.medicationInstanceId]?.displayName ?: "药物"
+                val med = medById[d.medicationInstanceId]
+                val medName = formatMedicationTitle(med)
                 add(
                     TimelineRowModel(
                         key = "d-${d.id.value}",
@@ -151,6 +168,7 @@ fun RecordHubScreen(
                         value = "${d.actualDose.value.raw} ${d.actualDose.unit}",
                         isRose = d.status == DoseRecordStatus.CORRECTED || d.status == DoseRecordStatus.NOT_TAKEN,
                         detail = listOfNotNull(d.status.zhLabel(), d.notes).joinToString(" · "),
+                        deleteId = d.id,
                     )
                 )
             }
@@ -261,7 +279,7 @@ fun RecordHubScreen(
                     QuietPrimaryButton(
                         text = if (composer == RecordComposerMode.DOSE) "收起" else "记一次用药",
                         onClick = {
-                            if (medications.isEmpty()) {
+                            if (medications.isEmpty() && catalogDrugs.isEmpty()) {
                                 onNavigateToLibrary()
                             } else {
                                 composer = if (composer == RecordComposerMode.DOSE) RecordComposerMode.NONE else RecordComposerMode.DOSE
@@ -293,9 +311,15 @@ fun RecordHubScreen(
                 when (composer) {
                     RecordComposerMode.DOSE -> DoseComposerPlate(
                         medications = medications,
+                        catalogDrugs = catalogDrugs,
                         plans = plans,
-                        onSubmit = { med, planId, amount, unit, route, takenAt, status, notes ->
+                        onLoadCatalogPkProfiles = onLoadCatalogPkProfiles,
+                        onSubmitPersonal = { med, planId, amount, unit, route, takenAt, status, notes ->
                             onAddDose(med, planId, amount, unit, route, takenAt, status, notes)
+                            composer = RecordComposerMode.NONE
+                        },
+                        onSubmitCatalog = { drug, formulation, amount, unit, route, takenAt, status, notes ->
+                            onAddDoseFromCatalog(drug, formulation, amount, unit, route, takenAt, status, notes)
                             composer = RecordComposerMode.NONE
                         },
                     )
@@ -342,11 +366,12 @@ fun RecordHubScreen(
             RecordSubTab.DOSES -> {
                 if (doseRecords.isEmpty()) {
                     item {
+                        val hasAnyDrug = medications.isNotEmpty() || catalogDrugs.isNotEmpty()
                         QuietEmptyPlate(
-                            title = if (medications.isEmpty()) "请先在药库添加个人药物" else "暂无用药记录",
-                            actionLabel = if (medications.isEmpty()) "前往药库" else "记一次用药",
+                            title = if (!hasAnyDrug) "请先在药库添加或导入药物" else "暂无用药记录",
+                            actionLabel = if (!hasAnyDrug) "前往药库" else "记一次用药",
                             onAction = {
-                                if (medications.isEmpty()) onNavigateToLibrary()
+                                if (!hasAnyDrug) onNavigateToLibrary()
                                 else composer = RecordComposerMode.DOSE
                             },
                         )
@@ -355,14 +380,15 @@ fun RecordHubScreen(
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             doseRecords.forEachIndexed { idx, record ->
-                                val medName = medById[record.medicationInstanceId]?.displayName ?: "未知药物"
+                                val med = medById[record.medicationInstanceId]
+                                val medTitle = formatMedicationTitle(med)
                                 val isCorrected = record.status == DoseRecordStatus.CORRECTED
                                 val isEditing = correctingDoseId == record.id
                                 val takenText = record.takenAt.toLocalParts().formatShortDateTime()
                                 QuietSegmentedRow(
                                     index = idx,
                                     count = doseRecords.size,
-                                    title = "$medName · ${record.route.zhLabel()}",
+                                    title = "$medTitle · ${record.route.zhLabel()}",
                                     subtitle = "$takenText · ${record.planId?.let { "按计划" } ?: "临时用药"}",
                                     value = if (isCorrected) "已修正" else "${record.actualDose.value.raw} ${record.actualDose.unit}",
                                     valueColor = if (isCorrected) c.rose else c.inkBlue,
@@ -370,13 +396,18 @@ fun RecordHubScreen(
                                         "${record.actualDose.value.raw} ${record.actualDose.unit} · ${record.status.zhLabel()} · 服药时间 $takenText",
                                         record.notes,
                                     ).joinToString("\n"),
-                                    expandedContent = if (!isCorrected) {
-                                        {
+                                    expandedContent = {
+                                        if (!isCorrected) {
                                             if (!isEditing) {
-                                                QuietTonalButton(
-                                                    text = "修正剂量",
-                                                    onClick = { correctingDoseId = record.id },
-                                                )
+                                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                    QuietTonalButton(
+                                                        text = "修正剂量",
+                                                        onClick = { correctingDoseId = record.id },
+                                                    )
+                                                    QuietDeleteButton(
+                                                        onClick = { onDeleteDose(record.id) },
+                                                    )
+                                                }
                                             } else {
                                                 var corrAmount by remember(record.id) { mutableStateOf(record.actualDose.value.raw) }
                                                 var corrUnit by remember(record.id) { mutableStateOf(record.actualDose.unit) }
@@ -402,9 +433,11 @@ fun RecordHubScreen(
                                                     )
                                                 }
                                             }
+                                        } else {
+                                            QuietDeleteButton(
+                                                onClick = { onDeleteDose(record.id) },
+                                            )
                                         }
-                                    } else {
-                                        null
                                     },
                                 )
                             }
@@ -606,8 +639,12 @@ fun RecordHubScreen(
                                         {
                                             QuietDeleteButton(
                                                 onClick = {
-                                                    if (row.filter == QuietTimelineFilter.EFFECTS) onDeleteEffect(delId)
-                                                    else onDeleteHealth(delId)
+                                                    when (row.filter) {
+                                                        QuietTimelineFilter.DOSES -> onDeleteDose(delId)
+                                                        QuietTimelineFilter.EFFECTS -> onDeleteEffect(delId)
+                                                        QuietTimelineFilter.HEALTH -> onDeleteHealth(delId)
+                                                        else -> Unit
+                                                    }
                                                 },
                                             )
                                         }
@@ -624,15 +661,68 @@ fun RecordHubScreen(
     }
 }
 
+private enum class DoseDrugSource(val label: String) {
+    PERSONAL("个人药物"),
+    CATALOG("资料目录"),
+}
+
+private fun formatMedicationTitle(med: MedicationInstance?): String {
+    if (med == null) return "未知药物"
+    val form = med.dosageForm?.trim()?.takeIf { it.isNotEmpty() }
+    return if (form != null && !med.displayName.contains(form, ignoreCase = true)) {
+        "${med.displayName}（$form）"
+    } else {
+        med.displayName
+    }
+}
+
+private fun extractFormulationChoices(
+    drug: CatalogDrug,
+    profiles: List<PkParameterProfile>,
+): List<Pair<String, AdministrationRoute?>> {
+    val seen = mutableSetOf<String>()
+    val result = mutableListOf<Pair<String, AdministrationRoute?>>()
+    profiles.forEach { p ->
+        val form = p.formulation?.trim()?.takeIf { it.isNotEmpty() } ?: return@forEach
+        if (seen.add(form.lowercase())) {
+            result += form to p.route
+        }
+    }
+    drug.dosageForm
+        ?.split("/", "、", ",", "，", "|")
+        ?.map { it.trim() }
+        ?.filter { it.isNotEmpty() }
+        ?.forEach { form ->
+            if (seen.add(form.lowercase())) {
+                result += form to null
+            }
+        }
+    return result
+}
+
 @Composable
 private fun DoseComposerPlate(
     medications: List<MedicationInstance>,
+    catalogDrugs: List<CatalogDrug>,
     plans: List<MedicationPlan>,
-    onSubmit: (MedicationInstance, EntityId?, String, String, AdministrationRoute, RecordedTime, DoseRecordStatus, String) -> Unit,
+    onLoadCatalogPkProfiles: suspend (EntityId) -> List<PkParameterProfile>,
+    onSubmitPersonal: (MedicationInstance, EntityId?, String, String, AdministrationRoute, RecordedTime, DoseRecordStatus, String) -> Unit,
+    onSubmitCatalog: (CatalogDrug, String?, String, String, AdministrationRoute, RecordedTime, DoseRecordStatus, String) -> Unit,
 ) {
     val c = QLColors
+    var drugSource by remember(medications.isEmpty(), catalogDrugs.isEmpty()) {
+        mutableStateOf(
+            if (medications.isEmpty() && catalogDrugs.isNotEmpty()) DoseDrugSource.CATALOG else DoseDrugSource.PERSONAL
+        )
+    }
     var selectedMedId by remember { mutableStateOf(medications.firstOrNull()?.id) }
     var selectedPlanId by remember { mutableStateOf<EntityId?>(null) }
+
+    var catalogQuery by remember { mutableStateOf("") }
+    var selectedCatalogId by remember { mutableStateOf(catalogDrugs.firstOrNull()?.id) }
+    var catalogProfiles by remember { mutableStateOf<List<PkParameterProfile>>(emptyList()) }
+    var formulationText by remember { mutableStateOf("") }
+
     var amount by remember { mutableStateOf("") }
     var unit by remember { mutableStateOf("mg") }
     var route by remember { mutableStateOf(AdministrationRoute.ORAL) }
@@ -641,6 +731,37 @@ private fun DoseComposerPlate(
     var notes by remember { mutableStateOf("") }
 
     val selectedMed = medications.firstOrNull { it.id == selectedMedId } ?: medications.firstOrNull()
+    val filteredCatalog = remember(catalogDrugs, catalogQuery) {
+        val q = catalogQuery.trim().lowercase()
+        if (q.isEmpty()) catalogDrugs
+        else catalogDrugs.filter { d ->
+            d.displayName.lowercase().contains(q) ||
+                d.genericName.lowercase().contains(q) ||
+                (d.casNumber?.lowercase()?.contains(q) == true) ||
+                d.aliases.any { it.alias.lowercase().contains(q) }
+        }
+    }
+    val selectedCatalog = filteredCatalog.firstOrNull { it.id == selectedCatalogId } ?: filteredCatalog.firstOrNull()
+    val formulationChoices = remember(selectedCatalog, catalogProfiles) {
+        if (selectedCatalog == null) emptyList() else extractFormulationChoices(selectedCatalog, catalogProfiles)
+    }
+
+    LaunchedEffect(selectedCatalog?.id, drugSource) {
+        if (drugSource == DoseDrugSource.CATALOG && selectedCatalog != null) {
+            val loaded = onLoadCatalogPkProfiles(selectedCatalog.id)
+            catalogProfiles = loaded
+            val choices = extractFormulationChoices(selectedCatalog, loaded)
+            if (choices.isNotEmpty()) {
+                val first = choices.first()
+                formulationText = first.first
+                first.second?.let { route = it }
+            } else {
+                formulationText = selectedCatalog.dosageForm.orEmpty()
+                loaded.firstOrNull()?.route?.let { route = it }
+            }
+        }
+    }
+
     val activePlans = remember(plans, selectedMed) {
         if (selectedMed == null) emptyList()
         else plans.filter { it.medicationInstanceId == selectedMed.id && it.status == PlanStatus.ACTIVE }
@@ -648,48 +769,117 @@ private fun DoseComposerPlate(
 
     QuietPlate {
         Text("记录用药", style = MaterialTheme.typography.titleLarge, color = c.ink)
-        Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            medications.forEach { med ->
-                QuietPill(
-                    text = med.displayName,
-                    highlighted = selectedMed?.id == med.id,
-                    onClick = {
-                        selectedMedId = med.id
-                        selectedPlanId = null
-                    },
+
+        if (catalogDrugs.isNotEmpty()) {
+            QuietConnectedButtonGroup(
+                options = DoseDrugSource.entries,
+                selected = drugSource,
+                labelOf = { it.label },
+                onSelect = { drugSource = it },
+                inPlate = true,
+            )
+        }
+
+        if (drugSource == DoseDrugSource.PERSONAL) {
+            if (medications.isEmpty()) {
+                Text("暂无个人药物，可切换到上方「资料目录」直接记录", style = MaterialTheme.typography.bodySmall, color = c.inkSecondary)
+            } else {
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    medications.forEach { med ->
+                        QuietPill(
+                            text = formatMedicationTitle(med),
+                            highlighted = selectedMed?.id == med.id,
+                            onClick = {
+                                selectedMedId = med.id
+                                selectedPlanId = null
+                            },
+                        )
+                    }
+                }
+            }
+            if (activePlans.isNotEmpty()) {
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    activePlans.forEach { p ->
+                        val rev = p.currentRevision
+                        QuietPill(
+                            text = rev?.let { "计划 ${it.plannedDose.value.raw}${it.plannedDose.unit}" } ?: "关联计划",
+                            highlighted = selectedPlanId == p.id,
+                            rose = selectedPlanId != p.id,
+                            onClick = {
+                                if (selectedPlanId == p.id) {
+                                    selectedPlanId = null
+                                } else {
+                                    selectedPlanId = p.id
+                                    if (rev != null) {
+                                        amount = rev.plannedDose.value.raw
+                                        unit = rev.plannedDose.unit
+                                        route = rev.route
+                                    }
+                                }
+                            },
+                        )
+                    }
+                }
+            }
+        } else {
+            if (catalogDrugs.size > 6) {
+                QuietTextField(
+                    value = catalogQuery,
+                    onValueChange = { catalogQuery = it },
+                    label = "搜索目录药物（名称 / 通用名 / CAS）",
+                )
+            }
+            if (filteredCatalog.isEmpty()) {
+                Text("无匹配的目录药物", style = MaterialTheme.typography.bodySmall, color = c.inkSecondary)
+            } else {
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    filteredCatalog.take(20).forEach { drug ->
+                        QuietPill(
+                            text = drug.displayName,
+                            highlighted = selectedCatalog?.id == drug.id,
+                            onClick = { selectedCatalogId = drug.id },
+                        )
+                    }
+                }
+            }
+
+            if (selectedCatalog != null) {
+                if (formulationChoices.isNotEmpty()) {
+                    Text("片剂种类 / 剂型", style = MaterialTheme.typography.labelMedium, color = c.inkSecondary)
+                    Row(
+                        modifier = Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        formulationChoices.forEach { (formLabel, formRoute) ->
+                            val isChosen = formulationText.trim().equals(formLabel, ignoreCase = true)
+                            QuietPill(
+                                text = formLabel,
+                                highlighted = isChosen,
+                                onClick = {
+                                    formulationText = formLabel
+                                    formRoute?.let { route = it }
+                                },
+                            )
+                        }
+                    }
+                }
+                QuietTextField(
+                    value = formulationText,
+                    onValueChange = { formulationText = it },
+                    label = "片剂种类 / 剂型（可选，如 速释片 / 缓释片）",
                 )
             }
         }
-        if (activePlans.isNotEmpty()) {
-            Row(
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                activePlans.forEach { p ->
-                    val rev = p.currentRevision
-                    QuietPill(
-                        text = rev?.let { "计划 ${it.plannedDose.value.raw}${it.plannedDose.unit}" } ?: "关联计划",
-                        highlighted = selectedPlanId == p.id,
-                        rose = selectedPlanId != p.id,
-                        onClick = {
-                            if (selectedPlanId == p.id) {
-                                selectedPlanId = null
-                            } else {
-                                selectedPlanId = p.id
-                                if (rev != null) {
-                                    amount = rev.plannedDose.value.raw
-                                    unit = rev.plannedDose.unit
-                                    route = rev.route
-                                }
-                            }
-                        },
-                    )
-                }
-            }
-        }
+
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             QuietTextField(amount, { amount = it }, "实际剂量", Modifier.weight(1f))
             QuietTextField(unit, { unit = it }, "单位", Modifier.weight(0.75f))
@@ -716,14 +906,23 @@ private fun DoseComposerPlate(
             inPlate = true,
         )
         QuietTextField(notes, { notes = it }, "备注（可选）")
+        val canSubmit = amount.isNotBlank() && unit.isNotBlank() && resolvedTakenAt != null &&
+            ((drugSource == DoseDrugSource.PERSONAL && selectedMed != null) ||
+                (drugSource == DoseDrugSource.CATALOG && selectedCatalog != null))
         QuietPrimaryButton(
             text = "保存记录",
             onClick = {
-                val med = selectedMed ?: return@QuietPrimaryButton
                 val takenAt = resolvedTakenAt ?: return@QuietPrimaryButton
-                onSubmit(med, selectedPlanId, amount, unit, route, takenAt, status, notes)
+                if (drugSource == DoseDrugSource.PERSONAL) {
+                    val med = selectedMed ?: return@QuietPrimaryButton
+                    onSubmitPersonal(med, selectedPlanId, amount, unit, route, takenAt, status, notes)
+                } else {
+                    val drug = selectedCatalog ?: return@QuietPrimaryButton
+                    val form = formulationText.trim().ifBlank { null }
+                    onSubmitCatalog(drug, form, amount, unit, route, takenAt, status, notes)
+                }
             },
-            enabled = selectedMed != null && amount.isNotBlank() && unit.isNotBlank() && resolvedTakenAt != null,
+            enabled = canSubmit,
             modifier = Modifier.fillMaxWidth(),
         )
     }

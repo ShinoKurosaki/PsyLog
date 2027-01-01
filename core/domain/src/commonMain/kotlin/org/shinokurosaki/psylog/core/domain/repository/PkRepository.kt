@@ -15,13 +15,16 @@ interface PkProfileRepository {
     suspend fun deleteUserProfile(id: EntityId)
 
     /**
-     * Resolves the effective PK profile for a medication + route:
+     * Resolves the effective PK profile for a medication + route (+ optional formulation):
      * user custom parameters in personal.sqlite override pre-release catalog parameters in drug_catalog.sqlite.
+     * When [formulation] is provided, an exact (case-insensitive) formulation match is preferred before
+     * falling back to a route-only match.
      */
     suspend fun resolveEffectiveProfile(
         medicationInstanceId: EntityId,
         catalogDrugId: EntityId?,
-        route: AdministrationRoute
+        route: AdministrationRoute,
+        formulation: String? = null,
     ): PkParameterProfile?
 }
 

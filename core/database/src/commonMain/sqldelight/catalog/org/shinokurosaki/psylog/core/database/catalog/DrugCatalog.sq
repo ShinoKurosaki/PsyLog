@@ -370,6 +370,39 @@ deleteDrugPkProfile:
 DELETE FROM drug_pk_profile
 WHERE id = ?;
 
+deleteAllDrugPkProfiles:
+DELETE FROM drug_pk_profile;
+
+deleteAllDrugEvidence:
+DELETE FROM drug_evidence;
+
+deleteAllEvidenceSources:
+DELETE FROM evidence_source;
+
+deleteAllDrugEffects:
+DELETE FROM drug_effect;
+
+deleteAllDrugTargets:
+DELETE FROM drug_target;
+
+deleteAllDrugActivityClasses:
+DELETE FROM drug_activity_class;
+
+deleteAllDrugAliases:
+DELETE FROM drug_alias;
+
+deleteAllDrugIngredients:
+DELETE FROM drug_ingredient;
+
+deleteAllIngredients:
+DELETE FROM ingredient;
+
+deleteAllDrugs:
+DELETE FROM drug;
+
+deleteAllImportBatches:
+DELETE FROM import_batch;
+
 deleteDrugPkProfilesByDrug:
 DELETE FROM drug_pk_profile
 WHERE drug_id = ?;

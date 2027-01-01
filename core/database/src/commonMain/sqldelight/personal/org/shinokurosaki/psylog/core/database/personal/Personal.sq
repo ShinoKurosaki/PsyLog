@@ -110,6 +110,11 @@ UPDATE dose_record
 SET status = 'CORRECTED'
 WHERE id = ? AND deleted_at_millis IS NULL;
 
+softDeleteDoseRecord:
+UPDATE dose_record
+SET deleted_at_millis = ?
+WHERE id = ? AND deleted_at_millis IS NULL;
+
 CREATE TABLE report (
     id TEXT NOT NULL PRIMARY KEY,
     title TEXT NOT NULL,
@@ -716,3 +721,48 @@ softDeletePkCurve:
 UPDATE pk_curve
 SET deleted_at_millis = ?
 WHERE id = ?;
+
+deleteAllReportExports:
+DELETE FROM report_export;
+
+deleteAllReportDataReferences:
+DELETE FROM report_data_reference;
+
+deleteAllReportRevisions:
+DELETE FROM report_revision;
+
+deleteAllReports:
+DELETE FROM report;
+
+deleteAllAttachments:
+DELETE FROM attachment;
+
+deleteAllPkObservations:
+DELETE FROM pk_observation;
+
+deleteAllEffectRecords:
+DELETE FROM effect_record;
+
+deleteAllHealthRecords:
+DELETE FROM health_record;
+
+deleteAllPkCurves:
+DELETE FROM pk_curve;
+
+deleteAllUserPkProfiles:
+DELETE FROM user_pk_profile;
+
+deleteAllDoseRecords:
+DELETE FROM dose_record;
+
+deleteAllPlanRevisions:
+DELETE FROM plan_revision;
+
+deleteAllPlans:
+DELETE FROM medication_plan;
+
+deleteAllMedications:
+DELETE FROM medication_instance;
+
+deleteAllAuditEvents:
+DELETE FROM audit_event;

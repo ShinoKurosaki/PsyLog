@@ -35,6 +35,7 @@ import org.shinokurosaki.psylog.integration.backup.BackupVerificationResult
 import org.shinokurosaki.psylog.integration.backup.IntegrityReport
 import org.shinokurosaki.psylog.integration.backup.IntegritySeverity
 import org.shinokurosaki.psylog.ui.theme.QLColors
+import org.shinokurosaki.psylog.ui.theme.QuietDeleteButton
 import org.shinokurosaki.psylog.ui.theme.QuietHeroPlate
 import org.shinokurosaki.psylog.ui.theme.QuietPill
 import org.shinokurosaki.psylog.ui.theme.QuietPrimaryButton
@@ -60,6 +61,7 @@ fun DataScreen(
     onCreateBackup: suspend (includeCatalog: Boolean, passphrase: String?) -> Triple<String, String, Boolean>?,
     onVerifyBackup: (backupJson: String, passphrase: String?) -> BackupVerificationResult?,
     onRestoreBackup: suspend (backupJson: String, passphrase: String?) -> String,
+    onClearAllData: suspend (includeCatalog: Boolean) -> Unit,
 ) {
     val c = QLColors
     var integrityReport by remember { mutableStateOf<IntegrityReport?>(null) }
@@ -71,6 +73,8 @@ fun DataScreen(
     var newPin by remember { mutableStateOf("") }
     var confirmPin by remember { mutableStateOf("") }
     var lockFeedback by remember { mutableStateOf<String?>(null) }
+    var clearIncludeCatalog by remember { mutableStateOf(false) }
+    var confirmingClear by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     LazyColumn(
@@ -120,7 +124,7 @@ fun DataScreen(
                 val rep = integrityReport
                 QuietSegmentedRow(
                     index = 0,
-                    count = 4,
+                    count = 5,
                     title = "完整性诊断",
                     value = when {
                         rep == null -> "未检查"
@@ -159,7 +163,7 @@ fun DataScreen(
                 // 2. Full Backup & AES-256-GCM Encrypted Restore
                 QuietSegmentedRow(
                     index = 1,
-                    count = 4,
+                    count = 5,
                     title = "全量备份与加密恢复",
                     value = if (backupPassphrase.isNotEmpty()) "AES-256-GCM" else "SHA-256",
                     valueColor = c.inkBlue,
@@ -279,7 +283,7 @@ fun DataScreen(
                 // 3. Dose CSV Export / Import
                 QuietSegmentedRow(
                     index = 2,
-                    count = 4,
+                    count = 5,
                     title = "用药记录 CSV",
                     value = "导入 / 导出",
                     valueColor = c.inkSecondary,
@@ -356,7 +360,7 @@ fun DataScreen(
                 // 4. Local Field Encryption & App Lock
                 QuietSegmentedRow(
                     index = 3,
-                    count = 4,
+                    count = 5,
                     title = "本地加密与应用锁",
                     value = if (isAppLockEnabled) "已加锁" else (if (masterKeyInfo?.osProtected == true) "系统密钥已保护" else "字段加密"),
                     valueColor = if (isAppLockEnabled) c.rose else c.inkBlue,
@@ -449,6 +453,73 @@ fun DataScreen(
 
                         lockFeedback?.let {
                             Text(it, style = MaterialTheme.typography.bodySmall, color = c.rose)
+                        }
+                    },
+                )
+
+                // 5. One-Click Clear Local Data (with two-step confirmation)
+                QuietSegmentedRow(
+                    index = 4,
+                    count = 5,
+                    title = "一键清除本地数据",
+                    value = "清空",
+                    valueColor = c.error,
+                    expandedContent = {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text("同时清空药物资料目录", style = MaterialTheme.typography.bodySmall, color = c.inkSecondary)
+                            Switch(
+                                checked = clearIncludeCatalog,
+                                onCheckedChange = {
+                                    clearIncludeCatalog = it
+                                    confirmingClear = false
+                                },
+                                colors = SwitchDefaults.colors(
+                                    checkedThumbColor = c.onInkBlue,
+                                    checkedTrackColor = c.inkBlue,
+                                    uncheckedThumbColor = c.inkSecondary,
+                                    uncheckedTrackColor = c.plateSubtle,
+                                ),
+                            )
+                        }
+                        if (!confirmingClear) {
+                            QuietDeleteButton(
+                                text = if (clearIncludeCatalog) "清空全部个人数据与药库" else "清空全部个人记录",
+                                onClick = { confirmingClear = true },
+                                enabled = enabled,
+                            )
+                        } else {
+                            Text(
+                                text = if (clearIncludeCatalog) {
+                                    "确认永久清空所有个人记录与药物目录？建议先在上方保存备份，此操作不可撤销。"
+                                } else {
+                                    "确认永久清空所有个人药物、用药、计划、化验、药效、检查与报告？药物目录将保留。"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = c.error,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                QuietDeleteButton(
+                                    text = "确认清空",
+                                    onClick = {
+                                        scope.launch {
+                                            onClearAllData(clearIncludeCatalog)
+                                            confirmingClear = false
+                                            integrityReport = null
+                                            payloadText = ""
+                                            feedback = null
+                                        }
+                                    },
+                                    enabled = enabled,
+                                )
+                                QuietTonalButton(
+                                    text = "取消",
+                                    onClick = { confirmingClear = false },
+                                )
+                            }
                         }
                     },
                 )

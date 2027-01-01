@@ -8,4 +8,5 @@ interface DoseRecordRepository {
     suspend fun getAll(): List<DoseRecord>
     suspend fun insert(record: DoseRecord)
     suspend fun correct(recordId: EntityId, corrected: DoseRecord)
+    suspend fun delete(recordId: EntityId)
 }

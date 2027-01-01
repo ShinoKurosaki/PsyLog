@@ -74,7 +74,13 @@ fun LibraryScreen(
     bottomPadding: PaddingValues,
     nativeFilePicker: NativeFilePicker,
     onSearchQueryChange: (String) -> Unit,
-    onAddMedication: (displayName: String, strengthRaw: String, unit: String, linkedCatalog: CatalogDrug?) -> Unit,
+    onAddMedication: (
+        displayName: String,
+        strengthRaw: String,
+        unit: String,
+        dosageFormOverride: String?,
+        linkedCatalog: CatalogDrug?,
+    ) -> Unit,
     onUpdateMedicationStatus: (MedicationInstance, MedicationStatus) -> Unit,
     onResolveUserPkProfile: suspend (MedicationInstance, AdministrationRoute) -> PkParameterProfile?,
     onSaveUserPkProfile: suspend (PkParameterProfile) -> Unit,
@@ -130,9 +136,23 @@ fun LibraryScreen(
                     AnimatedVisibility(visible = showAddMed) {
                         var selectedCatalogId by remember { mutableStateOf<EntityId?>(null) }
                         var displayName by remember { mutableStateOf("") }
+                        var dosageForm by remember { mutableStateOf("") }
                         var strengthVal by remember { mutableStateOf("") }
                         var strengthUnit by remember { mutableStateOf("mg") }
+                        var linkedProfiles by remember { mutableStateOf<List<PkParameterProfile>>(emptyList()) }
                         val selectedCatalog = catalogDrugs.firstOrNull { it.id == selectedCatalogId }
+
+                        LaunchedEffect(selectedCatalog?.id) {
+                            linkedProfiles = if (selectedCatalog != null) {
+                                onLoadCatalogPkProfiles(selectedCatalog.id)
+                            } else {
+                                emptyList()
+                            }
+                        }
+                        val formPills = remember(selectedCatalog, linkedProfiles) {
+                            if (selectedCatalog == null) emptyList()
+                            else linkedProfiles.mapNotNull { it.formulation?.trim()?.takeIf { f -> f.isNotEmpty() } }.distinct()
+                        }
 
                         QuietPlate {
                             Text("新药物实例", style = MaterialTheme.typography.titleLarge, color = c.ink)
@@ -141,19 +161,42 @@ fun LibraryScreen(
                                     modifier = Modifier.horizontalScroll(rememberScrollState()),
                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 ) {
-                                    catalogDrugs.take(8).forEach { drug ->
+                                    catalogDrugs.take(16).forEach { drug ->
                                         QuietPill(
                                             text = drug.displayName,
                                             highlighted = selectedCatalogId == drug.id,
                                             onClick = {
-                                                selectedCatalogId = if (selectedCatalogId == drug.id) null else drug.id
-                                                if (displayName.isBlank()) displayName = drug.displayName
+                                                if (selectedCatalogId == drug.id) {
+                                                    selectedCatalogId = null
+                                                } else {
+                                                    selectedCatalogId = drug.id
+                                                    displayName = drug.displayName
+                                                    dosageForm = drug.dosageForm.orEmpty()
+                                                }
+                                            },
+                                        )
+                                    }
+                                }
+                            }
+                            if (formPills.isNotEmpty() && selectedCatalog != null) {
+                                Row(
+                                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    formPills.forEach { f ->
+                                        QuietPill(
+                                            text = f,
+                                            highlighted = dosageForm.trim().equals(f, ignoreCase = true),
+                                            onClick = {
+                                                dosageForm = f
+                                                displayName = "${selectedCatalog.displayName}（$f）"
                                             },
                                         )
                                     }
                                 }
                             }
                             QuietTextField(displayName, { displayName = it }, "名称")
+                            QuietTextField(dosageForm, { dosageForm = it }, "片剂种类 / 剂型（可选，如 速释片 / 缓释片）")
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 QuietTextField(strengthVal, { strengthVal = it }, "规格（可选）", Modifier.weight(1f))
                                 QuietTextField(strengthUnit, { strengthUnit = it }, "单位", Modifier.weight(0.75f))
@@ -161,8 +204,15 @@ fun LibraryScreen(
                             QuietPrimaryButton(
                                 text = "保存",
                                 onClick = {
-                                    onAddMedication(displayName, strengthVal, strengthUnit, selectedCatalog)
+                                    onAddMedication(
+                                        displayName,
+                                        strengthVal,
+                                        strengthUnit,
+                                        dosageForm.trim().ifBlank { null },
+                                        selectedCatalog,
+                                    )
                                     displayName = ""
+                                    dosageForm = ""
                                     strengthVal = ""
                                     selectedCatalogId = null
                                     showAddMed = false
@@ -242,6 +292,7 @@ fun LibraryScreen(
                                                 onRouteChange = { pkRoute = it },
                                                 medicationInstanceId = med.id,
                                                 initial = resolvedProfile,
+                                                defaultFormulation = med.dosageForm,
                                                 onSave = { profile ->
                                                     scope.launch {
                                                         onSaveUserPkProfile(profile)
@@ -414,37 +465,112 @@ fun LibraryScreen(
                             }
                         }
 
-                        // Plate 2: Catalog PK Parameters (collapsible editor)
+                        // Plate 2: Catalog PK Parameters (multi-formulation aware) + Quick Add to Personal
                         item {
                             var catalogProfiles by remember(drug.id) { mutableStateOf<List<PkParameterProfile>>(emptyList()) }
+                            var selectedProfileId by remember(drug.id) { mutableStateOf<EntityId?>(null) }
                             var pkRoute by remember(drug.id) { mutableStateOf(AdministrationRoute.ORAL) }
                             LaunchedEffect(drug.id) {
-                                catalogProfiles = onLoadCatalogPkProfiles(drug.id)
+                                val loaded = onLoadCatalogPkProfiles(drug.id)
+                                catalogProfiles = loaded
+                                val first = loaded.firstOrNull()
+                                if (first != null) {
+                                    selectedProfileId = first.id
+                                    pkRoute = first.route
+                                }
                             }
-                            val currentRouteProfile = catalogProfiles.firstOrNull { it.route == pkRoute }
+                            val selectedProfile = catalogProfiles.firstOrNull { it.id == selectedProfileId }
+                            val distinctForms = remember(catalogProfiles) {
+                                catalogProfiles.mapNotNull { it.formulation?.trim()?.takeIf { f -> f.isNotEmpty() } }.distinct()
+                            }
 
-                            QuietSegmentedRow(
-                                index = 0,
-                                count = 1,
-                                title = "药代动力学参数（目录）",
-                                value = if (catalogProfiles.isEmpty()) "未配置" else "${catalogProfiles.size} 条途径",
-                                valueColor = if (catalogProfiles.isNotEmpty()) c.inkBlue else c.inkSecondary,
-                                expandedContent = {
-                                    QuietPkProfileEditor(
-                                        source = PkParameterSource.CATALOG_BUNDLED,
-                                        route = pkRoute,
-                                        onRouteChange = { pkRoute = it },
-                                        catalogDrugId = drug.id,
-                                        initial = currentRouteProfile,
-                                        onSave = { profile ->
-                                            scope.launch {
-                                                onSaveCatalogPkProfile(profile)
-                                                catalogProfiles = onLoadCatalogPkProfiles(drug.id)
+                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                // One-tap add to Personal Medications (with per-formulation shortcuts when multiple exist)
+                                QuietPlate {
+                                    Text("加入个人药物", style = MaterialTheme.typography.titleLarge, color = c.ink)
+                                    if (distinctForms.isNotEmpty()) {
+                                        Row(
+                                            modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        ) {
+                                            distinctForms.forEach { form ->
+                                                QuietTonalButton(
+                                                    text = "+ $form",
+                                                    onClick = {
+                                                        onAddMedication(
+                                                            "${drug.displayName}（$form）",
+                                                            "",
+                                                            "mg",
+                                                            form,
+                                                            drug,
+                                                        )
+                                                    },
+                                                    enabled = enabled,
+                                                )
                                             }
-                                        },
-                                    )
-                                },
-                            )
+                                        }
+                                    } else {
+                                        QuietPrimaryButton(
+                                            text = "加入个人药物",
+                                            onClick = {
+                                                onAddMedication(drug.displayName, "", "mg", drug.dosageForm, drug)
+                                            },
+                                            enabled = enabled,
+                                        )
+                                    }
+                                }
+
+                                QuietSegmentedRow(
+                                    index = 0,
+                                    count = 1,
+                                    title = "药代动力学参数（目录）",
+                                    value = if (catalogProfiles.isEmpty()) "未配置" else "${catalogProfiles.size} 组配置",
+                                    valueColor = if (catalogProfiles.isNotEmpty()) c.inkBlue else c.inkSecondary,
+                                    expandedContent = {
+                                        if (catalogProfiles.isNotEmpty()) {
+                                            Row(
+                                                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                            ) {
+                                                catalogProfiles.forEach { p ->
+                                                    val tag = listOfNotNull(p.route.zhLabel(), p.formulation).joinToString(" · ")
+                                                    QuietPill(
+                                                        text = tag,
+                                                        highlighted = selectedProfileId == p.id,
+                                                        onClick = {
+                                                            selectedProfileId = p.id
+                                                            pkRoute = p.route
+                                                        },
+                                                    )
+                                                }
+                                                QuietPill(
+                                                    text = "+ 新剂型",
+                                                    rose = selectedProfileId == null,
+                                                    onClick = { selectedProfileId = null },
+                                                )
+                                            }
+                                        }
+                                        QuietPkProfileEditor(
+                                            source = PkParameterSource.CATALOG_BUNDLED,
+                                            route = pkRoute,
+                                            onRouteChange = { pkRoute = it },
+                                            catalogDrugId = drug.id,
+                                            initial = selectedProfile,
+                                            onSave = { profile ->
+                                                scope.launch {
+                                                    onSaveCatalogPkProfile(profile)
+                                                    val refreshed = onLoadCatalogPkProfiles(drug.id)
+                                                    catalogProfiles = refreshed
+                                                    selectedProfileId = refreshed.firstOrNull {
+                                                        it.route == profile.route &&
+                                                            it.formulation?.trim()?.lowercase() == profile.formulation?.trim()?.lowercase()
+                                                    }?.id ?: profile.id
+                                                }
+                                            },
+                                        )
+                                    },
+                                )
+                            }
                         }
 
                         // Plate 3: Pharmacology

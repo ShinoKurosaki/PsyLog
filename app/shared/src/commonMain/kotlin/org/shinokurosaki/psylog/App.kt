@@ -389,6 +389,7 @@ fun App(
                             when (selectedTab) {
                                 QuietNavTab.RECORDS -> RecordHubScreen(
                                     medications = medications,
+                                    catalogDrugs = catalogDrugs,
                                     plans = plans,
                                     doseRecords = doseRecords,
                                     pkObservations = pkObservations,
@@ -398,6 +399,9 @@ fun App(
                                     recentAudits = recentAudits,
                                     enabled = dataContainer != null,
                                     bottomPadding = contentBottomPadding,
+                                    onLoadCatalogPkProfiles = { drugId ->
+                                        dataContainer?.pkProfileRepository?.getCatalogProfiles(drugId).orEmpty()
+                                    },
                                     onAddDose = { med, planId, amountRaw, unit, route, takenAt, status, notes ->
                                         if (dataContainer == null) return@RecordHubScreen
                                         val dose = runCatching {
@@ -424,6 +428,57 @@ fun App(
                                             toastMessage = "已记录用药"
                                         }
                                     },
+                                    onAddDoseFromCatalog = { catalogDrug, formulation, amountRaw, unit, route, takenAt, status, notes ->
+                                        if (dataContainer == null) return@RecordHubScreen
+                                        val dose = runCatching {
+                                            Quantity(DecimalAmount(amountRaw.trim()), unit.trim())
+                                        }.getOrElse {
+                                            toastMessage = "剂量格式无效"
+                                            return@RecordHubScreen
+                                        }
+                                        scope.launch {
+                                            val normalizedForm = formulation?.trim()?.ifBlank { null }
+                                            val effectiveForm = normalizedForm ?: catalogDrug.dosageForm?.trim()?.ifBlank { null }
+                                            val existing = dataContainer.medicationRepository.getAll().firstOrNull { m ->
+                                                m.catalogDrugId == catalogDrug.id &&
+                                                    m.dosageForm?.trim()?.lowercase() == effectiveForm?.lowercase()
+                                            }
+                                            val targetMed = existing ?: run {
+                                                val display = if (normalizedForm != null && !catalogDrug.displayName.contains(normalizedForm, ignoreCase = true)) {
+                                                    "${catalogDrug.displayName}（$normalizedForm）"
+                                                } else {
+                                                    catalogDrug.displayName
+                                                }
+                                                val created = MedicationInstance(
+                                                    id = EntityId.random(),
+                                                    catalogDrugId = catalogDrug.id,
+                                                    displayName = display,
+                                                    ingredientSnapshot = catalogDrug.genericName,
+                                                    strengthSnapshot = null,
+                                                    dosageForm = effectiveForm,
+                                                    createdAt = RecordedTime.now(),
+                                                    status = MedicationStatus.ACTIVE,
+                                                )
+                                                dataContainer.medicationRepository.insert(created)
+                                                created
+                                            }
+                                            dataContainer.doseRecordRepository.insert(
+                                                DoseRecord(
+                                                    id = EntityId.random(),
+                                                    medicationInstanceId = targetMed.id,
+                                                    planId = null,
+                                                    actualDose = dose,
+                                                    route = route,
+                                                    takenAt = takenAt,
+                                                    recordedAt = RecordedTime.now(),
+                                                    status = status,
+                                                    notes = notes.trim().ifBlank { null },
+                                                )
+                                            )
+                                            reloadAll()
+                                            toastMessage = "已记录 ${targetMed.displayName}"
+                                        }
+                                    },
                                     onCorrectDose = { original, amountRaw, unit, notes, onDone ->
                                         if (dataContainer == null) return@RecordHubScreen
                                         val dose = runCatching {
@@ -446,6 +501,14 @@ fun App(
                                             reloadAll()
                                             toastMessage = "已修正并写入审计"
                                             onDone()
+                                        }
+                                    },
+                                    onDeleteDose = { doseId ->
+                                        if (dataContainer == null) return@RecordHubScreen
+                                        scope.launch {
+                                            dataContainer.doseRecordRepository.delete(doseId)
+                                            reloadAll()
+                                            toastMessage = "已删除用药记录"
                                         }
                                     },
                                     onCreatePlan = { med, amountRaw, unit, route, schedule, notes ->
@@ -575,6 +638,7 @@ fun App(
                                                 medicationInstanceId = med.id,
                                                 catalogDrugId = med.catalogDrugId,
                                                 route = route,
+                                                formulation = med.dosageForm,
                                             )
                                         },
                                         onSaveUserProfile = { profile ->
@@ -652,7 +716,7 @@ fun App(
                                         searchQuery = q
                                         scope.launch { reloadCatalog(q) }
                                     },
-                                    onAddMedication = { displayName, strengthRaw, unit, linkedCatalog ->
+                                    onAddMedication = { displayName, strengthRaw, unit, dosageFormOverride, linkedCatalog ->
                                         if (dataContainer == null) return@LibraryScreen
                                         val strength = if (strengthRaw.isNotBlank() && unit.isNotBlank()) {
                                             runCatching {
@@ -665,6 +729,8 @@ fun App(
                                             null
                                         }
                                         scope.launch {
+                                            val resolvedForm = dosageFormOverride?.trim()?.ifBlank { null }
+                                                ?: linkedCatalog?.dosageForm?.trim()?.ifBlank { null }
                                             dataContainer.medicationRepository.insert(
                                                 MedicationInstance(
                                                     id = EntityId.random(),
@@ -672,7 +738,7 @@ fun App(
                                                     displayName = displayName.trim(),
                                                     ingredientSnapshot = linkedCatalog?.genericName,
                                                     strengthSnapshot = strength,
-                                                    dosageForm = linkedCatalog?.dosageForm,
+                                                    dosageForm = resolvedForm,
                                                     createdAt = RecordedTime.now(),
                                                     status = MedicationStatus.ACTIVE,
                                                 )
@@ -727,6 +793,7 @@ fun App(
                                             medicationInstanceId = med.id,
                                             catalogDrugId = med.catalogDrugId,
                                             route = route,
+                                            formulation = med.dosageForm,
                                         )
                                     },
                                     onSaveUserPkProfile = { profile ->
@@ -888,6 +955,18 @@ fun App(
                                             toastMessage = "恢复完成"
                                             "恢复目录 ${res.catalogImportedCount} 条，个人记录 ${p?.totalImported ?: 0} 条（跳过重复 ${p?.skippedDuplicates ?: 0}）"
                                         }
+                                    },
+                                    onClearAllData = { includeCat ->
+                                        val active = dataContainer ?: return@DataScreen
+                                        active.clearAllData(includeCatalog = includeCat)
+                                        if (includeCat) {
+                                            val resetCfg = updateConfig.copy(lastEtag = null)
+                                            updateConfig = resetCfg
+                                            catalogUpdateConfigStore.save(resetCfg)
+                                            catalogUpdateStatus = null
+                                        }
+                                        reloadAll()
+                                        toastMessage = if (includeCat) "已清空全部本地数据与药库" else "已清空全部个人记录"
                                     },
                                 )
                             }

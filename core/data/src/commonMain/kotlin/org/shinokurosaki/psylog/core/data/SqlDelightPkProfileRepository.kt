@@ -41,12 +41,15 @@ class SqlDelightPkProfileRepository(
         }
         catalogDatabase.transaction {
             val existingById = catalogQueries.selectPkProfileById(profile.id.value).executeAsOneOrNull()
-            val existingByRoute = existingById ?: catalogQueries.selectPkProfileByDrugAndRoute(
-                drugId.value,
-                profile.route.name
-            ).executeAsOneOrNull()
-            val targetId = existingByRoute?.id ?: profile.id.value
-            val isUpdate = existingByRoute != null
+            val normalizedForm = normalizeFormulation(profile.formulation)
+            val existingByRouteAndForm = existingById ?: catalogQueries
+                .selectPkProfilesByDrug(drugId.value)
+                .executeAsList()
+                .firstOrNull { row ->
+                    row.route == profile.route.name && normalizeFormulation(row.formulation) == normalizedForm
+                }
+            val targetId = existingByRouteAndForm?.id ?: profile.id.value
+            val isUpdate = existingByRouteAndForm != null
             val apparentFlag = if (profile.compartment.isApparentOverF) 1L else 0L
 
             if (isUpdate) {
@@ -155,12 +158,15 @@ class SqlDelightPkProfileRepository(
         }
         personalDatabase.transaction {
             val existingById = personalQueries.selectUserPkProfileById(profile.id.value).executeAsOneOrNull()
-            val existingByRoute = existingById ?: personalQueries.selectUserPkProfileByMedicationAndRoute(
-                medId.value,
-                profile.route.name
-            ).executeAsOneOrNull()
-            val targetId = existingByRoute?.id ?: profile.id.value
-            val isUpdate = existingByRoute != null
+            val normalizedForm = normalizeFormulation(profile.formulation)
+            val existingByRouteAndForm = existingById ?: personalQueries
+                .selectUserPkProfilesByMedication(medId.value)
+                .executeAsList()
+                .firstOrNull { row ->
+                    row.route == profile.route.name && normalizeFormulation(row.formulation) == normalizedForm
+                }
+            val targetId = existingByRouteAndForm?.id ?: profile.id.value
+            val isUpdate = existingByRouteAndForm != null
             val apparentFlag = if (profile.compartment.isApparentOverF) 1L else 0L
 
             if (isUpdate) {
@@ -268,23 +274,47 @@ class SqlDelightPkProfileRepository(
     override suspend fun resolveEffectiveProfile(
         medicationInstanceId: EntityId,
         catalogDrugId: EntityId?,
-        route: AdministrationRoute
+        route: AdministrationRoute,
+        formulation: String?,
     ): PkParameterProfile? = withContext(dispatcher) {
-        val userOverride = personalQueries.selectUserPkProfileByMedicationAndRoute(
-            medicationInstanceId.value,
-            route.name
-        ).executeAsOneOrNull()?.toDomain()
-        if (userOverride != null) return@withContext userOverride
+        val targetForm = normalizeFormulation(formulation)
+
+        val userProfiles = personalQueries
+            .selectUserPkProfilesByMedication(medicationInstanceId.value)
+            .executeAsList()
+            .filter { it.route == route.name }
+        if (userProfiles.isNotEmpty()) {
+            val matchedUser = if (targetForm != null) {
+                userProfiles.firstOrNull { normalizeFormulation(it.formulation) == targetForm }
+                    ?: userProfiles.firstOrNull { normalizeFormulation(it.formulation) == null }
+                    ?: userProfiles.first()
+            } else {
+                userProfiles.first()
+            }
+            return@withContext matchedUser.toDomain()
+        }
 
         if (catalogDrugId != null) {
-            catalogQueries.selectPkProfileByDrugAndRoute(
-                catalogDrugId.value,
-                route.name
-            ).executeAsOneOrNull()?.toDomain()
-        } else {
-            null
+            val catalogProfiles = catalogQueries
+                .selectPkProfilesByDrug(catalogDrugId.value)
+                .executeAsList()
+                .filter { it.route == route.name }
+            if (catalogProfiles.isNotEmpty()) {
+                val matchedCatalog = if (targetForm != null) {
+                    catalogProfiles.firstOrNull { normalizeFormulation(it.formulation) == targetForm }
+                        ?: catalogProfiles.firstOrNull { normalizeFormulation(it.formulation) == null }
+                        ?: catalogProfiles.first()
+                } else {
+                    catalogProfiles.first()
+                }
+                return@withContext matchedCatalog.toDomain()
+            }
         }
+        null
     }
+
+    private fun normalizeFormulation(raw: String?): String? =
+        raw?.trim()?.lowercase()?.ifEmpty { null }
 
     private fun Drug_pk_profile.toDomain(): PkParameterProfile = buildProfile(
         id = id,

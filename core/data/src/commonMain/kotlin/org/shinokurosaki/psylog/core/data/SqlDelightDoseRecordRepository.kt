@@ -79,6 +79,25 @@ class SqlDelightDoseRecordRepository(
         }
     }
 
+    override suspend fun delete(recordId: EntityId): Unit = withContext(dispatcher) {
+        val now = RecordedTime.now()
+        database.transaction {
+            queries.softDeleteDoseRecord(
+                deleted_at_millis = now.epochMillis,
+                id = recordId.value,
+            )
+            queries.insertAuditEvent(
+                id = EntityId.random().value,
+                entity_type = "DOSE_RECORD",
+                entity_id = recordId.value,
+                action = "DELETED",
+                payload = null,
+                created_at_millis = now.epochMillis,
+                created_at_zone = now.zoneId,
+            )
+        }
+    }
+
     suspend fun getAuditEventsForDoseRecord(recordId: EntityId): List<AuditEvent> = withContext(dispatcher) {
         queries.selectAuditEventsByEntity("DOSE_RECORD", recordId.value).executeAsList().map {
             AuditEvent(
