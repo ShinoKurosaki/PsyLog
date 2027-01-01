@@ -1,0 +1,718 @@
+CREATE TABLE medication_instance (
+    id TEXT NOT NULL PRIMARY KEY,
+    catalog_drug_id TEXT,
+    display_name TEXT NOT NULL,
+    ingredient_snapshot TEXT,
+    strength_value TEXT,
+    strength_unit TEXT,
+    dosage_form TEXT,
+    created_at_millis INTEGER NOT NULL,
+    created_at_zone TEXT NOT NULL,
+    status TEXT NOT NULL,
+    deleted_at_millis INTEGER
+);
+
+CREATE INDEX idx_medication_instance_catalog_drug_id ON medication_instance(catalog_drug_id);
+
+selectAllMedications:
+SELECT * FROM medication_instance
+WHERE deleted_at_millis IS NULL
+ORDER BY created_at_millis DESC;
+
+selectMedicationById:
+SELECT * FROM medication_instance
+WHERE id = ? AND deleted_at_millis IS NULL;
+
+insertMedication:
+INSERT INTO medication_instance(
+    id,
+    catalog_drug_id,
+    display_name,
+    ingredient_snapshot,
+    strength_value,
+    strength_unit,
+    dosage_form,
+    created_at_millis,
+    created_at_zone,
+    status,
+    deleted_at_millis
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL);
+
+updateMedication:
+UPDATE medication_instance
+SET
+    catalog_drug_id = ?,
+    display_name = ?,
+    ingredient_snapshot = ?,
+    strength_value = ?,
+    strength_unit = ?,
+    dosage_form = ?,
+    status = ?
+WHERE id = ? AND deleted_at_millis IS NULL;
+
+softDeleteMedication:
+UPDATE medication_instance
+SET deleted_at_millis = ?
+WHERE id = ?;
+
+CREATE TABLE dose_record (
+    id TEXT NOT NULL PRIMARY KEY,
+    medication_instance_id TEXT NOT NULL REFERENCES medication_instance(id),
+    plan_id TEXT,
+    actual_dose_value TEXT NOT NULL,
+    dose_unit TEXT NOT NULL,
+    route TEXT NOT NULL,
+    taken_at_millis INTEGER NOT NULL,
+    taken_at_zone TEXT NOT NULL,
+    recorded_at_millis INTEGER NOT NULL,
+    recorded_at_zone TEXT NOT NULL,
+    status TEXT NOT NULL,
+    notes TEXT,
+    deleted_at_millis INTEGER
+);
+
+CREATE INDEX idx_dose_record_medication_id ON dose_record(medication_instance_id);
+CREATE INDEX idx_dose_record_taken_at ON dose_record(taken_at_millis);
+
+selectAllDoseRecords:
+SELECT * FROM dose_record
+WHERE deleted_at_millis IS NULL
+ORDER BY taken_at_millis DESC;
+
+selectDoseRecordsByMedication:
+SELECT * FROM dose_record
+WHERE medication_instance_id = ? AND deleted_at_millis IS NULL
+ORDER BY taken_at_millis DESC;
+
+selectDoseRecordById:
+SELECT * FROM dose_record
+WHERE id = ? AND deleted_at_millis IS NULL;
+
+insertDoseRecord:
+INSERT INTO dose_record(
+    id,
+    medication_instance_id,
+    plan_id,
+    actual_dose_value,
+    dose_unit,
+    route,
+    taken_at_millis,
+    taken_at_zone,
+    recorded_at_millis,
+    recorded_at_zone,
+    status,
+    notes,
+    deleted_at_millis
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL);
+
+markDoseRecordCorrected:
+UPDATE dose_record
+SET status = 'CORRECTED'
+WHERE id = ? AND deleted_at_millis IS NULL;
+
+CREATE TABLE report (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    visibility TEXT NOT NULL,
+    created_at_millis INTEGER NOT NULL,
+    created_at_zone TEXT NOT NULL,
+    updated_at_millis INTEGER NOT NULL,
+    updated_at_zone TEXT NOT NULL,
+    deleted_at_millis INTEGER
+);
+
+selectAllReports:
+SELECT * FROM report
+WHERE deleted_at_millis IS NULL
+ORDER BY updated_at_millis DESC;
+
+selectReportById:
+SELECT * FROM report
+WHERE id = ? AND deleted_at_millis IS NULL;
+
+insertReport:
+INSERT INTO report(
+    id,
+    title,
+    visibility,
+    created_at_millis,
+    created_at_zone,
+    updated_at_millis,
+    updated_at_zone,
+    deleted_at_millis
+) VALUES (?, ?, ?, ?, ?, ?, ?, NULL);
+
+updateReport:
+UPDATE report
+SET
+    title = ?,
+    visibility = ?,
+    updated_at_millis = ?,
+    updated_at_zone = ?
+WHERE id = ? AND deleted_at_millis IS NULL;
+
+CREATE TABLE report_revision (
+    id TEXT NOT NULL PRIMARY KEY,
+    report_id TEXT NOT NULL REFERENCES report(id),
+    revision_number INTEGER NOT NULL,
+    markdown_content TEXT NOT NULL,
+    snapshot_manifest TEXT,
+    created_at_millis INTEGER NOT NULL,
+    created_at_zone TEXT NOT NULL,
+    UNIQUE(report_id, revision_number)
+);
+
+selectReportRevisionsByReport:
+SELECT * FROM report_revision
+WHERE report_id = ?
+ORDER BY revision_number DESC;
+
+selectMaxRevisionNumber:
+SELECT COALESCE(MAX(revision_number), 0) FROM report_revision
+WHERE report_id = ?;
+
+insertReportRevision:
+INSERT INTO report_revision(
+    id,
+    report_id,
+    revision_number,
+    markdown_content,
+    snapshot_manifest,
+    created_at_millis,
+    created_at_zone
+) VALUES (?, ?, ?, ?, ?, ?, ?);
+
+CREATE TABLE audit_event (
+    id TEXT NOT NULL PRIMARY KEY,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT NOT NULL,
+    action TEXT NOT NULL,
+    payload TEXT,
+    created_at_millis INTEGER NOT NULL,
+    created_at_zone TEXT NOT NULL
+);
+
+CREATE INDEX idx_audit_event_entity ON audit_event(entity_type, entity_id);
+
+insertAuditEvent:
+INSERT INTO audit_event(
+    id,
+    entity_type,
+    entity_id,
+    action,
+    payload,
+    created_at_millis,
+    created_at_zone
+) VALUES (?, ?, ?, ?, ?, ?, ?);
+
+selectAuditEventsByEntity:
+SELECT * FROM audit_event
+WHERE entity_type = ? AND entity_id = ?
+ORDER BY created_at_millis DESC;
+
+selectRecentAuditEvents:
+SELECT * FROM audit_event
+ORDER BY created_at_millis DESC
+LIMIT ?;
+
+CREATE TABLE medication_plan (
+    id TEXT NOT NULL PRIMARY KEY,
+    medication_instance_id TEXT NOT NULL REFERENCES medication_instance(id),
+    status TEXT NOT NULL,
+    start_at_millis INTEGER NOT NULL,
+    start_at_zone TEXT NOT NULL,
+    end_at_millis INTEGER,
+    end_at_zone TEXT,
+    created_at_millis INTEGER NOT NULL,
+    created_at_zone TEXT NOT NULL,
+    updated_at_millis INTEGER NOT NULL,
+    updated_at_zone TEXT NOT NULL,
+    deleted_at_millis INTEGER
+);
+
+CREATE INDEX idx_medication_plan_med_id ON medication_plan(medication_instance_id);
+
+selectAllPlans:
+SELECT * FROM medication_plan
+WHERE deleted_at_millis IS NULL
+ORDER BY updated_at_millis DESC;
+
+selectPlansByMedication:
+SELECT * FROM medication_plan
+WHERE medication_instance_id = ? AND deleted_at_millis IS NULL
+ORDER BY updated_at_millis DESC;
+
+selectPlanById:
+SELECT * FROM medication_plan
+WHERE id = ? AND deleted_at_millis IS NULL;
+
+insertPlan:
+INSERT INTO medication_plan(
+    id,
+    medication_instance_id,
+    status,
+    start_at_millis,
+    start_at_zone,
+    end_at_millis,
+    end_at_zone,
+    created_at_millis,
+    created_at_zone,
+    updated_at_millis,
+    updated_at_zone,
+    deleted_at_millis
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL);
+
+updatePlan:
+UPDATE medication_plan
+SET
+    status = ?,
+    end_at_millis = ?,
+    end_at_zone = ?,
+    updated_at_millis = ?,
+    updated_at_zone = ?
+WHERE id = ? AND deleted_at_millis IS NULL;
+
+CREATE TABLE plan_revision (
+    id TEXT NOT NULL PRIMARY KEY,
+    plan_id TEXT NOT NULL REFERENCES medication_plan(id),
+    revision_number INTEGER NOT NULL,
+    planned_dose_value TEXT NOT NULL,
+    planned_dose_unit TEXT NOT NULL,
+    route TEXT NOT NULL,
+    schedule_summary TEXT NOT NULL,
+    notes TEXT,
+    created_at_millis INTEGER NOT NULL,
+    created_at_zone TEXT NOT NULL,
+    UNIQUE(plan_id, revision_number)
+);
+
+CREATE INDEX idx_plan_revision_plan_id ON plan_revision(plan_id);
+
+selectPlanRevisionsByPlan:
+SELECT * FROM plan_revision
+WHERE plan_id = ?
+ORDER BY revision_number DESC;
+
+selectLatestPlanRevision:
+SELECT * FROM plan_revision
+WHERE plan_id = ?
+ORDER BY revision_number DESC
+LIMIT 1;
+
+selectMaxPlanRevisionNumber:
+SELECT COALESCE(MAX(revision_number), 0) FROM plan_revision
+WHERE plan_id = ?;
+
+insertPlanRevision:
+INSERT INTO plan_revision(
+    id,
+    plan_id,
+    revision_number,
+    planned_dose_value,
+    planned_dose_unit,
+    route,
+    schedule_summary,
+    notes,
+    created_at_millis,
+    created_at_zone
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+CREATE TABLE report_data_reference (
+    id TEXT NOT NULL PRIMARY KEY,
+    revision_id TEXT NOT NULL REFERENCES report_revision(id) ON DELETE CASCADE,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT NOT NULL,
+    resolved_snapshot TEXT
+);
+
+CREATE INDEX idx_report_data_ref_revision_id ON report_data_reference(revision_id);
+
+selectReportReferencesByRevision:
+SELECT * FROM report_data_reference
+WHERE revision_id = ?
+ORDER BY entity_type ASC, entity_id ASC;
+
+insertReportDataReference:
+INSERT INTO report_data_reference(
+    id,
+    revision_id,
+    entity_type,
+    entity_id,
+    resolved_snapshot
+) VALUES (?, ?, ?, ?, ?);
+
+CREATE TABLE attachment (
+    id TEXT NOT NULL PRIMARY KEY,
+    owner_type TEXT NOT NULL,
+    owner_id TEXT NOT NULL,
+    file_name TEXT NOT NULL,
+    mime_type TEXT,
+    storage_path TEXT NOT NULL,
+    byte_size INTEGER NOT NULL,
+    sha256 TEXT,
+    created_at_millis INTEGER NOT NULL,
+    created_at_zone TEXT NOT NULL,
+    deleted_at_millis INTEGER
+);
+
+CREATE INDEX idx_attachment_owner ON attachment(owner_type, owner_id);
+
+selectAttachmentsByOwner:
+SELECT * FROM attachment
+WHERE owner_type = ? AND owner_id = ? AND deleted_at_millis IS NULL
+ORDER BY created_at_millis DESC;
+
+insertAttachment:
+INSERT INTO attachment(
+    id,
+    owner_type,
+    owner_id,
+    file_name,
+    mime_type,
+    storage_path,
+    byte_size,
+    sha256,
+    created_at_millis,
+    created_at_zone,
+    deleted_at_millis
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL);
+
+softDeleteAttachment:
+UPDATE attachment
+SET deleted_at_millis = ?
+WHERE id = ?;
+
+CREATE TABLE report_export (
+    id TEXT NOT NULL PRIMARY KEY,
+    report_id TEXT NOT NULL REFERENCES report(id),
+    revision_id TEXT NOT NULL REFERENCES report_revision(id),
+    format TEXT NOT NULL,
+    exported_at_millis INTEGER NOT NULL,
+    exported_at_zone TEXT NOT NULL
+);
+
+CREATE INDEX idx_report_export_report_id ON report_export(report_id);
+
+selectReportExportsByReport:
+SELECT * FROM report_export
+WHERE report_id = ?
+ORDER BY exported_at_millis DESC;
+
+insertReportExport:
+INSERT INTO report_export(
+    id,
+    report_id,
+    revision_id,
+    format,
+    exported_at_millis,
+    exported_at_zone
+) VALUES (?, ?, ?, ?, ?, ?);
+
+CREATE TABLE user_pk_profile (
+    id TEXT NOT NULL PRIMARY KEY,
+    medication_instance_id TEXT NOT NULL REFERENCES medication_instance(id) ON DELETE CASCADE,
+    route TEXT NOT NULL,
+    formulation TEXT,
+    v1_liters REAL,
+    cl_l_per_h REAL,
+    v2_liters REAL,
+    q2_l_per_h REAL,
+    v3_liters REAL,
+    q3_l_per_h REAL,
+    is_apparent_over_f INTEGER NOT NULL,
+    absorption_model TEXT NOT NULL,
+    ka_per_h REAL,
+    bioavailability_f REAL,
+    lag_time_h REAL,
+    infusion_duration_h REAL,
+    transit_count INTEGER,
+    transit_rate_per_h REAL,
+    metabolite_name TEXT,
+    k_met_per_h REAL,
+    vm_liters REAL,
+    clm_l_per_h REAL,
+    vmax_mg_per_h REAL,
+    km_mg_per_l REAL,
+    half_life_h REAL,
+    tmax_h REAL,
+    ref_dose_mg REAL,
+    ref_cmax REAL,
+    ref_auc_inf REAL,
+    concentration_unit TEXT NOT NULL,
+    cl_cv_pct REAL,
+    v1_cv_pct REAL,
+    ka_cv_pct REAL,
+    q2_cv_pct REAL,
+    v2_cv_pct REAL,
+    reference_weight_kg REAL NOT NULL,
+    evidence_source_id TEXT,
+    notes TEXT,
+    updated_at_millis INTEGER NOT NULL,
+    updated_at_zone TEXT NOT NULL
+);
+
+CREATE INDEX idx_user_pk_profile_med_route ON user_pk_profile(medication_instance_id, route);
+
+selectUserPkProfilesByMedication:
+SELECT * FROM user_pk_profile
+WHERE medication_instance_id = ?
+ORDER BY route ASC;
+
+selectUserPkProfileById:
+SELECT * FROM user_pk_profile
+WHERE id = ?;
+
+selectUserPkProfileByMedicationAndRoute:
+SELECT * FROM user_pk_profile
+WHERE medication_instance_id = ? AND route = ?
+ORDER BY updated_at_millis DESC
+LIMIT 1;
+
+insertUserPkProfile:
+INSERT INTO user_pk_profile(
+    id, medication_instance_id, route, formulation,
+    v1_liters, cl_l_per_h, v2_liters, q2_l_per_h, v3_liters, q3_l_per_h, is_apparent_over_f,
+    absorption_model, ka_per_h, bioavailability_f, lag_time_h, infusion_duration_h, transit_count, transit_rate_per_h,
+    metabolite_name, k_met_per_h, vm_liters, clm_l_per_h,
+    vmax_mg_per_h, km_mg_per_l,
+    half_life_h, tmax_h, ref_dose_mg, ref_cmax, ref_auc_inf, concentration_unit,
+    cl_cv_pct, v1_cv_pct, ka_cv_pct, q2_cv_pct, v2_cv_pct,
+    reference_weight_kg, evidence_source_id, notes, updated_at_millis, updated_at_zone
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateUserPkProfile:
+UPDATE user_pk_profile
+SET
+    route = ?,
+    formulation = ?,
+    v1_liters = ?,
+    cl_l_per_h = ?,
+    v2_liters = ?,
+    q2_l_per_h = ?,
+    v3_liters = ?,
+    q3_l_per_h = ?,
+    is_apparent_over_f = ?,
+    absorption_model = ?,
+    ka_per_h = ?,
+    bioavailability_f = ?,
+    lag_time_h = ?,
+    infusion_duration_h = ?,
+    transit_count = ?,
+    transit_rate_per_h = ?,
+    metabolite_name = ?,
+    k_met_per_h = ?,
+    vm_liters = ?,
+    clm_l_per_h = ?,
+    vmax_mg_per_h = ?,
+    km_mg_per_l = ?,
+    half_life_h = ?,
+    tmax_h = ?,
+    ref_dose_mg = ?,
+    ref_cmax = ?,
+    ref_auc_inf = ?,
+    concentration_unit = ?,
+    cl_cv_pct = ?,
+    v1_cv_pct = ?,
+    ka_cv_pct = ?,
+    q2_cv_pct = ?,
+    v2_cv_pct = ?,
+    reference_weight_kg = ?,
+    evidence_source_id = ?,
+    notes = ?,
+    updated_at_millis = ?,
+    updated_at_zone = ?
+WHERE id = ?;
+
+deleteUserPkProfile:
+DELETE FROM user_pk_profile
+WHERE id = ?;
+
+CREATE TABLE pk_observation (
+    id TEXT NOT NULL PRIMARY KEY,
+    medication_instance_id TEXT NOT NULL REFERENCES medication_instance(id),
+    dose_record_id TEXT REFERENCES dose_record(id),
+    concentration_value TEXT NOT NULL,
+    concentration_unit TEXT NOT NULL,
+    sampled_at_millis INTEGER NOT NULL,
+    sampled_at_zone TEXT NOT NULL,
+    notes TEXT,
+    deleted_at_millis INTEGER
+);
+
+CREATE INDEX idx_pk_obs_med_id ON pk_observation(medication_instance_id);
+
+selectAllPkObservations:
+SELECT * FROM pk_observation
+WHERE deleted_at_millis IS NULL
+ORDER BY sampled_at_millis DESC;
+
+selectPkObservationsByMedication:
+SELECT * FROM pk_observation
+WHERE medication_instance_id = ? AND deleted_at_millis IS NULL
+ORDER BY sampled_at_millis ASC;
+
+insertPkObservation:
+INSERT INTO pk_observation(
+    id,
+    medication_instance_id,
+    dose_record_id,
+    concentration_value,
+    concentration_unit,
+    sampled_at_millis,
+    sampled_at_zone,
+    notes,
+    deleted_at_millis
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL);
+
+softDeletePkObservation:
+UPDATE pk_observation
+SET deleted_at_millis = ?
+WHERE id = ?;
+
+CREATE TABLE effect_record (
+    id TEXT NOT NULL PRIMARY KEY,
+    medication_instance_id TEXT REFERENCES medication_instance(id),
+    dose_record_id TEXT REFERENCES dose_record(id),
+    observed_at_millis INTEGER NOT NULL,
+    observed_at_zone TEXT NOT NULL,
+    duration_minutes INTEGER,
+    effect_category TEXT NOT NULL,
+    description TEXT NOT NULL,
+    severity INTEGER,
+    deleted_at_millis INTEGER
+);
+
+CREATE INDEX idx_effect_record_med_id ON effect_record(medication_instance_id);
+CREATE INDEX idx_effect_record_observed_at ON effect_record(observed_at_millis);
+
+selectAllEffectRecords:
+SELECT * FROM effect_record
+WHERE deleted_at_millis IS NULL
+ORDER BY observed_at_millis DESC;
+
+selectEffectRecordsByMedication:
+SELECT * FROM effect_record
+WHERE medication_instance_id = ? AND deleted_at_millis IS NULL
+ORDER BY observed_at_millis DESC;
+
+selectEffectRecordById:
+SELECT * FROM effect_record
+WHERE id = ? AND deleted_at_millis IS NULL;
+
+insertEffectRecord:
+INSERT INTO effect_record(
+    id,
+    medication_instance_id,
+    dose_record_id,
+    observed_at_millis,
+    observed_at_zone,
+    duration_minutes,
+    effect_category,
+    description,
+    severity,
+    deleted_at_millis
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL);
+
+softDeleteEffectRecord:
+UPDATE effect_record
+SET deleted_at_millis = ?
+WHERE id = ?;
+
+CREATE TABLE health_record (
+    id TEXT NOT NULL PRIMARY KEY,
+    record_type TEXT NOT NULL,
+    name TEXT NOT NULL,
+    value TEXT NOT NULL,
+    unit TEXT,
+    measured_at_millis INTEGER NOT NULL,
+    measured_at_zone TEXT NOT NULL,
+    notes TEXT,
+    deleted_at_millis INTEGER
+);
+
+CREATE INDEX idx_health_record_measured_at ON health_record(measured_at_millis);
+
+selectAllHealthRecords:
+SELECT * FROM health_record
+WHERE deleted_at_millis IS NULL
+ORDER BY measured_at_millis DESC;
+
+selectHealthRecordById:
+SELECT * FROM health_record
+WHERE id = ? AND deleted_at_millis IS NULL;
+
+insertHealthRecord:
+INSERT INTO health_record(
+    id,
+    record_type,
+    name,
+    value,
+    unit,
+    measured_at_millis,
+    measured_at_zone,
+    notes,
+    deleted_at_millis
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL);
+
+softDeleteHealthRecord:
+UPDATE health_record
+SET deleted_at_millis = ?
+WHERE id = ?;
+
+CREATE TABLE pk_curve (
+    id TEXT NOT NULL PRIMARY KEY,
+    medication_instance_id TEXT NOT NULL REFERENCES medication_instance(id),
+    tier TEXT NOT NULL,
+    confidence_badge TEXT NOT NULL,
+    concentration_unit TEXT NOT NULL,
+    cmax REAL NOT NULL,
+    tmax_hours REAL NOT NULL,
+    ctrough REAL,
+    auc_window REAL NOT NULL,
+    css_avg REAL,
+    accumulation_ratio REAL,
+    payload_json TEXT,
+    generated_at_millis INTEGER NOT NULL,
+    generated_at_zone TEXT NOT NULL,
+    deleted_at_millis INTEGER
+);
+
+CREATE INDEX idx_pk_curve_med_id ON pk_curve(medication_instance_id);
+
+selectAllPkCurves:
+SELECT * FROM pk_curve
+WHERE deleted_at_millis IS NULL
+ORDER BY generated_at_millis DESC;
+
+selectPkCurvesByMedication:
+SELECT * FROM pk_curve
+WHERE medication_instance_id = ? AND deleted_at_millis IS NULL
+ORDER BY generated_at_millis DESC;
+
+selectPkCurveById:
+SELECT * FROM pk_curve
+WHERE id = ? AND deleted_at_millis IS NULL;
+
+insertPkCurve:
+INSERT INTO pk_curve(
+    id,
+    medication_instance_id,
+    tier,
+    confidence_badge,
+    concentration_unit,
+    cmax,
+    tmax_hours,
+    ctrough,
+    auc_window,
+    css_avg,
+    accumulation_ratio,
+    payload_json,
+    generated_at_millis,
+    generated_at_zone,
+    deleted_at_millis
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL);
+
+softDeletePkCurve:
+UPDATE pk_curve
+SET deleted_at_millis = ?
+WHERE id = ?;

@@ -1,0 +1,885 @@
+package org.shinokurosaki.psylog.ui
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import org.shinokurosaki.psylog.core.common.EntityId
+import org.shinokurosaki.psylog.core.common.RecordedTime
+import org.shinokurosaki.psylog.core.common.toLocalParts
+import org.shinokurosaki.psylog.core.domain.model.AdministrationRoute
+import org.shinokurosaki.psylog.core.domain.model.AuditEvent
+import org.shinokurosaki.psylog.core.domain.model.DoseRecord
+import org.shinokurosaki.psylog.core.domain.model.DoseRecordStatus
+import org.shinokurosaki.psylog.core.domain.model.EffectRecord
+import org.shinokurosaki.psylog.core.domain.model.HealthRecord
+import org.shinokurosaki.psylog.core.domain.model.HealthRecordType
+import org.shinokurosaki.psylog.core.domain.model.MedicationInstance
+import org.shinokurosaki.psylog.core.domain.model.MedicationPlan
+import org.shinokurosaki.psylog.core.domain.model.MedicationStatus
+import org.shinokurosaki.psylog.core.domain.model.ObservedEffectCategory
+import org.shinokurosaki.psylog.core.domain.model.PkCurveSnapshot
+import org.shinokurosaki.psylog.core.domain.model.PkObservation
+import org.shinokurosaki.psylog.core.domain.model.PlanRevision
+import org.shinokurosaki.psylog.core.domain.model.PlanStatus
+import org.shinokurosaki.psylog.ui.theme.QLColors
+import org.shinokurosaki.psylog.ui.theme.QuietConnectedButtonGroup
+import org.shinokurosaki.psylog.ui.theme.QuietDeleteButton
+import org.shinokurosaki.psylog.ui.theme.QuietEmptyPlate
+import org.shinokurosaki.psylog.ui.theme.QuietHeroPlate
+import org.shinokurosaki.psylog.ui.theme.QuietPill
+import org.shinokurosaki.psylog.ui.theme.QuietPlate
+import org.shinokurosaki.psylog.ui.theme.QuietPrimaryButton
+import org.shinokurosaki.psylog.ui.theme.QuietSectionHeading
+import org.shinokurosaki.psylog.ui.theme.QuietSegmentedRow
+import org.shinokurosaki.psylog.ui.theme.QuietTextField
+import org.shinokurosaki.psylog.ui.theme.QuietTonalButton
+
+private enum class RecordSubTab(val label: String) {
+    DOSES("用药"),
+    PLANS("计划"),
+    TIMELINE("时间轴"),
+}
+
+private enum class RecordComposerMode {
+    NONE,
+    DOSE,
+    PLAN,
+    EFFECT,
+    HEALTH,
+}
+
+private enum class QuietTimelineFilter(val label: String) {
+    ALL("全部"),
+    DOSES("用药"),
+    LAB("化验"),
+    EFFECTS("药效"),
+    HEALTH("检查"),
+}
+
+private data class TimelineRowModel(
+    val key: String,
+    val filter: QuietTimelineFilter,
+    val millis: Long,
+    val title: String,
+    val value: String,
+    val isRose: Boolean = false,
+    val detail: String? = null,
+    val deleteId: EntityId? = null,
+)
+
+@Composable
+fun RecordHubScreen(
+    medications: List<MedicationInstance>,
+    plans: List<MedicationPlan>,
+    doseRecords: List<DoseRecord>,
+    pkObservations: List<PkObservation>,
+    effectRecords: List<EffectRecord>,
+    healthRecords: List<HealthRecord>,
+    pkCurves: List<PkCurveSnapshot>,
+    recentAudits: List<AuditEvent>,
+    enabled: Boolean,
+    bottomPadding: PaddingValues,
+    onAddDose: (
+        medication: MedicationInstance,
+        planId: EntityId?,
+        amountRaw: String,
+        unit: String,
+        route: AdministrationRoute,
+        takenAt: RecordedTime,
+        status: DoseRecordStatus,
+        notes: String,
+    ) -> Unit,
+    onCorrectDose: (DoseRecord, String, String, String, () -> Unit) -> Unit,
+    onCreatePlan: (MedicationInstance, String, String, AdministrationRoute, String, String) -> Unit,
+    onRevisePlan: (MedicationPlan, PlanStatus, String, String, AdministrationRoute, String, String, () -> Unit) -> Unit,
+    onLoadPlanRevisions: suspend (EntityId) -> List<PlanRevision>,
+    onAddEffect: (EntityId?, ObservedEffectCategory, String, Int?, Int?, RecordedTime) -> Unit,
+    onDeleteEffect: (EntityId) -> Unit,
+    onAddHealth: (HealthRecordType, String, String, String?, String?, RecordedTime) -> Unit,
+    onDeleteHealth: (EntityId) -> Unit,
+    onNavigateToLibrary: () -> Unit,
+) {
+    val c = QLColors
+    var subTab by remember { mutableStateOf(RecordSubTab.DOSES) }
+    var composer by remember { mutableStateOf(RecordComposerMode.NONE) }
+    var timelineFilter by remember { mutableStateOf(QuietTimelineFilter.ALL) }
+    var correctingDoseId by remember { mutableStateOf<EntityId?>(null) }
+    var revisingPlanId by remember { mutableStateOf<EntityId?>(null) }
+    var expandedPlanRevs by remember { mutableStateOf<Map<EntityId, List<PlanRevision>>>(emptyMap()) }
+
+    val scope = rememberCoroutineScope()
+    val medById = remember(medications) { medications.associateBy { it.id } }
+    val activeMedCount = remember(medications) { medications.count { it.status == MedicationStatus.ACTIVE } }
+    val activePlanCount = remember(plans) { plans.count { it.status == PlanStatus.ACTIVE } }
+    val validDoses = remember(doseRecords) { doseRecords.filter { it.status != DoseRecordStatus.CORRECTED } }
+
+    val timelineItems = remember(
+        doseRecords, pkObservations, effectRecords, healthRecords, pkCurves, medById, timelineFilter
+    ) {
+        val all = buildList {
+            doseRecords.forEach { d ->
+                val medName = medById[d.medicationInstanceId]?.displayName ?: "药物"
+                add(
+                    TimelineRowModel(
+                        key = "d-${d.id.value}",
+                        filter = QuietTimelineFilter.DOSES,
+                        millis = d.takenAt.epochMillis,
+                        title = "$medName · ${d.route.zhLabel()}",
+                        value = "${d.actualDose.value.raw} ${d.actualDose.unit}",
+                        isRose = d.status == DoseRecordStatus.CORRECTED || d.status == DoseRecordStatus.NOT_TAKEN,
+                        detail = listOfNotNull(d.status.zhLabel(), d.notes).joinToString(" · "),
+                    )
+                )
+            }
+            pkObservations.forEach { o ->
+                val medName = medById[o.medicationInstanceId]?.displayName ?: "药物"
+                add(
+                    TimelineRowModel(
+                        key = "o-${o.id.value}",
+                        filter = QuietTimelineFilter.LAB,
+                        millis = o.sampledAt.epochMillis,
+                        title = "$medName · 血药化验",
+                        value = "${o.concentration.value.raw} ${o.concentration.unit}",
+                        detail = o.notes,
+                    )
+                )
+            }
+            pkCurves.forEach { k ->
+                val medName = medById[k.medicationInstanceId]?.displayName ?: "药物"
+                add(
+                    TimelineRowModel(
+                        key = "k-${k.id.value}",
+                        filter = QuietTimelineFilter.LAB,
+                        millis = k.generatedAt.epochMillis,
+                        title = "$medName · ${k.confidenceBadge}",
+                        value = "${fmtNum(k.cmax)} ${k.concentrationUnit}",
+                        detail = "Tmax ${fmtNum(k.tmaxHours)} h · AUC ${fmtNum(k.aucWindow)}",
+                    )
+                )
+            }
+            effectRecords.forEach { e ->
+                val medName = e.medicationInstanceId?.let { medById[it]?.displayName }
+                add(
+                    TimelineRowModel(
+                        key = "e-${e.id.value}",
+                        filter = QuietTimelineFilter.EFFECTS,
+                        millis = e.observedAt.epochMillis,
+                        title = e.description,
+                        value = e.severity?.let { "${e.category.zhLabel()} $it/10" } ?: e.category.zhLabel(),
+                        isRose = e.category == ObservedEffectCategory.ADVERSE || e.category == ObservedEffectCategory.WITHDRAWAL,
+                        detail = listOfNotNull(
+                            medName,
+                            e.durationMinutes?.let { "持续 ${it} 分钟" },
+                        ).joinToString(" · ").ifEmpty { null },
+                        deleteId = e.id,
+                    )
+                )
+            }
+            healthRecords.forEach { h ->
+                val valStr = listOfNotNull(h.value, h.unit).joinToString(" ")
+                add(
+                    TimelineRowModel(
+                        key = "h-${h.id.value}",
+                        filter = QuietTimelineFilter.HEALTH,
+                        millis = h.measuredAt.epochMillis,
+                        title = "${h.name} · ${h.recordType.zhLabel()}",
+                        value = valStr,
+                        detail = h.notes,
+                        deleteId = h.id,
+                    )
+                )
+            }
+        }
+        val filtered = if (timelineFilter == QuietTimelineFilter.ALL) all else all.filter { it.filter == timelineFilter }
+        filtered.sortedByDescending { it.millis }
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = bottomPadding,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        // Hero Plate
+        item {
+            QuietHeroPlate {
+                val latest = validDoses.firstOrNull()
+                val eyebrow = if (latest != null) {
+                    val name = medById[latest.medicationInstanceId]?.displayName ?: "最近用药"
+                    "最近 · $name"
+                } else {
+                    "用药记录"
+                }
+                Text(eyebrow, style = MaterialTheme.typography.labelMedium, color = c.inkSecondary)
+
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = latest?.actualDose?.value?.raw ?: validDoses.size.toString(),
+                        style = MaterialTheme.typography.displayLarge,
+                        color = c.ink,
+                    )
+                    Text(
+                        text = latest?.actualDose?.unit ?: "次",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = c.inkTertiary,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                }
+
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    QuietPill("活跃药物 $activeMedCount", highlighted = activeMedCount > 0)
+                    QuietPill("进行中计划 $activePlanCount")
+                    QuietPill("观察 ${effectRecords.size + healthRecords.size}")
+                }
+
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    QuietPrimaryButton(
+                        text = if (composer == RecordComposerMode.DOSE) "收起" else "记一次用药",
+                        onClick = {
+                            if (medications.isEmpty()) {
+                                onNavigateToLibrary()
+                            } else {
+                                composer = if (composer == RecordComposerMode.DOSE) RecordComposerMode.NONE else RecordComposerMode.DOSE
+                            }
+                        },
+                        enabled = enabled,
+                    )
+                    QuietTonalButton(
+                        text = if (composer == RecordComposerMode.EFFECT) "收起" else "药效",
+                        onClick = {
+                            composer = if (composer == RecordComposerMode.EFFECT) RecordComposerMode.NONE else RecordComposerMode.EFFECT
+                        },
+                        enabled = enabled,
+                    )
+                    QuietTonalButton(
+                        text = if (composer == RecordComposerMode.HEALTH) "收起" else "检查",
+                        onClick = {
+                            composer = if (composer == RecordComposerMode.HEALTH) RecordComposerMode.NONE else RecordComposerMode.HEALTH
+                        },
+                        enabled = enabled,
+                    )
+                }
+            }
+        }
+
+        // Inline Composers
+        item {
+            AnimatedVisibility(visible = composer != RecordComposerMode.NONE) {
+                when (composer) {
+                    RecordComposerMode.DOSE -> DoseComposerPlate(
+                        medications = medications,
+                        plans = plans,
+                        onSubmit = { med, planId, amount, unit, route, takenAt, status, notes ->
+                            onAddDose(med, planId, amount, unit, route, takenAt, status, notes)
+                            composer = RecordComposerMode.NONE
+                        },
+                    )
+
+                    RecordComposerMode.PLAN -> PlanComposerPlate(
+                        medications = medications,
+                        onSubmit = { med, amount, unit, route, schedule, notes ->
+                            onCreatePlan(med, amount, unit, route, schedule, notes)
+                            composer = RecordComposerMode.NONE
+                        },
+                    )
+
+                    RecordComposerMode.EFFECT -> EffectComposerPlate(
+                        medications = medications,
+                        onSubmit = { medId, cat, desc, sev, dur, observedAt ->
+                            onAddEffect(medId, cat, desc, sev, dur, observedAt)
+                            composer = RecordComposerMode.NONE
+                        },
+                    )
+
+                    RecordComposerMode.HEALTH -> HealthComposerPlate(
+                        onSubmit = { type, name, value, unit, notes, measuredAt ->
+                            onAddHealth(type, name, value, unit, notes, measuredAt)
+                            composer = RecordComposerMode.NONE
+                        },
+                    )
+
+                    RecordComposerMode.NONE -> Unit
+                }
+            }
+        }
+
+        // Sub-tab Connected Button Group
+        item {
+            QuietConnectedButtonGroup(
+                options = RecordSubTab.entries,
+                selected = subTab,
+                labelOf = { it.label },
+                onSelect = { subTab = it },
+            )
+        }
+
+        when (subTab) {
+            RecordSubTab.DOSES -> {
+                if (doseRecords.isEmpty()) {
+                    item {
+                        QuietEmptyPlate(
+                            title = if (medications.isEmpty()) "请先在药库添加个人药物" else "暂无用药记录",
+                            actionLabel = if (medications.isEmpty()) "前往药库" else "记一次用药",
+                            onAction = {
+                                if (medications.isEmpty()) onNavigateToLibrary()
+                                else composer = RecordComposerMode.DOSE
+                            },
+                        )
+                    }
+                } else {
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            doseRecords.forEachIndexed { idx, record ->
+                                val medName = medById[record.medicationInstanceId]?.displayName ?: "未知药物"
+                                val isCorrected = record.status == DoseRecordStatus.CORRECTED
+                                val isEditing = correctingDoseId == record.id
+                                val takenText = record.takenAt.toLocalParts().formatShortDateTime()
+                                QuietSegmentedRow(
+                                    index = idx,
+                                    count = doseRecords.size,
+                                    title = "$medName · ${record.route.zhLabel()}",
+                                    subtitle = "$takenText · ${record.planId?.let { "按计划" } ?: "临时用药"}",
+                                    value = if (isCorrected) "已修正" else "${record.actualDose.value.raw} ${record.actualDose.unit}",
+                                    valueColor = if (isCorrected) c.rose else c.inkBlue,
+                                    detail = listOfNotNull(
+                                        "${record.actualDose.value.raw} ${record.actualDose.unit} · ${record.status.zhLabel()} · 服药时间 $takenText",
+                                        record.notes,
+                                    ).joinToString("\n"),
+                                    expandedContent = if (!isCorrected) {
+                                        {
+                                            if (!isEditing) {
+                                                QuietTonalButton(
+                                                    text = "修正剂量",
+                                                    onClick = { correctingDoseId = record.id },
+                                                )
+                                            } else {
+                                                var corrAmount by remember(record.id) { mutableStateOf(record.actualDose.value.raw) }
+                                                var corrUnit by remember(record.id) { mutableStateOf(record.actualDose.unit) }
+                                                var corrNotes by remember(record.id) { mutableStateOf(record.notes.orEmpty()) }
+                                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                    QuietTextField(corrAmount, { corrAmount = it }, "修正剂量", Modifier.weight(1f))
+                                                    QuietTextField(corrUnit, { corrUnit = it }, "单位", Modifier.weight(0.8f))
+                                                }
+                                                QuietTextField(corrNotes, { corrNotes = it }, "备注")
+                                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                    QuietPrimaryButton(
+                                                        text = "保存修正",
+                                                        onClick = {
+                                                            onCorrectDose(record, corrAmount, corrUnit, corrNotes) {
+                                                                correctingDoseId = null
+                                                            }
+                                                        },
+                                                        enabled = corrAmount.isNotBlank() && corrUnit.isNotBlank(),
+                                                    )
+                                                    QuietTonalButton(
+                                                        text = "取消",
+                                                        onClick = { correctingDoseId = null },
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Collapsible Audit Log Disclosure
+                if (recentAudits.isNotEmpty()) {
+                    item {
+                        QuietSegmentedRow(
+                            index = 0,
+                            count = 1,
+                            title = "操作审计",
+                            value = "${recentAudits.size} 条",
+                            valueColor = c.inkSecondary,
+                            expandedContent = {
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    recentAudits.take(15).forEach { ev ->
+                                        Text(
+                                            text = "${ev.entityType} · ${ev.action}" +
+                                                (ev.payload?.let { " · $it" } ?: ""),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = c.inkSecondary,
+                                        )
+                                    }
+                                }
+                            },
+                        )
+                    }
+                }
+            }
+
+            RecordSubTab.PLANS -> {
+                item {
+                    QuietSectionHeading(
+                        title = "用药计划",
+                        trailing = {
+                            QuietPill(
+                                text = if (composer == RecordComposerMode.PLAN) "收起" else "+ 新建",
+                                highlighted = composer != RecordComposerMode.PLAN,
+                                onClick = {
+                                    if (medications.isEmpty()) onNavigateToLibrary()
+                                    else composer = if (composer == RecordComposerMode.PLAN) RecordComposerMode.NONE else RecordComposerMode.PLAN
+                                },
+                            )
+                        },
+                    )
+                }
+
+                if (plans.isEmpty()) {
+                    item {
+                        QuietEmptyPlate(
+                            title = "暂无用药计划",
+                            actionLabel = if (medications.isEmpty()) "前往药库" else "新建计划",
+                            onAction = {
+                                if (medications.isEmpty()) onNavigateToLibrary()
+                                else composer = RecordComposerMode.PLAN
+                            },
+                        )
+                    }
+                } else {
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            plans.forEachIndexed { idx, plan ->
+                                val medName = medById[plan.medicationInstanceId]?.displayName ?: "未知药物"
+                                val cur = plan.currentRevision
+                                val isRevising = revisingPlanId == plan.id
+                                val loadedRevs = expandedPlanRevs[plan.id]
+
+                                QuietSegmentedRow(
+                                    index = idx,
+                                    count = plans.size,
+                                    title = "$medName · ${cur?.scheduleSummary ?: "计划"}",
+                                    subtitle = cur?.let { "${it.plannedDose.value.raw} ${it.plannedDose.unit} · ${it.route.zhLabel()}" },
+                                    value = "${plan.status.zhLabel()} · #${cur?.revisionNumber ?: 0}",
+                                    valueColor = when (plan.status) {
+                                        PlanStatus.ACTIVE -> c.inkBlue
+                                        PlanStatus.PAUSED -> c.rose
+                                        else -> c.inkSecondary
+                                    },
+                                    expandedContent = {
+                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            QuietTonalButton(
+                                                text = if (isRevising) "取消修订" else "修订计划",
+                                                onClick = { revisingPlanId = if (isRevising) null else plan.id },
+                                            )
+                                            QuietTonalButton(
+                                                text = if (loadedRevs != null) "隐藏历史" else "版本历史",
+                                                onClick = {
+                                                    if (loadedRevs != null) {
+                                                        expandedPlanRevs = expandedPlanRevs - plan.id
+                                                    } else {
+                                                        scope.launch {
+                                                            val list = onLoadPlanRevisions(plan.id)
+                                                            expandedPlanRevs = expandedPlanRevs + (plan.id to list)
+                                                        }
+                                                    }
+                                                },
+                                            )
+                                        }
+
+                                        if (isRevising) {
+                                            var revStatus by remember(plan) { mutableStateOf(plan.status) }
+                                            var revAmount by remember(plan) { mutableStateOf(cur?.plannedDose?.value?.raw.orEmpty()) }
+                                            var revUnit by remember(plan) { mutableStateOf(cur?.plannedDose?.unit ?: "mg") }
+                                            var revRoute by remember(plan) { mutableStateOf(cur?.route ?: AdministrationRoute.ORAL) }
+                                            var revSchedule by remember(plan) { mutableStateOf(cur?.scheduleSummary.orEmpty()) }
+                                            var revNotes by remember(plan) { mutableStateOf(cur?.notes.orEmpty()) }
+
+                                            QuietConnectedButtonGroup(
+                                                options = PlanStatus.entries,
+                                                selected = revStatus,
+                                                labelOf = { it.zhLabel() },
+                                                onSelect = { revStatus = it },
+                                                inPlate = true,
+                                            )
+                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                QuietTextField(revAmount, { revAmount = it }, "剂量", Modifier.weight(1f))
+                                                QuietTextField(revUnit, { revUnit = it }, "单位", Modifier.weight(0.8f))
+                                            }
+                                            Row(
+                                                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                            ) {
+                                                AdministrationRoute.entries.forEach { r ->
+                                                    QuietPill(r.zhLabel(), highlighted = revRoute == r, onClick = { revRoute = r })
+                                                }
+                                            }
+                                            QuietTextField(revSchedule, { revSchedule = it }, "频次方案")
+                                            QuietTextField(revNotes, { revNotes = it }, "备注")
+                                            QuietPrimaryButton(
+                                                text = "保存新版本",
+                                                onClick = {
+                                                    onRevisePlan(plan, revStatus, revAmount, revUnit, revRoute, revSchedule, revNotes) {
+                                                        revisingPlanId = null
+                                                        if (expandedPlanRevs.containsKey(plan.id)) {
+                                                            scope.launch {
+                                                                expandedPlanRevs = expandedPlanRevs + (plan.id to onLoadPlanRevisions(plan.id))
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                enabled = revAmount.isNotBlank() && revUnit.isNotBlank() && revSchedule.isNotBlank(),
+                                            )
+                                        }
+
+                                        loadedRevs?.let { revs ->
+                                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                revs.forEach { r ->
+                                                    Text(
+                                                        text = "#${r.revisionNumber} · ${r.plannedDose.value.raw} ${r.plannedDose.unit} ${r.route.zhLabel()} · ${r.scheduleSummary}",
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = c.inkSecondary,
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            RecordSubTab.TIMELINE -> {
+                item {
+                    Row(
+                        modifier = Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        QuietTimelineFilter.entries.forEach { f ->
+                            QuietPill(f.label, highlighted = timelineFilter == f, onClick = { timelineFilter = f })
+                        }
+                    }
+                }
+
+                if (timelineItems.isEmpty()) {
+                    item {
+                        QuietEmptyPlate(title = "当前筛选下暂无时间轴条目")
+                    }
+                } else {
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            timelineItems.forEachIndexed { idx, row ->
+                                val timeText = RecordedTime(row.millis, RecordedTime.now().zoneId)
+                                    .toLocalParts()
+                                    .formatShortDateTime()
+                                QuietSegmentedRow(
+                                    index = idx,
+                                    count = timelineItems.size,
+                                    title = row.title,
+                                    subtitle = timeText,
+                                    value = row.value,
+                                    valueColor = if (row.isRose) c.rose else c.inkBlue,
+                                    detail = row.detail,
+                                    expandedContent = row.deleteId?.let { delId ->
+                                        {
+                                            QuietDeleteButton(
+                                                onClick = {
+                                                    if (row.filter == QuietTimelineFilter.EFFECTS) onDeleteEffect(delId)
+                                                    else onDeleteHealth(delId)
+                                                },
+                                            )
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        item { Spacer(Modifier.height(12.dp)) }
+    }
+}
+
+@Composable
+private fun DoseComposerPlate(
+    medications: List<MedicationInstance>,
+    plans: List<MedicationPlan>,
+    onSubmit: (MedicationInstance, EntityId?, String, String, AdministrationRoute, RecordedTime, DoseRecordStatus, String) -> Unit,
+) {
+    val c = QLColors
+    var selectedMedId by remember { mutableStateOf(medications.firstOrNull()?.id) }
+    var selectedPlanId by remember { mutableStateOf<EntityId?>(null) }
+    var amount by remember { mutableStateOf("") }
+    var unit by remember { mutableStateOf("mg") }
+    var route by remember { mutableStateOf(AdministrationRoute.ORAL) }
+    var resolvedTakenAt by remember { mutableStateOf<RecordedTime?>(RecordedTime.now()) }
+    var status by remember { mutableStateOf(DoseRecordStatus.TAKEN) }
+    var notes by remember { mutableStateOf("") }
+
+    val selectedMed = medications.firstOrNull { it.id == selectedMedId } ?: medications.firstOrNull()
+    val activePlans = remember(plans, selectedMed) {
+        if (selectedMed == null) emptyList()
+        else plans.filter { it.medicationInstanceId == selectedMed.id && it.status == PlanStatus.ACTIVE }
+    }
+
+    QuietPlate {
+        Text("记录用药", style = MaterialTheme.typography.titleLarge, color = c.ink)
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            medications.forEach { med ->
+                QuietPill(
+                    text = med.displayName,
+                    highlighted = selectedMed?.id == med.id,
+                    onClick = {
+                        selectedMedId = med.id
+                        selectedPlanId = null
+                    },
+                )
+            }
+        }
+        if (activePlans.isNotEmpty()) {
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                activePlans.forEach { p ->
+                    val rev = p.currentRevision
+                    QuietPill(
+                        text = rev?.let { "计划 ${it.plannedDose.value.raw}${it.plannedDose.unit}" } ?: "关联计划",
+                        highlighted = selectedPlanId == p.id,
+                        rose = selectedPlanId != p.id,
+                        onClick = {
+                            if (selectedPlanId == p.id) {
+                                selectedPlanId = null
+                            } else {
+                                selectedPlanId = p.id
+                                if (rev != null) {
+                                    amount = rev.plannedDose.value.raw
+                                    unit = rev.plannedDose.unit
+                                    route = rev.route
+                                }
+                            }
+                        },
+                    )
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuietTextField(amount, { amount = it }, "实际剂量", Modifier.weight(1f))
+            QuietTextField(unit, { unit = it }, "单位", Modifier.weight(0.75f))
+        }
+
+        QuietDateTimePicker(
+            title = "服药时间",
+            onTimeChange = { resolvedTakenAt = it },
+        )
+
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            AdministrationRoute.entries.forEach { r ->
+                QuietPill(r.zhLabel(), highlighted = route == r, onClick = { route = r })
+            }
+        }
+        QuietConnectedButtonGroup(
+            options = listOf(DoseRecordStatus.TAKEN, DoseRecordStatus.NOT_TAKEN, DoseRecordStatus.UNKNOWN),
+            selected = status,
+            labelOf = { it.zhLabel() },
+            onSelect = { status = it },
+            inPlate = true,
+        )
+        QuietTextField(notes, { notes = it }, "备注（可选）")
+        QuietPrimaryButton(
+            text = "保存记录",
+            onClick = {
+                val med = selectedMed ?: return@QuietPrimaryButton
+                val takenAt = resolvedTakenAt ?: return@QuietPrimaryButton
+                onSubmit(med, selectedPlanId, amount, unit, route, takenAt, status, notes)
+            },
+            enabled = selectedMed != null && amount.isNotBlank() && unit.isNotBlank() && resolvedTakenAt != null,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
+private fun PlanComposerPlate(
+    medications: List<MedicationInstance>,
+    onSubmit: (MedicationInstance, String, String, AdministrationRoute, String, String) -> Unit,
+) {
+    var selectedMedId by remember { mutableStateOf(medications.firstOrNull()?.id) }
+    var amount by remember { mutableStateOf("") }
+    var unit by remember { mutableStateOf("mg") }
+    var route by remember { mutableStateOf(AdministrationRoute.ORAL) }
+    var schedule by remember { mutableStateOf("") }
+    var notes by remember { mutableStateOf("") }
+    val selectedMed = medications.firstOrNull { it.id == selectedMedId } ?: medications.firstOrNull()
+
+    QuietPlate {
+        Text("新建计划", style = MaterialTheme.typography.titleLarge, color = QLColors.ink)
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            medications.forEach { med ->
+                QuietPill(med.displayName, highlighted = selectedMed?.id == med.id, onClick = { selectedMedId = med.id })
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuietTextField(amount, { amount = it }, "计划剂量", Modifier.weight(1f))
+            QuietTextField(unit, { unit = it }, "单位", Modifier.weight(0.75f))
+        }
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            AdministrationRoute.entries.forEach { r ->
+                QuietPill(r.zhLabel(), highlighted = route == r, onClick = { route = r })
+            }
+        }
+        QuietTextField(schedule, { schedule = it }, "频次方案（如 每日早一次）")
+        QuietTextField(notes, { notes = it }, "备注（可选）")
+        QuietPrimaryButton(
+            text = "创建计划",
+            onClick = {
+                val med = selectedMed ?: return@QuietPrimaryButton
+                onSubmit(med, amount, unit, route, schedule, notes)
+            },
+            enabled = selectedMed != null && amount.isNotBlank() && unit.isNotBlank() && schedule.isNotBlank(),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
+private fun EffectComposerPlate(
+    medications: List<MedicationInstance>,
+    onSubmit: (EntityId?, ObservedEffectCategory, String, Int?, Int?, RecordedTime) -> Unit,
+) {
+    var medId by remember { mutableStateOf<EntityId?>(null) }
+    var category by remember { mutableStateOf(ObservedEffectCategory.SUBJECTIVE) }
+    var desc by remember { mutableStateOf("") }
+    var severity by remember { mutableStateOf("") }
+    var duration by remember { mutableStateOf("") }
+    var observedAt by remember { mutableStateOf<RecordedTime?>(RecordedTime.now()) }
+
+    QuietPlate {
+        Text("药效观察", style = MaterialTheme.typography.titleLarge, color = QLColors.ink)
+        if (medications.isNotEmpty()) {
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                medications.forEach { med ->
+                    QuietPill(
+                        text = med.displayName,
+                        highlighted = medId == med.id,
+                        onClick = { medId = if (medId == med.id) null else med.id },
+                    )
+                }
+            }
+        }
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            ObservedEffectCategory.entries.forEach { cat ->
+                QuietPill(cat.zhLabel(), highlighted = category == cat, onClick = { category = cat })
+            }
+        }
+        QuietTextField(desc, { desc = it }, "观察描述")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuietTextField(severity, { severity = it }, "强度 1–10", Modifier.weight(1f))
+            QuietTextField(duration, { duration = it }, "持续（分钟）", Modifier.weight(1f))
+        }
+        QuietDateTimePicker(
+            title = "观察时间",
+            onTimeChange = { observedAt = it },
+        )
+        QuietPrimaryButton(
+            text = "保存观察",
+            onClick = {
+                val ts = observedAt ?: return@QuietPrimaryButton
+                onSubmit(
+                    medId,
+                    category,
+                    desc.trim(),
+                    severity.trim().toIntOrNull()?.coerceIn(1, 10),
+                    duration.trim().toIntOrNull()?.takeIf { it > 0 },
+                    ts,
+                )
+            },
+            enabled = desc.isNotBlank() && observedAt != null,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
+private fun HealthComposerPlate(
+    onSubmit: (HealthRecordType, String, String, String?, String?, RecordedTime) -> Unit,
+) {
+    var type by remember { mutableStateOf(HealthRecordType.LAB) }
+    var name by remember { mutableStateOf("") }
+    var value by remember { mutableStateOf("") }
+    var unit by remember { mutableStateOf("") }
+    var notes by remember { mutableStateOf("") }
+    var measuredAt by remember { mutableStateOf<RecordedTime?>(RecordedTime.now()) }
+
+    QuietPlate {
+        Text("检查与体征", style = MaterialTheme.typography.titleLarge, color = QLColors.ink)
+        QuietConnectedButtonGroup(
+            options = HealthRecordType.entries,
+            selected = type,
+            labelOf = { it.zhLabel() },
+            onSelect = { type = it },
+            inPlate = true,
+        )
+        QuietTextField(name, { name = it }, "指标名称")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuietTextField(value, { value = it }, "数值", Modifier.weight(1f))
+            QuietTextField(unit, { unit = it }, "单位", Modifier.weight(0.8f))
+        }
+        QuietDateTimePicker(
+            title = "测量时间",
+            onTimeChange = { measuredAt = it },
+        )
+        QuietTextField(notes, { notes = it }, "备注（可选）")
+        QuietPrimaryButton(
+            text = "保存检查",
+            onClick = {
+                val ts = measuredAt ?: return@QuietPrimaryButton
+                onSubmit(type, name.trim(), value.trim(), unit.trim().ifBlank { null }, notes.trim().ifBlank { null }, ts)
+            },
+            enabled = name.isNotBlank() && value.isNotBlank() && measuredAt != null,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}

@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run all JVM unit & catalog validation tests
+        run: >
+          ./gradlew
+          :core:common:jvmTest
+          :core:security:jvmTest
+          :core:database:jvmTest
+          :core:data:jvmTest
+          :engine:pk-engine:jvmTest
+          :engine:report-engine:jvmTest
+          :integration:drug-catalog:jvmTest
+          :integration:import-export:jvmTest
+          :integration:backup:jvmTest
+          :app:shared:jvmTest
+          :app:desktopApp:compileKotlin
+          --console=plain

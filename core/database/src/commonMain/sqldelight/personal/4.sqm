@@ -1,0 +1,49 @@
+CREATE TABLE effect_record (
+    id TEXT NOT NULL PRIMARY KEY,
+    medication_instance_id TEXT REFERENCES medication_instance(id),
+    dose_record_id TEXT REFERENCES dose_record(id),
+    observed_at_millis INTEGER NOT NULL,
+    observed_at_zone TEXT NOT NULL,
+    duration_minutes INTEGER,
+    effect_category TEXT NOT NULL,
+    description TEXT NOT NULL,
+    severity INTEGER,
+    deleted_at_millis INTEGER
+);
+
+CREATE INDEX idx_effect_record_med_id ON effect_record(medication_instance_id);
+CREATE INDEX idx_effect_record_observed_at ON effect_record(observed_at_millis);
+
+CREATE TABLE health_record (
+    id TEXT NOT NULL PRIMARY KEY,
+    record_type TEXT NOT NULL,
+    name TEXT NOT NULL,
+    value TEXT NOT NULL,
+    unit TEXT,
+    measured_at_millis INTEGER NOT NULL,
+    measured_at_zone TEXT NOT NULL,
+    notes TEXT,
+    deleted_at_millis INTEGER
+);
+
+CREATE INDEX idx_health_record_measured_at ON health_record(measured_at_millis);
+
+CREATE TABLE pk_curve (
+    id TEXT NOT NULL PRIMARY KEY,
+    medication_instance_id TEXT NOT NULL REFERENCES medication_instance(id),
+    tier TEXT NOT NULL,
+    confidence_badge TEXT NOT NULL,
+    concentration_unit TEXT NOT NULL,
+    cmax REAL NOT NULL,
+    tmax_hours REAL NOT NULL,
+    ctrough REAL,
+    auc_window REAL NOT NULL,
+    css_avg REAL,
+    accumulation_ratio REAL,
+    payload_json TEXT,
+    generated_at_millis INTEGER NOT NULL,
+    generated_at_zone TEXT NOT NULL,
+    deleted_at_millis INTEGER
+);
+
+CREATE INDEX idx_pk_curve_med_id ON pk_curve(medication_instance_id);

@@ -1,0 +1,63 @@
+ALTER TABLE drug ADD COLUMN systematic_name TEXT;
+ALTER TABLE drug ADD COLUMN cas_number TEXT;
+ALTER TABLE drug ADD COLUMN pharmacology_markdown TEXT;
+ALTER TABLE drug ADD COLUMN toxicology_markdown TEXT;
+ALTER TABLE drug ADD COLUMN effects_markdown TEXT;
+
+CREATE INDEX idx_drug_cas_number ON drug(cas_number);
+
+CREATE TABLE drug_alias (
+    id TEXT NOT NULL PRIMARY KEY,
+    drug_id TEXT NOT NULL REFERENCES drug(id) ON DELETE CASCADE,
+    alias TEXT NOT NULL,
+    alias_type TEXT NOT NULL,
+    language TEXT
+);
+
+CREATE INDEX idx_drug_alias_drug_id ON drug_alias(drug_id);
+CREATE INDEX idx_drug_alias_alias ON drug_alias(alias);
+
+CREATE TABLE drug_activity_class (
+    drug_id TEXT NOT NULL REFERENCES drug(id) ON DELETE CASCADE,
+    activity_class TEXT NOT NULL,
+    PRIMARY KEY (drug_id, activity_class)
+);
+
+CREATE INDEX idx_drug_activity_class_class ON drug_activity_class(activity_class);
+
+CREATE TABLE drug_target (
+    id TEXT NOT NULL PRIMARY KEY,
+    drug_id TEXT NOT NULL REFERENCES drug(id) ON DELETE CASCADE,
+    target_name TEXT NOT NULL,
+    target_type TEXT,
+    action TEXT,
+    affinity TEXT
+);
+
+CREATE INDEX idx_drug_target_drug_id ON drug_target(drug_id);
+
+CREATE TABLE drug_effect (
+    id TEXT NOT NULL PRIMARY KEY,
+    drug_id TEXT NOT NULL REFERENCES drug(id) ON DELETE CASCADE,
+    category TEXT NOT NULL,
+    name TEXT NOT NULL,
+    description TEXT
+);
+
+CREATE INDEX idx_drug_effect_drug_id ON drug_effect(drug_id);
+
+CREATE TABLE drug_evidence (
+    drug_id TEXT NOT NULL REFERENCES drug(id) ON DELETE CASCADE,
+    evidence_source_id TEXT NOT NULL REFERENCES evidence_source(id) ON DELETE CASCADE,
+    section TEXT NOT NULL,
+    PRIMARY KEY (drug_id, evidence_source_id, section)
+);
+
+CREATE TABLE import_batch (
+    id TEXT NOT NULL PRIMARY KEY,
+    source_name TEXT NOT NULL,
+    source_version TEXT,
+    item_count INTEGER NOT NULL,
+    imported_at_millis INTEGER NOT NULL,
+    imported_at_zone TEXT NOT NULL
+);
