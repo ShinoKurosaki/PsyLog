@@ -22,10 +22,16 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "PsyLog"
-            packageVersion = "0.1.0"
+            packageVersion = "0.1.1"
             description = "Local-first Personal Medication & Pharmacology Management"
             vendor = "ShinoKurosaki"
             modules("java.sql", "java.naming", "java.desktop", "jdk.crypto.ec")
+            windows {
+                iconFile.set(project.file("src/main/resources/icon.ico"))
+            }
+            linux {
+                iconFile.set(project.file("src/main/resources/icon.png"))
+            }
         }
     }
 }

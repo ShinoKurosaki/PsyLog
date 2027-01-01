@@ -1,6 +1,8 @@
 package org.shinokurosaki.psylog
 
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import org.shinokurosaki.psylog.core.data.PsyLogDataContainer
@@ -9,6 +11,7 @@ import org.shinokurosaki.psylog.core.security.AppLockManager
 import org.shinokurosaki.psylog.core.security.FieldEncryptor
 import org.shinokurosaki.psylog.core.security.JvmAppLockStore
 import org.shinokurosaki.psylog.core.security.JvmMasterKeyStore
+import javax.imageio.ImageIO
 
 fun main() = application {
     val dataContainer = remember {
@@ -21,9 +24,14 @@ fun main() = application {
     val updateConfigStore = remember { JvmCatalogUpdateConfigStore() }
     val nativeFilePicker = remember { JvmNativeFilePicker() }
     val appLockManager = remember { AppLockManager(JvmAppLockStore()) }
+    val windowIcon = remember {
+        val stream = Thread.currentThread().contextClassLoader?.getResourceAsStream("icon.png")
+        stream?.use { ImageIO.read(it) }?.toComposeImageBitmap()?.let(::BitmapPainter)
+    }
     Window(
         onCloseRequest = ::exitApplication,
         title = "PsyLog",
+        icon = windowIcon,
     ) {
         App(
             dataContainer = dataContainer,
