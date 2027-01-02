@@ -91,13 +91,15 @@ class AndroidPlanReminderScheduler(
                 intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
-            runCatching {
+            try {
                 alarmManager.setAndAllowWhileIdle(
                     AlarmManager.RTC_WAKEUP,
                     item.triggerAtEpochMillis,
                     pending,
                 )
                 scheduledCodes += requestCode.toString()
+            } catch (_: Throwable) {
+                // Gracefully skip if OEM restricts background alarms
             }
         }
 

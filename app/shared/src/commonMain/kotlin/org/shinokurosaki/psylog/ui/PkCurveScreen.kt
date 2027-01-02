@@ -60,10 +60,12 @@ import org.shinokurosaki.psylog.core.domain.model.DoseRecord
 import org.shinokurosaki.psylog.core.domain.model.DoseRecordStatus
 import org.shinokurosaki.psylog.core.domain.model.EffectRecord
 import org.shinokurosaki.psylog.core.domain.model.MedicationInstance
+import org.shinokurosaki.psylog.core.domain.model.MedicationPlan
 import org.shinokurosaki.psylog.core.domain.model.PkCurveSnapshot
 import org.shinokurosaki.psylog.core.domain.model.PkObservation
 import org.shinokurosaki.psylog.core.domain.model.PkParameterProfile
 import org.shinokurosaki.psylog.core.domain.model.PkParameterSource
+import org.shinokurosaki.psylog.core.domain.model.PlanStatus
 import org.shinokurosaki.psylog.engine.pk.DdiActiveDrugInput
 import org.shinokurosaki.psylog.engine.pk.DdiEngine
 import org.shinokurosaki.psylog.engine.pk.DdiEvaluationResult
@@ -79,6 +81,8 @@ import org.shinokurosaki.psylog.engine.pk.PkPatientCovariates
 import org.shinokurosaki.psylog.engine.pk.PkSimulationRequest
 import org.shinokurosaki.psylog.engine.pk.PkSimulationResult
 import org.shinokurosaki.psylog.engine.pk.PkUnitConverter
+import org.shinokurosaki.psylog.engine.pk.PlanScheduleEngine
+import org.shinokurosaki.psylog.engine.pk.ScheduledDoseOccurrence
 import org.shinokurosaki.psylog.ui.theme.QLColors
 import org.shinokurosaki.psylog.ui.theme.QuietConnectedButtonGroup
 import org.shinokurosaki.psylog.ui.theme.QuietDeleteButton
@@ -112,6 +116,7 @@ private data class CurveEventMarker(
     val id: String,
     val timeHours: Double,
     val isEffect: Boolean,
+    val isPlanned: Boolean = false,
     val label: String,
 )
 
@@ -123,7 +128,9 @@ private data class ActiveDrugCurveSeries(
     val doseEvents: List<PkDoseEvent>,
     val result: PkSimulationResult,
     val baselineResult: PkSimulationResult? = null,
+    val baselineLabel: String? = null,
     val ddiClMultiplier: Double? = null,
+    val projectedFutureDoseCount: Int = 0,
     val currentConcentration: Double,
     val peakInWindow: Double,
 )
@@ -132,6 +139,7 @@ private data class ActiveDrugCurveSeries(
 fun PkCurveScreen(
     medications: List<MedicationInstance>,
     catalogDrugs: List<CatalogDrug>,
+    plans: List<MedicationPlan>,
     doseRecords: List<DoseRecord>,
     pkObservations: List<PkObservation>,
     effectRecords: List<EffectRecord>,
@@ -180,6 +188,11 @@ fun PkCurveScreen(
         mutableStateOf(DdiEvaluationResult(emptyList(), emptyMap(), emptyMap()))
     }
     var enableDdiPkModulation by remember { mutableStateOf(false) }
+    val hasSchedulableActivePlans = remember(plans) {
+        plans.any { it.status == PlanStatus.ACTIVE && PlanScheduleEngine.resolveEffectiveSchedule(it.currentRevision) != null }
+    }
+    var projectFuturePlans by remember { mutableStateOf(false) }
+    var projectedOccurrences by remember { mutableStateOf<List<ScheduledDoseOccurrence>>(emptyList()) }
     var nowAnchor by remember { mutableStateOf(RecordedTime.now()) }
     var probedTimeHours by remember { mutableStateOf<Double?>(null) }
     var refreshNonce by remember { mutableIntStateOf(0) }
@@ -197,14 +210,16 @@ fun PkCurveScreen(
 
     val scope = rememberCoroutineScope()
 
-    // Automatically evaluate ALL medications that have doses + PK profiles on a shared timeline centered on t=0 (now).
+    // Automatically evaluate ALL medications that have doses (or projected future plan doses) + PK profiles on a shared timeline centered on t=0 (now).
     LaunchedEffect(
         medications,
         catalogDrugs,
+        plans,
         doseRecords,
         windowPreset,
         bodyWeightText,
         enableDdiPkModulation,
+        projectFuturePlans,
         refreshNonce,
         seriesColors,
     ) {
@@ -214,6 +229,7 @@ fun PkCurveScreen(
         val weight = bodyWeightText.toDoubleOrNull()?.takeIf { it > 0.0 } ?: savedBodyWeightKg ?: 70.0
         val startH = -windowPreset.hours * 0.25
         val endH = windowPreset.hours * 0.75
+        val endMillis = nowMillis + (endH * 3_600_000.0).toLong()
         val lookbackMillis = nowMillis - 30L * 24L * 3_600_000L
 
         val catalogById = catalogDrugs.associateBy { it.id }
@@ -229,6 +245,23 @@ fun PkCurveScreen(
             }
         }
 
+        val allFutureOccs = if (projectFuturePlans) {
+            plans.flatMap { plan ->
+                PlanScheduleEngine.expandPlanOccurrences(
+                    plan = plan,
+                    fromMillis = nowMillis + 60_000L,
+                    toMillis = endMillis,
+                    zoneId = now.zoneId,
+                    recentTakenDoses = doseRecords,
+                    deduplicateTaken = true,
+                )
+            }
+        } else {
+            emptyList()
+        }
+        projectedOccurrences = allFutureOccs
+        val futureByMed = allFutureOccs.groupBy { it.medicationInstanceId }
+
         val baselineBuilt = mutableListOf<ActiveDrugCurveSeries>()
         var colorIdx = 0
 
@@ -240,27 +273,37 @@ fun PkCurveScreen(
                         it.takenAt.epochMillis >= lookbackMillis
                 }
                 .sortedBy { it.takenAt.epochMillis }
-            if (medDoses.isEmpty()) continue
+            val medFutureOccs = futureByMed[med.id].orEmpty()
+            if (medDoses.isEmpty() && medFutureOccs.isEmpty()) continue
 
-            val preferredRoute = medDoses.last().route
+            val preferredRoute = medDoses.lastOrNull()?.route
+                ?: medFutureOccs.firstOrNull()?.route
+                ?: AdministrationRoute.ORAL
             val profile = onResolveProfile(med, preferredRoute)
                 ?: AdministrationRoute.entries.firstNotNullOfOrNull { r ->
                     if (r == preferredRoute) null else onResolveProfile(med, r)
                 }
                 ?: continue
 
-            val events = medDoses.mapNotNull { rec ->
+            val actualEvents = medDoses.mapNotNull { rec ->
                 val raw = rec.actualDose.value.raw.toDoubleOrNull() ?: return@mapNotNull null
                 val mg = PkUnitConverter.doseToMg(raw, rec.actualDose.unit) ?: return@mapNotNull null
                 val tH = (rec.takenAt.epochMillis - nowMillis) / 3_600_000.0
                 PkDoseEvent(timeHours = tH, doseMg = mg, route = rec.route)
             }
-            if (events.isEmpty()) continue
+            val plannedEvents = medFutureOccs.mapNotNull { occ ->
+                val raw = occ.plannedDose.value.raw.toDoubleOrNull() ?: return@mapNotNull null
+                val mg = PkUnitConverter.doseToMg(raw, occ.plannedDose.unit) ?: return@mapNotNull null
+                val tH = (occ.scheduledAt.epochMillis - nowMillis) / 3_600_000.0
+                PkDoseEvent(timeHours = tH, doseMg = mg, route = occ.route)
+            }
+            val combinedEvents = (actualEvents + plannedEvents).sortedBy { it.timeHours }
+            if (combinedEvents.isEmpty()) continue
 
             val sim = PkEngine.simulate(
                 PkSimulationRequest(
                     profile = profile,
-                    doses = events,
+                    doses = combinedEvents,
                     covariates = PkPatientCovariates(bodyWeightKg = weight),
                     startHours = startH,
                     endHours = endH,
@@ -269,6 +312,22 @@ fun PkCurveScreen(
                 )
             )
             if (sim.points.isEmpty()) continue
+
+            val washoutBaseline = if (plannedEvents.isNotEmpty() && actualEvents.isNotEmpty()) {
+                PkEngine.simulate(
+                    PkSimulationRequest(
+                        profile = profile,
+                        doses = actualEvents,
+                        covariates = PkPatientCovariates(bodyWeightKg = weight),
+                        startHours = startH,
+                        endHours = endH,
+                        sampleCount = 160,
+                        monteCarloSamples = 0,
+                    )
+                ).takeIf { it.points.isNotEmpty() }
+            } else {
+                null
+            }
 
             val currentConc = interpolateAtTime(sim.points, 0.0)
             val peakWin = sim.points.maxOfOrNull { it.median } ?: 0.0
@@ -280,8 +339,11 @@ fun PkCurveScreen(
                     profile = profile,
                     route = profile.route,
                     color = seriesColors[colorIdx % seriesColors.size],
-                    doseEvents = events,
+                    doseEvents = combinedEvents,
                     result = sim,
+                    baselineResult = washoutBaseline,
+                    baselineLabel = if (washoutBaseline != null) "虚线为仅已服基线" else null,
+                    projectedFutureDoseCount = plannedEvents.size,
                     currentConcentration = currentConc,
                     peakInWindow = peakWin,
                 )
@@ -334,6 +396,7 @@ fun PkCurveScreen(
                         series.copy(
                             result = ddiSim,
                             baselineResult = series.result,
+                            baselineLabel = "虚线为无合用基线",
                             ddiClMultiplier = mult,
                             currentConcentration = interpolateAtTime(ddiSim.points, 0.0),
                             peakInWindow = ddiSim.points.maxOfOrNull { it.median } ?: 0.0,
@@ -387,7 +450,7 @@ fun PkCurveScreen(
 
     val medNameMap = remember(medications) { medications.associate { it.id to it.displayName } }
     val inWindowEvents = remember(
-        doseRecords, effectRecords, activeSeries, singleAutoSeries, nowAnchor, windowStartH, windowEndH, medNameMap
+        doseRecords, effectRecords, projectedOccurrences, activeSeries, singleAutoSeries, nowAnchor, windowStartH, windowEndH, medNameMap
     ) {
         val allowedIds = if (singleAutoSeries != null) {
             setOf(singleAutoSeries.medication.id)
@@ -406,7 +469,24 @@ fun PkCurveScreen(
                         id = "dose-${d.id.value}",
                         timeHours = relH,
                         isEffect = false,
+                        isPlanned = false,
                         label = "用药 $tStr · $mName${d.actualDose.value.raw}${d.actualDose.unit}",
+                    )
+                }
+            }
+        projectedOccurrences
+            .filter { it.medicationInstanceId in allowedIds }
+            .forEach { occ ->
+                val relH = (occ.scheduledAt.epochMillis - nowAnchor.epochMillis) / 3_600_000.0
+                if (relH in windowStartH..windowEndH) {
+                    val tStr = occ.scheduledAt.toLocalParts().formatTime()
+                    val mName = if (singleAutoSeries != null) "" else "${medNameMap[occ.medicationInstanceId].orEmpty()} "
+                    markers += CurveEventMarker(
+                        id = "plan-${occ.planId.value}-${occ.scheduledAt.epochMillis}",
+                        timeHours = relH,
+                        isEffect = false,
+                        isPlanned = true,
+                        label = "计划 $tStr · $mName${occ.plannedDose.value.raw}${occ.plannedDose.unit}",
                     )
                 }
             }
@@ -421,6 +501,7 @@ fun PkCurveScreen(
                         id = "eff-${e.id.value}",
                         timeHours = relH,
                         isEffect = true,
+                        isPlanned = false,
                         label = "${e.category.zhLabel()} $tStr · $shortDesc",
                     )
                 }
@@ -447,7 +528,14 @@ fun PkCurveScreen(
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        QuietPrimaryButton(text = "去药库配参数", onClick = onNavigateToLibrary)
+                        if (hasSchedulableActivePlans) {
+                            QuietPrimaryButton(
+                                text = "按计划预估未来曲线",
+                                onClick = { projectFuturePlans = true },
+                            )
+                        } else {
+                            QuietPrimaryButton(text = "去药库配参数", onClick = onNavigateToLibrary)
+                        }
                         QuietTonalButton(text = "记一次用药", onClick = onNavigateToRecords)
                     }
                 }
@@ -589,7 +677,9 @@ fun PkCurveScreen(
                         val maxBaseline = activeFocus.baselineResult?.points?.maxOfOrNull { it.median } ?: 0.0
                         val maxObs = obsPlotForFocused.maxOfOrNull { it.second } ?: 0.0
                         val ceil = max(max(maxMain, maxBaseline), maxObs).coerceAtLeast(1e-6) * 1.08
-                        val suffix = if (activeFocus.baselineResult != null && calibratedSim == null) " · 虚线为无合用基线" else ""
+                        val suffix = if (activeFocus.baselineResult != null && calibratedSim == null) {
+                            " · ${activeFocus.baselineLabel ?: "虚线为基线"}"
+                        } else ""
                         "纵轴上限 ${fmtNum(ceil)} ${displayedFocusSim.concentrationUnit}$suffix"
                     } else {
                         "纵轴：各药峰值归一化 0–100%"
@@ -657,7 +747,26 @@ fun PkCurveScreen(
                     }
                 }
 
-                // Compact time window connected group
+                // Compact time window connected group + optional plan future projection pill
+                if (hasSchedulableActivePlans) {
+                    Row(
+                        modifier = Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        QuietPill(
+                            text = if (projectFuturePlans) "按计划预估未来：开" else "按计划预估未来：关",
+                            highlighted = projectFuturePlans,
+                            onClick = {
+                                projectFuturePlans = !projectFuturePlans
+                                calibratedResult = null
+                                calibratedSim = null
+                            },
+                        )
+                        if (projectFuturePlans && projectedOccurrences.isNotEmpty()) {
+                            QuietPill(text = "窗口内计划给药 ${projectedOccurrences.size} 次", rose = true)
+                        }
+                    }
+                }
                 QuietConnectedButtonGroup(
                     options = CurveWindowPreset.entries,
                     selected = windowPreset,
@@ -729,6 +838,7 @@ fun PkCurveScreen(
                                     )
                                     val subParts = listOfNotNull(
                                         series.profile.formulation?.takeIf { !series.medication.displayName.contains(it) },
+                                        series.projectedFutureDoseCount.takeIf { it > 0 }?.let { "含未来计划 $it 次" },
                                         series.ddiClMultiplier?.let { "DDI CL ×${fmtNum(it)}" },
                                         "峰值 ${fmtNum(series.peakInWindow)} $displayUnit",
                                         displayBadge,
@@ -1224,7 +1334,7 @@ private fun QuietMultiDrugChart(
             drawCircle(c.inkBlue, radius = 3.dp.toPx(), center = Offset(xNow, axisY))
         }
 
-        // Co-axial Dose (bottom InkBlue triangle) & Effect (top Rose diamond) event markers
+        // Co-axial Dose (bottom InkBlue triangle), Planned Dose (Rose outline triangle), & Effect (top Rose diamond) event markers
         val triHalf = 4.dp.toPx()
         val triH = 6.dp.toPx()
         val diaR = 4.dp.toPx()
@@ -1238,7 +1348,11 @@ private fun QuietMultiDrugChart(
                         lineTo(x + triHalf, axisY)
                         close()
                     }
-                    drawPath(tri, color = c.inkBlue.copy(alpha = 0.78f))
+                    if (ev.isPlanned) {
+                        drawPath(tri, color = c.rose.copy(alpha = 0.85f), style = Stroke(1.3.dp.toPx()))
+                    } else {
+                        drawPath(tri, color = c.inkBlue.copy(alpha = 0.78f))
+                    }
                 } else {
                     val cy = padTop + diaR
                     val diamond = Path().apply {

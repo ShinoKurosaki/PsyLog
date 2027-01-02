@@ -40,6 +40,7 @@ import kotlinx.coroutines.launch
 import org.shinokurosaki.psylog.core.common.DecimalAmount
 import org.shinokurosaki.psylog.core.common.EntityId
 import org.shinokurosaki.psylog.core.common.RecordedTime
+import org.shinokurosaki.psylog.core.common.toLocalParts
 import org.shinokurosaki.psylog.core.data.PsyLogDataContainer
 import org.shinokurosaki.psylog.core.domain.model.AuditEvent
 import org.shinokurosaki.psylog.core.domain.model.CatalogDrug
@@ -58,6 +59,7 @@ import org.shinokurosaki.psylog.core.domain.model.Report
 import org.shinokurosaki.psylog.core.domain.model.ReportExportFormat
 import org.shinokurosaki.psylog.core.security.AppLockManager
 import org.shinokurosaki.psylog.core.security.InMemoryAppLockStore
+import org.shinokurosaki.psylog.engine.pk.PlanScheduleEngine
 import org.shinokurosaki.psylog.engine.report.ReportExporter
 import org.shinokurosaki.psylog.engine.report.ReportPrivacyScanner
 import org.shinokurosaki.psylog.engine.report.ReportReferenceParser
@@ -78,6 +80,7 @@ import org.shinokurosaki.psylog.ui.PkCurveScreen
 import org.shinokurosaki.psylog.ui.RecordHubScreen
 import org.shinokurosaki.psylog.ui.ReportsScreen
 import org.shinokurosaki.psylog.ui.persistBatchDoseDrafts
+import org.shinokurosaki.psylog.ui.zhLabel
 import org.shinokurosaki.psylog.ui.theme.QLColors
 import org.shinokurosaki.psylog.ui.theme.QuietFloatingNavPill
 import org.shinokurosaki.psylog.ui.theme.QuietHeroPlate
@@ -96,6 +99,7 @@ fun App(
     catalogUpdateConfigStore: CatalogUpdateConfigStore = remember { InMemoryCatalogUpdateConfigStore() },
     nativeFilePicker: NativeFilePicker = NoOpNativeFilePicker,
     appLockManager: AppLockManager = remember { AppLockManager(InMemoryAppLockStore()) },
+    planReminderScheduler: PlanReminderScheduler = NoOpPlanReminderScheduler,
 ) {
     val systemDark = isSystemInDarkTheme()
     var themeMode by remember {
@@ -149,6 +153,30 @@ fun App(
                 delay(2800)
                 toastMessage = null
             }
+        }
+
+        // Sync platform OS medication reminders whenever plans, medications, or logged doses change.
+        LaunchedEffect(plans, medications, doseRecords, planReminderScheduler) {
+            val upcoming = PlanScheduleEngine.computeUpcomingReminders(
+                plans = plans,
+                medications = medications,
+                recentDoses = doseRecords,
+                now = RecordedTime.now(),
+                horizonHours = 72.0,
+            )
+            val scheduledItems = upcoming.map { rem ->
+                val occ = rem.occurrence
+                ScheduledReminderItem(
+                    idKey = "${occ.planId.value}:${occ.scheduledAt.epochMillis}",
+                    planId = occ.planId.value,
+                    medicationName = rem.medicationName,
+                    doseLabel = "${occ.plannedDose.value.raw} ${occ.plannedDose.unit}",
+                    routeLabel = occ.route.zhLabel(),
+                    triggerAtEpochMillis = occ.triggerAtEpochMillis,
+                    scheduledTimeLabel = occ.scheduledAt.toLocalParts().formatTime(),
+                )
+            }
+            planReminderScheduler.syncReminders(scheduledItems)
         }
 
         val importer = remember(dataContainer) {
@@ -390,6 +418,19 @@ fun App(
                         }
 
                         val contentBottomPadding = PaddingValues(bottom = if (isWide) 24.dp else 96.dp)
+                        val savedWeightKg = remember(healthRecords) {
+                            healthRecords
+                                .filter { rec ->
+                                    val normalized = rec.name.trim().lowercase()
+                                    rec.recordType == HealthRecordType.VITAL &&
+                                        (normalized == "体重" || normalized == "weight" || normalized == "body_weight")
+                                }
+                                .maxByOrNull { it.measuredAt.epochMillis }
+                                ?.value
+                                ?.trim()
+                                ?.toDoubleOrNull()
+                                ?.takeIf { it > 0.0 }
+                        }
 
                         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                             when (selectedTab) {
@@ -403,10 +444,20 @@ fun App(
                                     healthRecords = healthRecords,
                                     pkCurves = pkCurves,
                                     recentAudits = recentAudits,
+                                    savedBodyWeightKg = savedWeightKg,
+                                    planReminderScheduler = planReminderScheduler,
                                     enabled = dataContainer != null,
                                     bottomPadding = contentBottomPadding,
                                     onLoadCatalogPkProfiles = { drugId ->
                                         dataContainer?.pkProfileRepository?.getCatalogProfiles(drugId).orEmpty()
+                                    },
+                                    onResolveProfile = { med, route ->
+                                        dataContainer?.pkProfileRepository?.resolveEffectiveProfile(
+                                            medicationInstanceId = med.id,
+                                            catalogDrugId = med.catalogDrugId,
+                                            route = route,
+                                            formulation = med.dosageForm,
+                                        )
                                     },
                                     onAddDose = { med, planId, amountRaw, unit, route, takenAt, status, notes ->
                                         if (dataContainer == null) return@RecordHubScreen
@@ -529,33 +580,40 @@ fun App(
                                             toastMessage = "已删除用药记录"
                                         }
                                     },
-                                    onCreatePlan = { med, amountRaw, unit, route, schedule, notes ->
+                                    onCreatePlan = { med, amountRaw, unit, route, scheduleSummary, scheduleObj, notes ->
                                         if (dataContainer == null) return@RecordHubScreen
                                         val dose = runCatching {
                                             Quantity(DecimalAmount(amountRaw.trim()), unit.trim())
                                         }.getOrElse {
                                             toastMessage = "剂量格式无效"
                                             return@RecordHubScreen
+                                        }
+                                        if (scheduleObj.reminderEnabled && !planReminderScheduler.isPermissionGranted()) {
+                                            planReminderScheduler.requestPermissionIfNeeded()
                                         }
                                         scope.launch {
                                             dataContainer.medicationPlanRepository.createPlan(
                                                 medicationInstanceId = med.id,
                                                 plannedDose = dose,
                                                 route = route,
-                                                scheduleSummary = schedule.trim(),
+                                                scheduleSummary = scheduleSummary.trim(),
+                                                schedule = scheduleObj,
                                                 notes = notes.trim().ifBlank { null },
                                             )
                                             reloadAll()
-                                            toastMessage = "计划已创建"
+                                            toastMessage = if (scheduleObj.reminderEnabled) "计划已创建并开启提醒" else "计划已创建"
                                         }
                                     },
-                                    onRevisePlan = { plan, newStatus, amountRaw, unit, route, schedule, notes, onDone ->
+                                    onRevisePlan = { plan, newStatus, amountRaw, unit, route, scheduleSummary, scheduleObj, notes, onDone ->
                                         if (dataContainer == null) return@RecordHubScreen
                                         val dose = runCatching {
                                             Quantity(DecimalAmount(amountRaw.trim()), unit.trim())
                                         }.getOrElse {
                                             toastMessage = "剂量格式无效"
                                             return@RecordHubScreen
+                                        }
+                                        if (scheduleObj?.reminderEnabled == true && !planReminderScheduler.isPermissionGranted()) {
+                                            planReminderScheduler.requestPermissionIfNeeded()
                                         }
                                         scope.launch {
                                             val rev = dataContainer.medicationPlanRepository.revisePlan(
@@ -563,7 +621,8 @@ fun App(
                                                 status = newStatus,
                                                 plannedDose = dose,
                                                 route = route,
-                                                scheduleSummary = schedule.trim(),
+                                                scheduleSummary = scheduleSummary.trim(),
+                                                schedule = scheduleObj,
                                                 notes = notes.trim().ifBlank { null },
                                             )
                                             reloadAll()
@@ -630,22 +689,10 @@ fun App(
                                 )
 
                                 QuietNavTab.CURVE -> {
-                                    val savedWeightKg = remember(healthRecords) {
-                                        healthRecords
-                                            .filter { rec ->
-                                                val normalized = rec.name.trim().lowercase()
-                                                rec.recordType == HealthRecordType.VITAL &&
-                                                    (normalized == "体重" || normalized == "weight" || normalized == "body_weight")
-                                            }
-                                            .maxByOrNull { it.measuredAt.epochMillis }
-                                            ?.value
-                                            ?.trim()
-                                            ?.toDoubleOrNull()
-                                            ?.takeIf { it > 0.0 }
-                                    }
                                     PkCurveScreen(
                                         medications = medications,
                                         catalogDrugs = catalogDrugs,
+                                        plans = plans,
                                         doseRecords = doseRecords,
                                         pkObservations = pkObservations,
                                         effectRecords = effectRecords,

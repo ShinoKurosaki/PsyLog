@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.shinokurosaki.psylog.PlanReminderScheduler
 import org.shinokurosaki.psylog.core.common.DecimalAmount
 import org.shinokurosaki.psylog.core.common.EntityId
 import org.shinokurosaki.psylog.core.common.RecordedTime
@@ -34,6 +35,7 @@ import org.shinokurosaki.psylog.core.common.toLocalParts
 import org.shinokurosaki.psylog.core.domain.model.AdministrationRoute
 import org.shinokurosaki.psylog.core.domain.model.AuditEvent
 import org.shinokurosaki.psylog.core.domain.model.CatalogDrug
+import org.shinokurosaki.psylog.core.domain.model.DailyClockTime
 import org.shinokurosaki.psylog.core.domain.model.DoseRecord
 import org.shinokurosaki.psylog.core.domain.model.DoseRecordStatus
 import org.shinokurosaki.psylog.core.domain.model.EffectRecord
@@ -47,7 +49,10 @@ import org.shinokurosaki.psylog.core.domain.model.PkCurveSnapshot
 import org.shinokurosaki.psylog.core.domain.model.PkObservation
 import org.shinokurosaki.psylog.core.domain.model.PkParameterProfile
 import org.shinokurosaki.psylog.core.domain.model.PlanRevision
+import org.shinokurosaki.psylog.core.domain.model.PlanSchedule
+import org.shinokurosaki.psylog.core.domain.model.PlanScheduleType
 import org.shinokurosaki.psylog.core.domain.model.PlanStatus
+import org.shinokurosaki.psylog.engine.pk.PlanScheduleEngine
 import org.shinokurosaki.psylog.ui.theme.QLColors
 import org.shinokurosaki.psylog.ui.theme.QuietConnectedButtonGroup
 import org.shinokurosaki.psylog.ui.theme.QuietDeleteButton
@@ -106,9 +111,12 @@ fun RecordHubScreen(
     healthRecords: List<HealthRecord>,
     pkCurves: List<PkCurveSnapshot>,
     recentAudits: List<AuditEvent>,
+    savedBodyWeightKg: Double?,
+    planReminderScheduler: PlanReminderScheduler,
     enabled: Boolean,
     bottomPadding: PaddingValues,
     onLoadCatalogPkProfiles: suspend (EntityId) -> List<PkParameterProfile>,
+    onResolveProfile: suspend (MedicationInstance, AdministrationRoute) -> PkParameterProfile?,
     onAddDose: (
         medication: MedicationInstance,
         planId: EntityId?,
@@ -132,8 +140,8 @@ fun RecordHubScreen(
     onAddDoseBatch: (List<BatchDoseDraft>) -> Unit,
     onCorrectDose: (DoseRecord, String, String, String, () -> Unit) -> Unit,
     onDeleteDose: (EntityId) -> Unit,
-    onCreatePlan: (MedicationInstance, String, String, AdministrationRoute, String, String) -> Unit,
-    onRevisePlan: (MedicationPlan, PlanStatus, String, String, AdministrationRoute, String, String, () -> Unit) -> Unit,
+    onCreatePlan: (MedicationInstance, String, String, AdministrationRoute, String, PlanSchedule, String) -> Unit,
+    onRevisePlan: (MedicationPlan, PlanStatus, String, String, AdministrationRoute, String, PlanSchedule?, String, () -> Unit) -> Unit,
     onLoadPlanRevisions: suspend (EntityId) -> List<PlanRevision>,
     onAddEffect: (EntityId?, ObservedEffectCategory, String, Int?, Int?, RecordedTime) -> Unit,
     onDeleteEffect: (EntityId) -> Unit,
@@ -154,6 +162,18 @@ fun RecordHubScreen(
     val activeMedCount = remember(medications) { medications.count { it.status == MedicationStatus.ACTIVE } }
     val activePlanCount = remember(plans) { plans.count { it.status == PlanStatus.ACTIVE } }
     val validDoses = remember(doseRecords) { doseRecords.filter { it.status != DoseRecordStatus.CORRECTED } }
+    val upcomingReminders = remember(plans, medications, doseRecords) {
+        PlanScheduleEngine.computeUpcomingReminders(
+            plans = plans,
+            medications = medications,
+            recentDoses = doseRecords,
+            now = RecordedTime.now(),
+            horizonHours = 48.0,
+        )
+    }
+    val urgentReminders = remember(upcomingReminders) {
+        upcomingReminders.filter { it.minutesUntil <= 360L }
+    }
 
     val timelineItems = remember(
         doseRecords, pkObservations, effectRecords, healthRecords, pkCurves, medById, timelineFilter
@@ -351,8 +371,11 @@ fun RecordHubScreen(
 
                     RecordComposerMode.PLAN -> PlanComposerPlate(
                         medications = medications,
-                        onSubmit = { med, amount, unit, route, schedule, notes ->
-                            onCreatePlan(med, amount, unit, route, schedule, notes)
+                        doseRecords = doseRecords,
+                        savedBodyWeightKg = savedBodyWeightKg,
+                        onResolveProfile = onResolveProfile,
+                        onSubmit = { med, amount, unit, route, summary, schedule, notes ->
+                            onCreatePlan(med, amount, unit, route, summary, schedule, notes)
                             composer = RecordComposerMode.NONE
                         },
                     )
@@ -389,6 +412,30 @@ fun RecordHubScreen(
 
         when (subTab) {
             RecordSubTab.DOSES -> {
+                if (urgentReminders.isNotEmpty()) {
+                    item {
+                        QuietUpcomingRemindersSection(
+                            reminders = urgentReminders,
+                            planReminderScheduler = planReminderScheduler,
+                            enabled = enabled,
+                            title = "即将应服",
+                            maxItems = 3,
+                            onQuickTake = { rem ->
+                                val med = medById[rem.plan.medicationInstanceId] ?: return@QuietUpcomingRemindersSection
+                                onAddDose(
+                                    med,
+                                    rem.plan.id,
+                                    rem.occurrence.plannedDose.value.raw,
+                                    rem.occurrence.plannedDose.unit,
+                                    rem.occurrence.route,
+                                    RecordedTime.now(),
+                                    DoseRecordStatus.TAKEN,
+                                    "计划提醒打卡（${rem.occurrence.scheduledAt.toLocalParts().formatTime()}）",
+                                )
+                            },
+                        )
+                    }
+                }
                 if (doseRecords.isEmpty()) {
                     item {
                         val hasAnyDrug = medications.isNotEmpty() || catalogDrugs.isNotEmpty()
@@ -497,6 +544,30 @@ fun RecordHubScreen(
             }
 
             RecordSubTab.PLANS -> {
+                if (upcomingReminders.isNotEmpty() || !planReminderScheduler.isPermissionGranted()) {
+                    item {
+                        QuietUpcomingRemindersSection(
+                            reminders = upcomingReminders,
+                            planReminderScheduler = planReminderScheduler,
+                            enabled = enabled,
+                            title = "近期用药提醒",
+                            maxItems = 6,
+                            onQuickTake = { rem ->
+                                val med = medById[rem.plan.medicationInstanceId] ?: return@QuietUpcomingRemindersSection
+                                onAddDose(
+                                    med,
+                                    rem.plan.id,
+                                    rem.occurrence.plannedDose.value.raw,
+                                    rem.occurrence.plannedDose.unit,
+                                    rem.occurrence.route,
+                                    RecordedTime.now(),
+                                    DoseRecordStatus.TAKEN,
+                                    "计划提醒打卡（${rem.occurrence.scheduledAt.toLocalParts().formatTime()}）",
+                                )
+                            },
+                        )
+                    }
+                }
                 item {
                     QuietSectionHeading(
                         title = "用药计划",
@@ -528,16 +599,30 @@ fun RecordHubScreen(
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             plans.forEachIndexed { idx, plan ->
-                                val medName = medById[plan.medicationInstanceId]?.displayName ?: "未知药物"
+                                val med = medById[plan.medicationInstanceId]
+                                val medName = med?.displayName ?: "未知药物"
                                 val cur = plan.currentRevision
+                                val effectiveSchedule = remember(cur) { PlanScheduleEngine.resolveEffectiveSchedule(cur) }
                                 val isRevising = revisingPlanId == plan.id
                                 val loadedRevs = expandedPlanRevs[plan.id]
+                                var showProjection by remember(plan.id) { mutableStateOf(false) }
+                                val nextReminder = remember(upcomingReminders, plan.id) {
+                                    upcomingReminders.firstOrNull { it.plan.id == plan.id }
+                                }
+                                val planSubtitle = listOfNotNull(
+                                    cur?.let { "${it.plannedDose.value.raw} ${it.plannedDose.unit} · ${it.route.zhLabel()}" },
+                                    if (effectiveSchedule?.reminderEnabled == true) {
+                                        nextReminder?.let { "下次 ${it.occurrence.scheduledAt.toLocalParts().formatShortDateTime()}" } ?: "提醒开"
+                                    } else {
+                                        "提醒关"
+                                    },
+                                ).joinToString(" · ")
 
                                 QuietSegmentedRow(
                                     index = idx,
                                     count = plans.size,
                                     title = "$medName · ${cur?.scheduleSummary ?: "计划"}",
-                                    subtitle = cur?.let { "${it.plannedDose.value.raw} ${it.plannedDose.unit} · ${it.route.zhLabel()}" },
+                                    subtitle = planSubtitle,
                                     value = "${plan.status.zhLabel()} · #${cur?.revisionNumber ?: 0}",
                                     valueColor = when (plan.status) {
                                         PlanStatus.ACTIVE -> c.inkBlue
@@ -545,7 +630,16 @@ fun RecordHubScreen(
                                         else -> c.inkSecondary
                                     },
                                     expandedContent = {
-                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Row(
+                                            modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        ) {
+                                            if (med != null && cur != null && effectiveSchedule != null) {
+                                                QuietTonalButton(
+                                                    text = if (showProjection) "收起预估" else "曲线预估",
+                                                    onClick = { showProjection = !showProjection },
+                                                )
+                                            }
                                             QuietTonalButton(
                                                 text = if (isRevising) "取消修订" else "修订计划",
                                                 onClick = { revisingPlanId = if (isRevising) null else plan.id },
@@ -565,11 +659,35 @@ fun RecordHubScreen(
                                             )
                                         }
 
+                                        if (showProjection && med != null && cur != null && effectiveSchedule != null) {
+                                            QuietPlanProjectionCard(
+                                                medication = med,
+                                                plannedDoseRaw = cur.plannedDose.value.raw,
+                                                plannedDoseUnit = cur.plannedDose.unit,
+                                                route = cur.route,
+                                                schedule = effectiveSchedule,
+                                                historicalDoses = doseRecords,
+                                                savedBodyWeightKg = savedBodyWeightKg,
+                                                planId = plan.id,
+                                                planStartAt = plan.startAt,
+                                                onResolveProfile = onResolveProfile,
+                                            )
+                                        }
+
                                         if (isRevising) {
                                             var revStatus by remember(plan) { mutableStateOf(plan.status) }
                                             var revAmount by remember(plan) { mutableStateOf(cur?.plannedDose?.value?.raw.orEmpty()) }
                                             var revUnit by remember(plan) { mutableStateOf(cur?.plannedDose?.unit ?: "mg") }
                                             var revRoute by remember(plan) { mutableStateOf(cur?.route ?: AdministrationRoute.ORAL) }
+                                            var revScheduleObj by remember(plan) {
+                                                mutableStateOf(
+                                                    effectiveSchedule ?: PlanSchedule(
+                                                        type = PlanScheduleType.DAILY_TIMES,
+                                                        dailyTimes = listOf(DailyClockTime(8, 0)),
+                                                        reminderEnabled = true,
+                                                    )
+                                                )
+                                            }
                                             var revSchedule by remember(plan) { mutableStateOf(cur?.scheduleSummary.orEmpty()) }
                                             var revNotes by remember(plan) { mutableStateOf(cur?.notes.orEmpty()) }
 
@@ -592,12 +710,18 @@ fun RecordHubScreen(
                                                     QuietPill(r.zhLabel(), highlighted = revRoute == r, onClick = { revRoute = r })
                                                 }
                                             }
-                                            QuietTextField(revSchedule, { revSchedule = it }, "频次方案")
+                                            QuietPlanScheduleEditor(
+                                                schedule = revScheduleObj,
+                                                onScheduleChange = { revScheduleObj = it },
+                                                onApplyDefaultSummary = { revSchedule = it },
+                                            )
+                                            QuietTextField(revSchedule, { revSchedule = it }, "频次方案说明")
                                             QuietTextField(revNotes, { revNotes = it }, "备注")
                                             QuietPrimaryButton(
                                                 text = "保存新版本",
                                                 onClick = {
-                                                    onRevisePlan(plan, revStatus, revAmount, revUnit, revRoute, revSchedule, revNotes) {
+                                                    val finalSummary = revSchedule.trim().ifEmpty { revScheduleObj.buildDefaultSummary() }
+                                                    onRevisePlan(plan, revStatus, revAmount, revUnit, revRoute, finalSummary, revScheduleObj, revNotes) {
                                                         revisingPlanId = null
                                                         if (expandedPlanRevs.containsKey(plan.id)) {
                                                             scope.launch {
@@ -606,7 +730,7 @@ fun RecordHubScreen(
                                                         }
                                                     }
                                                 },
-                                                enabled = revAmount.isNotBlank() && revUnit.isNotBlank() && revSchedule.isNotBlank(),
+                                                enabled = revAmount.isNotBlank() && revUnit.isNotBlank(),
                                             )
                                         }
 
@@ -1212,18 +1336,43 @@ private fun DoseComposerPlate(
 @Composable
 private fun PlanComposerPlate(
     medications: List<MedicationInstance>,
-    onSubmit: (MedicationInstance, String, String, AdministrationRoute, String, String) -> Unit,
+    doseRecords: List<DoseRecord>,
+    savedBodyWeightKg: Double?,
+    onResolveProfile: suspend (MedicationInstance, AdministrationRoute) -> PkParameterProfile?,
+    onSubmit: (MedicationInstance, String, String, AdministrationRoute, String, PlanSchedule, String) -> Unit,
 ) {
     var selectedMedId by remember { mutableStateOf(medications.firstOrNull()?.id) }
     var amount by remember { mutableStateOf("") }
     var unit by remember { mutableStateOf("mg") }
     var route by remember { mutableStateOf(AdministrationRoute.ORAL) }
-    var schedule by remember { mutableStateOf("") }
+    var scheduleObj by remember {
+        mutableStateOf(
+            PlanSchedule(
+                type = PlanScheduleType.DAILY_TIMES,
+                dailyTimes = listOf(DailyClockTime(8, 0)),
+                intervalDays = 1,
+                reminderEnabled = true,
+            )
+        )
+    }
+    var schedule by remember { mutableStateOf(scheduleObj.buildDefaultSummary()) }
     var notes by remember { mutableStateOf("") }
+    var showPreview by remember { mutableStateOf(true) }
     val selectedMed = medications.firstOrNull { it.id == selectedMedId } ?: medications.firstOrNull()
 
     QuietPlate {
-        Text("新建计划", style = MaterialTheme.typography.titleLarge, color = QLColors.ink)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("新建计划", style = MaterialTheme.typography.titleLarge, color = QLColors.ink)
+            QuietPill(
+                text = if (showPreview) "隐藏预估" else "曲线预估",
+                highlighted = showPreview,
+                onClick = { showPreview = !showPreview },
+            )
+        }
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -1244,15 +1393,35 @@ private fun PlanComposerPlate(
                 QuietPill(r.zhLabel(), highlighted = route == r, onClick = { route = r })
             }
         }
-        QuietTextField(schedule, { schedule = it }, "频次方案（如 每日早一次）")
+        QuietPlanScheduleEditor(
+            schedule = scheduleObj,
+            onScheduleChange = { scheduleObj = it },
+            onApplyDefaultSummary = { schedule = it },
+        )
+        QuietTextField(schedule, { schedule = it }, "频次方案说明（自动生成，可微调）")
         QuietTextField(notes, { notes = it }, "备注（可选）")
+
+        if (showPreview && selectedMed != null) {
+            QuietPlanProjectionCard(
+                medication = selectedMed,
+                plannedDoseRaw = amount,
+                plannedDoseUnit = unit,
+                route = route,
+                schedule = scheduleObj,
+                historicalDoses = doseRecords,
+                savedBodyWeightKg = savedBodyWeightKg,
+                onResolveProfile = onResolveProfile,
+            )
+        }
+
         QuietPrimaryButton(
             text = "创建计划",
             onClick = {
                 val med = selectedMed ?: return@QuietPrimaryButton
-                onSubmit(med, amount, unit, route, schedule, notes)
+                val finalSummary = schedule.trim().ifEmpty { scheduleObj.buildDefaultSummary() }
+                onSubmit(med, amount, unit, route, finalSummary, scheduleObj, notes)
             },
-            enabled = selectedMed != null && amount.isNotBlank() && unit.isNotBlank() && schedule.isNotBlank(),
+            enabled = selectedMed != null && amount.isNotBlank() && unit.isNotBlank(),
             modifier = Modifier.fillMaxWidth(),
         )
     }

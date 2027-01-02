@@ -54,17 +54,19 @@ class JvmPlanReminderScheduler(
         cancelAll()
         executor.shutdownNow()
         trayIcon?.let { icon ->
-            runCatching {
+            try {
                 if (SystemTray.isSupported()) {
                     SystemTray.getSystemTray().remove(icon)
                 }
+            } catch (_: Throwable) {
+                // Ignore tray cleanup failure on shutdown
             }
         }
         trayIcon = null
     }
 
     private fun dispatchDesktopNotification(item: ScheduledReminderItem) {
-        runCatching {
+        try {
             if (!SystemTray.isSupported()) return
             val icon = getOrCreateTrayIcon() ?: return
             val subtitle = listOfNotNull(
@@ -77,6 +79,8 @@ class JvmPlanReminderScheduler(
                 subtitle.ifBlank { "已到计划用药时间" },
                 TrayIcon.MessageType.INFO,
             )
+        } catch (_: Throwable) {
+            // Gracefully ignore if OS tray notifications are unavailable
         }
     }
 
