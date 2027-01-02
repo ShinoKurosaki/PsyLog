@@ -12,6 +12,7 @@ import org.shinokurosaki.psylog.core.database.personal.Plan_revision
 import org.shinokurosaki.psylog.core.domain.model.AdministrationRoute
 import org.shinokurosaki.psylog.core.domain.model.MedicationPlan
 import org.shinokurosaki.psylog.core.domain.model.PlanRevision
+import org.shinokurosaki.psylog.core.domain.model.PlanSchedule
 import org.shinokurosaki.psylog.core.domain.model.PlanStatus
 import org.shinokurosaki.psylog.core.domain.model.Quantity
 import org.shinokurosaki.psylog.core.domain.repository.MedicationPlanRepository
@@ -40,6 +41,7 @@ class SqlDelightMedicationPlanRepository(
         plannedDose: Quantity,
         route: AdministrationRoute,
         scheduleSummary: String,
+        schedule: PlanSchedule?,
         notes: String?,
         startAt: RecordedTime,
         endAt: RecordedTime?
@@ -47,8 +49,9 @@ class SqlDelightMedicationPlanRepository(
         val now = RecordedTime.now()
         val planId = EntityId.random()
         val revisionId = EntityId.random()
-        val trimmedSummary = scheduleSummary.trim()
+        val trimmedSummary = scheduleSummary.trim().ifEmpty { schedule?.buildDefaultSummary().orEmpty() }
         val normalizedNotes = notes?.trim()?.ifBlank { null }
+        val encodedSchedule = PlanScheduleStorageCodec.encode(schedule)
 
         database.transactionWithResult {
             queries.insertPlan(
@@ -72,6 +75,7 @@ class SqlDelightMedicationPlanRepository(
                 planned_dose_unit = plannedDose.unit,
                 route = route.name,
                 schedule_summary = trimmedSummary,
+                schedule_json = encodedSchedule,
                 notes = normalizedNotes,
                 created_at_millis = now.epochMillis,
                 created_at_zone = now.zoneId
@@ -92,6 +96,7 @@ class SqlDelightMedicationPlanRepository(
                 plannedDose = plannedDose,
                 route = route,
                 scheduleSummary = trimmedSummary,
+                schedule = schedule,
                 notes = normalizedNotes,
                 createdAt = now
             )
@@ -114,13 +119,15 @@ class SqlDelightMedicationPlanRepository(
         plannedDose: Quantity,
         route: AdministrationRoute,
         scheduleSummary: String,
+        schedule: PlanSchedule?,
         notes: String?,
         endAt: RecordedTime?
     ): PlanRevision = withContext(dispatcher) {
         val now = RecordedTime.now()
         val revisionId = EntityId.random()
-        val trimmedSummary = scheduleSummary.trim()
+        val trimmedSummary = scheduleSummary.trim().ifEmpty { schedule?.buildDefaultSummary().orEmpty() }
         val normalizedNotes = notes?.trim()?.ifBlank { null }
+        val encodedSchedule = PlanScheduleStorageCodec.encode(schedule)
 
         database.transactionWithResult {
             val nextRevisionNumber = (queries.selectMaxPlanRevisionNumber(planId.value).executeAsOne() + 1L).toInt()
@@ -140,6 +147,7 @@ class SqlDelightMedicationPlanRepository(
                 planned_dose_unit = plannedDose.unit,
                 route = route.name,
                 schedule_summary = trimmedSummary,
+                schedule_json = encodedSchedule,
                 notes = normalizedNotes,
                 created_at_millis = now.epochMillis,
                 created_at_zone = now.zoneId
@@ -160,6 +168,7 @@ class SqlDelightMedicationPlanRepository(
                 plannedDose = plannedDose,
                 route = route,
                 scheduleSummary = trimmedSummary,
+                schedule = schedule,
                 notes = normalizedNotes,
                 createdAt = now
             )
@@ -198,6 +207,7 @@ class SqlDelightMedicationPlanRepository(
         plannedDose = Quantity(DecimalAmount(planned_dose_value), planned_dose_unit),
         route = AdministrationRoute.valueOf(route),
         scheduleSummary = schedule_summary,
+        schedule = PlanScheduleStorageCodec.decode(schedule_json),
         notes = notes,
         createdAt = RecordedTime(created_at_millis, created_at_zone)
     )

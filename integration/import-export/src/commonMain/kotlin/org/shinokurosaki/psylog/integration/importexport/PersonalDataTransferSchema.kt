@@ -33,6 +33,16 @@ data class MedicationDto(
 )
 
 @Serializable
+data class PlanScheduleDto(
+    val type: String = "DAILY_TIMES",
+    val dailyTimes: List<String> = emptyList(),
+    val intervalDays: Int = 1,
+    val intervalHours: Double? = null,
+    val reminderEnabled: Boolean = true,
+    val leadMinutes: Int = 0
+)
+
+@Serializable
 data class PlanRevisionDto(
     val id: String,
     val revisionNumber: Int,
@@ -40,6 +50,7 @@ data class PlanRevisionDto(
     val plannedDoseUnit: String,
     val route: String,
     val scheduleSummary: String,
+    val schedule: PlanScheduleDto? = null,
     val notes: String? = null,
     val createdAtMillis: Long,
     val createdAtZone: String

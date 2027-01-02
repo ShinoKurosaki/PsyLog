@@ -1,6 +1,6 @@
 {
   "sourceName": "psylog-bundled-catalog",
-  "sourceVersion": "1.2.0",
+  "sourceVersion": "1.3.0",
   "items": [
     {
       "id": "catalog-sertraline",
@@ -16959,7 +16959,7 @@
       "genericName": "estradiol",
       "systematicName": "(8R,9S,13S,14S,17S)-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthrene-3,17-diol",
       "casNumber": "50-28-2",
-      "dosageForm": "口服片剂（戊酸雌二醇 CAS 979-32-8 / 半水合雌二醇）/ 舌下含服 / 透皮贴剂与凝胶",
+      "dosageForm": "口服片剂（补佳乐/戊酸雌二醇 CAS 979-32-8）/ 舌下含服 / 透皮贴剂 / 透皮凝胶（爱斯妥）/ 长效肌注油剂（戊酸 EV、庚酸 EEn CAS 4956-37-0、环戊丙酸 EC CAS 313-06-4）",
       "aliases": [
         {
           "alias": "补佳乐",
@@ -16972,9 +16972,19 @@
           "language": "zh"
         },
         {
-          "alias": "爱斯妥",
+          "alias": "爱斯妥（雌二醇凝胶）",
           "type": "BRAND",
           "language": "zh"
+        },
+        {
+          "alias": "Oestrogel / Divigel",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Delestrogen / Depo-Estradiol",
+          "type": "BRAND",
+          "language": "en"
         },
         {
           "alias": "Estrace",
@@ -16987,6 +16997,11 @@
           "language": "en"
         },
         {
+          "alias": "戊酸雌二醇 / 庚酸雌二醇 / 环戊丙酸雌二醇注射液",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
           "alias": "17β-雌二醇",
           "type": "LOCALIZED",
           "language": "zh"
@@ -16997,7 +17012,7 @@
           "language": "en"
         },
         {
-          "alias": "E2",
+          "alias": "E2 / EV / EEn / EC",
           "type": "ABBREVIATION",
           "language": "en"
         }
@@ -17008,7 +17023,7 @@
         "激素替代疗法(HRT)"
       ],
       "pharmacology": {
-        "markdown": "## 作用机制\n17β-雌二醇（**E2**）是人体生物活性最强的天然内源性雌激素，高亲和力结合细胞核雌激素受体 **ERα / ERβ** 及细胞膜 **GPER1**，调控生殖系统、骨代谢、血管内皮及中枢神经系统（增强 5-HT 合成、调节多巴胺与海马突触可塑性）。广泛用于围绝经期/绝经后激素治疗、卵巢早衰、辅助生殖及跨性别女性肯定激素治疗（GAHT）。\n\n## 不同给药途径的显著 PK 差异\n- **口服（补佳乐 / 微粒化 E2）**：肝脏首过效应极强（绝对生物利用度仅 **~3%–5%**），大量转化为活性较弱的**雌酮（E1）** 及硫酸雌酮（E1S），并通过肝肠循环呈现较长表观半衰期（**13–20 h**）；2 mg 口服单次 E2 峰浓度约 **35–55 pg/mL**（稳态谷浓度约 40–80 pg/mL），且升高肝脏凝血因子合成与 SHBG。\n- **舌下含服（Sublingual）**：绕过肝脏首过效应，生物利用度大幅提高（约 **20%–25%**），E2/E1 比值显著高于口服；1 mg 舌下含服在 **0.8–1.2 h** 迅速飙升至高峰（**~300–450 pg/mL**），随后经快速组织分布下降（早期分布相 2–3 h，终末相 8–12 h），临床常需每日分 2–3 次给药以减少谷峰波动。\n- **透皮贴剂 / 凝胶（Transdermal）**：直接经皮肤恒速入血（零级释放，贴剂常每 3.5 天更换一次，如 50 μg/24h 规格），几乎完全避免肝脏首过效应与静脉血栓（VTE）风险升高，血药浓度曲线最平稳（**~45–65 pg/mL**）。\n- **代谢**：主要经 **CYP3A4、CYP1A2** 羟化及 **UGT1A1 / SULT1E1** 结合消除。",
+        "markdown": "## 作用机制\n17β-雌二醇（**E2**）是人体生物活性最强的天然内源性雌激素，高亲和力结合细胞核雌激素受体 **ERα / ERβ** 及细胞膜 **GPER1**，调控生殖系统、骨代谢、血管内皮及中枢神经系统（增强 5-HT 合成、调节多巴胺与海马突触可塑性）。广泛用于围绝经期/绝经后激素治疗、卵巢早衰、辅助生殖及跨性别女性肯定激素治疗（GAHT）。\n\n## 六大常见给药途径与酯化剂型的显著 PK 差异\n- **口服（补佳乐 / 微粒化 E2）**：肝脏首过效应极强（绝对生物利用度仅 **~3%–5%**），大量转化为活性较弱的**雌酮（E1）**，表观半衰期约 **15 h**，且刺激肝脏凝血因子合成与 SHBG。\n- **舌下含服（Sublingual）**：绕过首过效应（F ≈ **25%**），1 mg 在 **~0.9 h** 急升至 **~420 pg/mL**，随后经二室快速分布下降（终末相 ~10–11 h），谷峰起伏最大。\n- **透皮贴剂（Transdermal Patch）**：零级恒速入血（每 3.5 天更换），血药浓度最平稳，无肝脏首过凝血刺激。\n- **透皮凝胶（Oestrogel 爱斯妥 / Divigel）**：醇水凝胶蒸发后在皮肤角质层形成微储库缓慢透皮释放（F ≈ **5%**），单次 1.5 mg（爱斯妥 2 泵）约 **8–10 h** 达峰（~45–50 pg/mL），经皮翻转表观半衰期约 **28–36 h**，连续每日涂抹 2–3 天后稳态维持 **~60–90 pg/mL**；同样避免口服首过血栓风险（注意涂抹处待干，防皮肤接触转移他人）。\n- **长效酯化油剂注射（IM / SC）**：深部肌注或皮下注射后形成油相储库缓慢水解为游离 17β-雌二醇（绕过首过效应、可实现单药高平稳雌激素抑雄）：\n  1. **戊酸雌二醇（EV）**：酯基较短，5 mg 单针约 **2 天（~48 h）** 达峰（~530 pg/mL），终末半衰期约 **4.5 天（108 h）**，通常每 5–7 天注射一次；\n  2. **庚酸雌二醇（EEn）**：中长链酯，5 mg 单针约 **3.5 天（~80 h）** 达峰（~320 pg/mL），终末半衰期约 **7 天（168 h）**，每周一次曲线极平稳；\n  3. **环戊丙酸雌二醇（EC / Depo-Estradiol）**：长链环酯，5 mg 单针约 **4 天（~96 h）** 达峰（~245 pg/mL），终末半衰期约 **9 天（216 h）**，可每 7–14 天注射一次。\n- **代谢**：主要经 **CYP3A4、CYP1A2** 羟化及 **UGT1A1 / SULT1E1** 结合消除。",
         "targets": [
           {
             "name": "Estrogen Receptor alpha (ERα / ESR1)",
@@ -17108,7 +17123,7 @@
         {
           "id": "ev-estradiol-pk",
           "section": "PHARMACOLOGY",
-          "citation": "Kuhl H, Pharmacology of estrogens and progestogens: influence of different routes of administration (Climacteric 2005); Price TM et al., Single-dose pharmacokinetics of sublingual versus oral micronized estradiol (Obstet Gynecol 1997).",
+          "citation": "Kuhl H, Pharmacology of estrogens and progestogens: influence of different routes of administration (Climacteric 2005); Price TM et al., Sublingual vs oral estradiol (Obstet Gynecol 1997); FDA Oestrogel / Delestrogen / Depo-Estradiol Labeling.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16112947/",
           "license": "Academic Reference"
         }
@@ -17230,6 +17245,162 @@
           "referenceWeightKg": 70.0,
           "evidenceSourceId": "ev-estradiol-pk",
           "notes": "referenceDoseMg = 0.175 mg 表示一张 50 μg/24h 贴剂在 84 h (3.5 天) 佩戴期内恒速递送的标称总剂量（速率 2.08 μg/h），在 CL ≈ 40 L/h 下产生平稳 ~52 pg/mL 稳态平台，揭贴后约 4 h 迅速下降。"
+        },
+        {
+          "id": "pk-estradiol-transdermal-gel",
+          "route": "TRANSDERMAL",
+          "formulation": "透皮凝胶（爱斯妥 Oestrogel 0.06% 2 泵 = 1.5 mg E2，角质层微储库缓释模型）",
+          "v1Liters": 240.0,
+          "clLitersPerHour": 40.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.0231,
+          "bioavailabilityF": 0.05,
+          "lagTimeHours": 0.5,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 30.0,
+            "tmaxHours": 14.0,
+            "referenceDoseMg": 1.5,
+            "referenceCmax": 35.0,
+            "referenceAucInf": 1875.0,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-estradiol-pk",
+          "notes": "按爱斯妥 0.06% 凝胶 2 泵（1.5 mg E2，经皮吸收率 F ≈ 5%）与角质层缓释翻转动力学（ka = 0.0231/h → 表观半衰期 ~30 h）建模：单次给药约 14 h 达峰 ~35 pg/mL，每日一次 3 天达稳态后维持 ~70–85 pg/mL；涂抹部位皮肤厚度与面积对个体吸收率影响较大。"
+        },
+        {
+          "id": "pk-estradiol-valerate-im",
+          "route": "INJECTION",
+          "formulation": "戊酸雌二醇长效注射液（EV 油剂肌注/皮下，5 mg 参考剂量，双速率渡越储库模型）",
+          "v1Liters": 240.0,
+          "clLitersPerHour": 40.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.00642,
+          "bioavailabilityF": 0.76,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": 3,
+          "transitRatePerHour": 0.145,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 108.0,
+            "tmaxHours": 46.0,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 510.0,
+            "referenceAucInf": 95000.0,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 32.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-estradiol-pk",
+          "notes": "F = 0.76 精确折算戊酸雌二醇酯水解为游离 17β-雌二醇的分子量比（272.4/356.5）。双速率渡越储库（N=3, ktr=0.145/h, ka=0.00642/h）同时精准复现 5 mg 单针约 46 h（~2 天）达峰 ~510 pg/mL 与 108 h（4.5 天）真实终末半衰期。"
+        },
+        {
+          "id": "pk-estradiol-enanthate-im",
+          "route": "INJECTION",
+          "formulation": "庚酸雌二醇长效注射液（EEn 油剂肌注/皮下，5 mg 参考剂量，双速率渡越储库模型）",
+          "v1Liters": 240.0,
+          "clLitersPerHour": 40.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.00413,
+          "bioavailabilityF": 0.71,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": 3,
+          "transitRatePerHour": 0.088,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 168.0,
+            "tmaxHours": 78.0,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 300.0,
+            "referenceAucInf": 88750.0,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 32.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-estradiol-pk",
+          "notes": "F = 0.71 折算庚酸雌二醇→游离 E2 分子量比（272.4/384.6）。双速率渡越储库（N=3, ktr=0.088/h, ka=0.00413/h）复现 5 mg 单针约 3.3 天达峰 ~300 pg/mL 与 168 h（7 天）平稳终末半衰期，适合每周一次平稳给药。"
+        },
+        {
+          "id": "pk-estradiol-cypionate-im",
+          "route": "INJECTION",
+          "formulation": "环戊丙酸雌二醇长效注射液（EC / Depo-Estradiol 油剂肌注/皮下，5 mg 参考剂量，双速率渡越储库模型）",
+          "v1Liters": 240.0,
+          "clLitersPerHour": 40.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.00321,
+          "bioavailabilityF": 0.69,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": 3,
+          "transitRatePerHour": 0.072,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 216.0,
+            "tmaxHours": 96.0,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 230.0,
+            "referenceAucInf": 86250.0,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 32.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-estradiol-pk",
+          "notes": "F = 0.69 折算环戊丙酸雌二醇→游离 E2 分子量比（272.4/396.6）。双速率渡越储库（N=3, ktr=0.072/h, ka=0.00321/h）复现 5 mg 单针约 4 天（96 h）达峰 ~230 pg/mL 与 216 h（9 天）超长平稳终末半衰期。"
         }
       ]
     },
@@ -18762,6 +18933,175 @@
           "referenceWeightKg": 70.0,
           "evidenceSourceId": "ev-semaglutide-poppk",
           "notes": "直接采用 FDA/Novo Nordisk PopPK 参数（V=12.5 L, CL=0.05 L/h, F=0.89, ka=0.062/h）：天然呈现约 47 h (~2 天) 达峰（1.0 mg 单针 ~59 ng/mL，约 14 nM）与 173 h (~7.2 天) 超长真实消除半衰期，4–5 周达稳态。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-bicalutamide",
+      "displayName": "比卡鲁胺",
+      "genericName": "bicalutamide",
+      "systematicName": "N-[4-cyano-3-(trifluoromethyl)phenyl]-3-(4-fluorophenyl)sulfonyl-2-hydroxy-2-methylpropanamide",
+      "casNumber": "90357-06-5",
+      "dosageForm": "口服片剂（50 mg；外消旋体，活性主要来自 (R)-比卡鲁胺）",
+      "aliases": [
+        {
+          "alias": "康士得",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "朝晖先",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "岩列舒",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Casodex",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Bicalutamide",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "Bica",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "非甾体抗雄激素(NSAA)",
+        "雄激素受体拮抗剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n比卡鲁胺是高选择性、纯外周竞争性**非甾体雄激素受体（AR）拮抗剂**，直接结合靶组织 AR 阻断睾酮与双氢睾酮（DHT）的信号转导，无孕激素、雌激素或糖皮质激素激动活性。临床获批用于前列腺癌抗雄治疗，亦因无醋酸环丙孕酮的脑膜瘤/高泌乳素风险且对性欲与骨量保留更温和，在部分内分泌/GAHT 方案中超说明书用于抗雄或女性重度高雄激素血症。\n\n## 独特内分泌检验特征与超长半衰期\n- **不降低（反而可能升高）血清总睾酮**：由于单药阻断下丘脑 AR 负反馈，促性腺激素（LH）与血清总睾酮水平会代偿升高（联用足量雌二醇时睾酮才随之下降），因此**不可用血清睾酮化验值来评判比卡鲁胺是否起效**，实际是受体端被阻断。\n- **(R)-异构体超长半衰期与 10 倍稳态蓄积**：药物为 (R)/(S)-外消旋体，抗雄活性几乎全部来自 **(R)-比卡鲁胺**（占稳态血药浓度 ~99%）。口服吸收缓慢且不受食物影响（**Tmax ≈ 31–32 h**，50 mg 单次口服 Cmax ≈ **0.77 mg/L** [770 ng/mL]）；消除半衰期长达 **6 天（~144–150 h）**，每日 50 mg 连续服用需 **4–6 周达稳态**（稳态蓄积约 10 倍，Css ≈ 8–9 mg/L），停药后体内清除亦需约 1 个月。\n- **代谢**：(R)-比卡鲁胺主要经 **CYP3A4** 氧化后再经 UGT 葡萄糖醛酸化排出；体外可抑制 CYP3A4，对窄治疗窗 CYP3A4 底物须谨慎。",
+        "targets": [
+          {
+            "name": "Androgen Receptor (AR / NR3C4)",
+            "type": "Nuclear Receptor",
+            "action": "Selective Pure Competitive Antagonist",
+            "affinity": "Ki = 11–20 nM ((R)-enantiomer)"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（肝功能监测为核心铁律！）\n- **罕见但可致死的特异质严重肝毒性**：上市后监测报告偶发严重药物性肝损伤、暴发性肝炎甚至肝衰竭死亡，**高发窗口多在用药最初 3–6 个月内**！因此启动前必须查基线肝功（ALT/AST/胆红素），**前 4–6 个月每月定期复查肝功**，之后每 3–6 个月随访；若出现乏力厌食、右上腹痛、茶色尿或皮肤巩膜黄染须立即停药急诊。\n- **罕见间质性肺病（ILD）**：极少数患者可出现进展性呼吸困难、干咳或发热，须警惕药物性间质性肺炎。\n- **与华法林及 CYP3A4 药物相互作用**：高血浆蛋白结合（~99.6%）可置换香豆素类抗凝药（华法林）致 INR 升高出血；中重度肝损患者 (R)-比卡鲁胺半衰期可延至 10 天以上须慎用；育龄女性须严格避孕以防男性胎儿女性化。"
+      },
+      "effects": {
+        "markdown": "高选择性纯受体阻断型抗雄激素，半衰期长达 6 天（约 1 个月达稳态），无孕激素抑郁/脑膜瘤负担，但前半年严格监测肝功能至关重要。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效竞争性阻断雄激素受体（AR）",
+            "description": "阻断睾酮与 DHT 在前列腺、毛囊、皮脂腺及靶组织的受体信号，抑制雄激素效应。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "情绪平稳、较少抑郁与乏力负担",
+            "description": "相比醋酸环丙孕酮无中枢孕激素抑郁效应，单药下部分睾酮芳构化为雌二醇亦有助于情绪与骨量维持。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "乳房胀痛与乳腺发育、潮热、轻度乏力及转氨酶一过性升高",
+            "description": "单药治疗男性中乳腺触痛/发育发生率高。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "严重特异质肝损伤/肝衰竭（罕见但致命）及间质性肺病（极罕见）",
+            "description": "务必坚持基线及用药前 4–6 个月定期肝功能检查。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.75,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "UGT1A9",
+            "fm": 0.2,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP3A4",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.72
+          }
+        ],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-bicalutamide-fda",
+        "notes": "(R)-比卡鲁胺经 CYP3A4 缓慢氧化清除并具轻中度 CYP3A4 抑制潜力，合用窄治疗窗 CYP3A4 底物（如环孢素、咪达唑仑、部分抗精神病药）需留意蓄积；强效蛋白结合可升高华法林 INR。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-bicalutamide-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Casodex (bicalutamide) 50 mg tablets. AstraZeneca / Ani Pharmaceuticals.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=casodex+bicalutamide",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-bicalutamide-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Cockshott ID, Bicalutamide: clinical pharmacokinetics and metabolism (Clin Pharmacokinet 2004).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15509184/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-bicalutamide-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（50 mg 外消旋体参考剂量，按活性 (R)-比卡鲁胺稳态消除动力学模拟）",
+          "v1Liters": 55.0,
+          "clLitersPerHour": 0.255,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.095,
+          "bioavailabilityF": 0.85,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 149.5,
+            "tmaxHours": 32.0,
+            "referenceDoseMg": 50.0,
+            "referenceCmax": 0.78,
+            "referenceAucInf": 196.0,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-bicalutamide-pk",
+          "notes": "采用 mg/L (= μg/mL) 单位，精确复现 FDA Casodex 说明书数据：50 mg 单次口服活性 (R)-比卡鲁胺约 32 h 缓慢达峰 ~0.78 mg/L，消除半衰期 ~6.2 天（149.5 h）；每日 50 mg 连续 4–6 周达稳态后蓄积约 10 倍至 ~8.2 mg/L。"
         }
       ]
     },
@@ -21820,6 +22160,1347 @@
           "referenceWeightKg": 70.0,
           "evidenceSourceId": "ev-montelukast-pk",
           "notes": "10 mg 薄膜衣片口服 F ≈ 64%，约 3.1 h 达峰 ~420 ng/mL，消除半衰期 ~4.5 h；虽血浆半衰期较短，但 CysLT1 受体抗炎覆盖达 24 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-mizolastine",
+      "displayName": "咪唑斯汀",
+      "genericName": "mizolastine",
+      "systematicName": "2-[[1-[1-[(4-fluorophenyl)methyl]benzimidazol-2-yl]piperidin-4-yl]-methylamino]-1H-pyrimidin-6-one",
+      "casNumber": "108612-45-9",
+      "dosageForm": "口服缓释片（10 mg，不可掰开或嚼碎）",
+      "aliases": [
+        {
+          "alias": "皿治林",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Mizollen",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Mistamine",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Mizolastine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第二代H1抗组胺药",
+        "H1/5-LOX双效抗过敏药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n咪唑斯汀（**皿治林**）是兼具独特**双重抗炎机制**的第二代外周选择性抗过敏药：除强效拮抗组胺 **H1 受体**（Ki ≈ 1–5 nM）外，在体内外还能抑制 **5-脂氧合酶（5-LOX）** 从而减少白三烯生成并稳定肥大细胞脱颗粒。因此在临床上对**急性/慢性顽固性荨麻疹**及伴有显著鼻塞炎症的过敏性鼻炎起效迅速（约 1 小时）、疗效扎实，且日间嗜睡率较低。\n\n## 药代动力学与心脏安全边界\n- **快速吸收与缓释平稳**：口服生物利用度约 **65%**，10 mg 缓释片约 **1.5 h** 达峰（Cmax ≈ **260–280 ng/mL**），血浆蛋白结合率 ~98.4%，消除半衰期均值约 **13 h**（范围 7–17 h），连续服药约 3 天达稳态，无蓄积。\n- **代谢**：主要经肝脏 **UGT 葡萄糖醛酸化**（~65%）与少量 **CYP3A4 / CYP2A6** 氧化代谢（对 CYP3A4 亦有微弱抑制），主要经粪便/胆汁排泄。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Potent Selective Antagonist / Inverse Agonist",
+            "affinity": "Ki = 1–5 nM"
+          },
+          {
+            "name": "5-Lipoxygenase (ALOX5)",
+            "type": "Enzyme",
+            "action": "Inhibitor (reduces leukotriene release)",
+            "affinity": "IC50 ~ 1–5 μM"
+          },
+          {
+            "name": "hERG Cardiac K+ Channel (Off-target)",
+            "type": "Ion Channel",
+            "action": "Concentration-dependent Blocker",
+            "affinity": "QTc prolongation risk at high exposure"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（二代抗过敏药中少见的明确 QTc 禁忌！）\n- **QTc 延长与心脏禁忌症**：咪唑斯汀在血药浓度升高时具明确的 **hERG / QTc 间期延长风险**！**先天性长 QT 综合征、显著心动过缓、临床显著心律失常、严重低钾/低镁血症或严重肝功能损害患者绝对禁用**。\n- **严禁合用的高危药物**：**绝对禁止与强效 CYP3A4 抑制剂（酮康唑、伊曲康唑、红霉素、克拉霉素等大环内酯及唑类抗真菌药）** 或其他已知延长 QTc 的药物（如**氟哌啶醇、齐拉西酮、氨磺必利、西酞普兰/艾司西酞普兰高剂量、左氧氟沙星、I/III 类抗心律失常药**）合用！正在服用延长 QTc 精神科药者应改选非索非那定或比拉斯汀。\n- **缓释片完整吞服**：皿治林为缓释骨架片，严禁掰碎嚼服以免剂量突释致浓度飙升。"
+      },
+      "effects": {
+        "markdown": "兼具 H1 拮抗与 5-LOX 抗白三烯双效的强力抗过敏药（皿治林），止痒控荨麻疹表现优异，但须严格排查 QTc 延长与 CYP3A4 抑制剂联用禁忌。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "迅速强效缓解荨麻疹与过敏性鼻炎",
+            "description": "约 1 小时快速起效，双重阻断组胺与白三烯通路，对顽固风团与瘙痒疗效确切。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "总体镇静轻微，少数人偶感轻度困倦或食欲微增",
+            "description": "比一代抗组胺药清爽，但少数个体仍有轻度乏力感。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "轻度嗜睡、口干、头痛、胃部不适及偶见体重微增",
+            "description": "常规剂量耐受性良好。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "QTc 间期延长与尖端扭转型室速（TdP）风险",
+            "description": "严禁与红霉素/克拉霉素/酮康唑及 QTc 延长精神科药物合用；严重肝病或低钾血症禁用。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT1A1",
+            "fm": 0.55,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.3,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP3A4",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.85
+          }
+        ],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION"
+        ],
+        "evidenceSourceId": "ev-mizolastine-ema",
+        "notes": "具临床显著 QTc 延长风险！与大环内酯/唑类强 CYP3A4 抑制剂合用可致血药浓度升高诱发室性心律失常；与艾司西酞普兰、喹硫平、氟哌啶醇、齐拉西酮、左氧氟沙星等存在 QTc 延长药效叠加。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-mizolastine-ema",
+          "section": "GENERAL",
+          "citation": "European Summary of Product Characteristics (SmPC): Mizollen (mizolastine) 10 mg modified-release tablets. Sanofi.",
+          "url": "https://www.medicines.org.uk/emc/search?q=mizolastine",
+          "license": "Public Regulatory Document"
+        },
+        {
+          "id": "ev-mizolastine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Lebrun-Vignes B et al., Clinical pharmacokinetics of mizolastine (Clin Pharmacokinet 2001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11707067/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-mizolastine-oral-mr",
+          "route": "ORAL",
+          "formulation": "口服缓释片（10 mg 整片吞服参考剂量）",
+          "v1Liters": 21.0,
+          "clLitersPerHour": 1.12,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.4,
+          "bioavailabilityF": 0.65,
+          "lagTimeHours": 0.15,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 13.0,
+            "tmaxHours": 1.7,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 280.0,
+            "referenceAucInf": 5804.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-mizolastine-pk",
+          "notes": "10 mg 口服 F ≈ 65%，约 1.5–1.7 h 达峰 ~280 ng/mL，消除半衰期均值 ~13 h；严重肝损伤或联用强 CYP3A4 抑制剂时暴露升高可显著延长 QTc。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-ebastine",
+      "displayName": "依巴斯汀",
+      "genericName": "ebastine",
+      "systematicName": "1-(4-tert-butylphenyl)-4-[4-(diphenylmethoxy)piperidin-1-yl]butan-1-one",
+      "casNumber": "90729-43-4",
+      "dosageForm": "口服片剂 / 口腔崩解片（10 / 20 mg；体内迅速首过转化为活性代谢物卡巴斯汀 CAS 90729-42-3）",
+      "aliases": [
+        {
+          "alias": "开思亭",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "思金",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Kestine",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Ebastel",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "卡巴斯汀（活性代谢物）",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Ebastine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第二代H1抗组胺药",
+        "前药型无嗜睡抗过敏药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n依巴斯汀（**开思亭**）是亚洲与欧洲临床高频使用的**前药型第二代长效选择性 H1 受体拮抗剂**。口服吸收后在肠壁与肝脏经 **CYP2J2 与 CYP3A4** 几乎完全首过转化为极性羧酸活性代谢物**卡巴斯汀（Carebastine）**——卡巴斯汀极难穿透血脑屏障，对 H1 受体亲和力高且解离缓慢，因而具有极低的日间嗜睡率与持久的 24 小时抗过敏保护。\n\n## 药代动力学与代谢\n- **几乎完全由活性代谢物卡巴斯汀主导**：母药依巴斯汀在血浆中几乎测不到；10 mg 依巴斯汀口服后，活性代谢物**卡巴斯汀**于 **4–6 h** 达峰（Cmax ≈ **100–120 ng/mL**），高脂饮食反而可使卡巴斯汀暴露升高约 1.5 倍（临床可随餐或空腹服）；卡巴斯汀消除半衰期约 **15–19 h**（本模型按卡巴斯汀血药曲线建模）。\n- **CYP3A4 相互作用**：强效 CYP3A4 抑制剂（酮康唑、红霉素）会阻滞母药向卡巴斯汀转化并大幅抬升母药依巴斯汀水平，从而引起轻度 QTc 延长，应避免合用。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Selective Peripheral Inverse Agonist (via Carebastine)",
+            "affinity": "Ki = 10–15 nM (Carebastine)"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **常规剂量心脏安全，但警惕强 CYP3A4 抑制剂叠加**：10–20 mg/d 常规用量下无临床显著 QTc 延长；但**与酮康唑、伊曲康唑、红霉素、克拉霉素合用**会抑制依巴斯汀首过代谢致母药蓄积并观察到 QTc 延长（平均约 10–18 ms），须避免联用；先天性长 QT 综合征、低钾血症及严重肝功能不全（剂量上限 10 mg/d）须谨慎。\n- **低嗜睡高耐受**：绝大多数患者白天不犯困，但偶有轻度头痛、口干或困倦。"
+      },
+      "effects": {
+        "markdown": "中欧日临床极常用的无嗜睡长效抗过敏药（开思亭），通过活性代谢物卡巴斯汀覆盖全天 24 小时，但需避免与强效 CYP3A4 抑制剂同服。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "24 小时平稳控制过敏性鼻炎与慢性荨麻疹",
+            "description": "10–20 mg 每日一次有效减轻喷嚏、流涕、瘙痒及荨麻疹风团。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "白天基本无困倦感，起效较西替利嗪略温和",
+            "description": "因需首过转化为卡巴斯汀，达峰约 4–5 h，适合规律每日维持防治。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "偶见头痛、口干、轻度嗜睡或消化不良",
+            "description": "总体耐受性极佳。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "与强 CYP3A4 抑制剂合用或超大剂量过量所致 QTc 延长",
+            "description": "低钾血症或合并多药 QTc 延长风险者建议优先选比拉斯汀/非索非那定。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.6,
+            "role": "MAJOR",
+            "isProdrugActivation": true
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "QTC_PROLONGATION"
+        ],
+        "evidenceSourceId": "ev-ebastine-pk",
+        "notes": "依巴斯汀经 CYP2J2/CYP3A4 活化为卡巴斯汀；强 CYP3A4 抑制剂（酮康唑、克拉霉素）可致母药蓄积并诱发轻度 QTc 延长，强 CYP3A4 诱导剂（卡马西平）则可能降低卡巴斯汀暴露。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-ebastine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Moss AJ et al., Cardiac safety of ebastine; Yamaguchi T et al., Clinical pharmacokinetics of ebastine and its active metabolite carebastine (Clin Pharmacokinet / Drugs 1996).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8706604/",
+          "license": "Academic Reference"
+        },
+        {
+          "id": "ev-ebastine-spc",
+          "section": "GENERAL",
+          "citation": "European SmPC / China NMPA Prescribing Information: Kestine (ebastine) 10 mg / 20 mg tablets. Almirall.",
+          "url": "https://www.ema.europa.eu/en",
+          "license": "Public Regulatory Document"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-ebastine-oral-carebastine",
+          "route": "ORAL",
+          "formulation": "口服片剂（10 mg 参考剂量，按活性代谢物卡巴斯汀 Carebastine 动力学模拟）",
+          "v1Liters": 68.0,
+          "clLitersPerHour": 3.14,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.62,
+          "bioavailabilityF": 0.8,
+          "lagTimeHours": 0.3,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 15.0,
+            "tmaxHours": 4.8,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 115.0,
+            "referenceAucInf": 3185.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-ebastine-pk",
+          "notes": "按 10 mg 依巴斯汀首过生成的活性代谢物卡巴斯汀（Carebastine）表观动力学建模：约 4.8 h 达峰 ~115 ng/mL，消除半衰期 ~15 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-bilastine",
+      "displayName": "比拉斯汀",
+      "genericName": "bilastine",
+      "systematicName": "2-[4-[2-[4-[1-(2-ethoxyethyl)-1H-benzimidazol-2-yl]piperidin-1-yl]ethyl]phenyl]-2-methylpropanoic acid",
+      "casNumber": "202189-78-4",
+      "dosageForm": "口服片剂（20 mg，必须空腹服用！）",
+      "aliases": [
+        {
+          "alias": "必利停",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Bilaxten",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Blexten",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Bilanoa",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Bilastine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第二代/第三代H1抗组胺药",
+        "零嗜睡抗过敏药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n比拉斯汀（**必利停**）是新一代高选择性、**真正“零嗜睡、零 CYP 代谢、零 QTc 风险”**的现代两性离子 H1 受体反向激动剂（与非索非那定并列为清醒度天花板，脑 PET 证实中枢 H1 受体占据率接近 **0%**），广泛获批于中国、日本、欧洲及加拿大用于过敏性鼻炎与慢性荨麻疹，疗效与西替利嗪相当但显著更不易犯困。\n\n## 药代动力学与“空腹铁律”\n- **不经肝脏 CYP 代谢**：人体内几乎完全不被代谢（~67% 原型经粪便、~33% 原型经尿液排出），**不抑制也不诱导任何 CYP450 酶**，对各类精神科药物兼容性堪称满分，轻中度肝肾损通常亦无需调量。\n- **OATP1A2 食物/果汁抑制（务必空腹服！）**：空腹口服生物利用度约 **61%**，**1.3 h** 快速达峰（20 mg 空腹 Cmax ≈ **220 ng/mL**），半衰期 **14.5 h**；但**进食或饮用西柚汁/橙汁/苹果汁会抑制肠道 OATP1A2，使生物利用度直降 ~30%**！说明书硬性要求：**餐前至少 1 小时或餐后至少 2 小时用白开水空腹服用**。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Strictly Peripheral Selective Inverse Agonist",
+            "affinity": "Ki = 44 nM (0% CNS occupancy)"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **顶级中枢与心脏安全纪录**：彻底 QTc 研究证实即使给予 **11 倍超治疗剂量** 亦无临床显著 QTc 延长；驾车与认知测试与安慰剂完全一致，不放大酒精镇静作用。\n- **唯一核心禁忌/注意**：中重度肾功能不全（GFR < 30 mL/min）患者**不可与强 P-gp 抑制剂**（酮康唑、红霉素、环孢素、地尔硫䓬）合用，以免蓄积；且切记空腹清水吞服。"
+      },
+      "effects": {
+        "markdown": "现代“三零标杆”（零嗜睡、零 CYP 冲突、零 QTc 风险）的高效抗过敏药，兼具西替利嗪级的止痒力度与飞行员级清醒度，只需牢记**空腹白水服**。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效零嗜睡缓解过敏性鼻炎与慢性荨麻疹",
+            "description": "约 1 小时快速起效，24 小时持续压制喷嚏、鼻痒、眼痒与风团瘙痒。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "完全清醒、无困倦与脑雾感",
+            "description": "对正在服用精神科药物、忌讳叠加镇静或 QTc 风险的用户极度友好。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "偶见轻度头痛、极少数轻度头晕或胃部不适",
+            "description": "不良反应率与安慰剂高度相当。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "安全窗极宽（食物/果汁仅降低疗效而非诱发毒性）",
+            "description": "中重度肾损时避免合用强 P-gp 抑制剂。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "P-gp",
+            "fm": 0.6,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-bilastine-pk",
+        "notes": "不经 CYP450 代谢，几乎不与任何精神科药物发生酶系或 QTc 冲突；属 P-gp 与 OATP1A2 转运体底物，食物与果汁可降吸收 ~30%，必须餐前 1 h 或餐后 2 h 空腹白水服用。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-bilastine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Jauregizar N et al., Pharmacokinetic-pharmacodynamic modelling of the antihistaminic (H1) effect of bilastine (Clin Pharmacokinet 2009); Wang XY et al., Bilastine review (Drugs 2016).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19705924/",
+          "license": "Academic Reference"
+        },
+        {
+          "id": "ev-bilastine-spc",
+          "section": "GENERAL",
+          "citation": "European SmPC / Health Canada Monograph: Bilaxten / Blexten (bilastine) 20 mg tablets. Faes Farma.",
+          "url": "https://www.medicines.org.uk/emc/search?q=bilastine",
+          "license": "Public Regulatory Document"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-bilastine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（20 mg 空腹白开水送服参考剂量）",
+          "v1Liters": 49.0,
+          "clLitersPerHour": 2.34,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.9,
+          "bioavailabilityF": 0.61,
+          "lagTimeHours": 0.1,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 14.5,
+            "tmaxHours": 1.4,
+            "referenceDoseMg": 20.0,
+            "referenceCmax": 225.0,
+            "referenceAucInf": 5214.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 26.0,
+            "v1CvPercent": 22.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-bilastine-pk",
+          "notes": "20 mg 空腹口服 F ≈ 61%，约 1.3–1.4 h 迅速达峰 ~225 ng/mL，消除半衰期 ~14.5 h；与食物或果汁同服会令吸收下降约 30%。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-rupatadine",
+      "displayName": "卢帕他定",
+      "genericName": "rupatadine",
+      "systematicName": "8-chloro-6,11-dihydro-11-[1-[(5-methyl-3-pyridinyl)methyl]-4-piperidinylidene]-5H-benzo[5,6]cyclohepta[1,2-b]pyridine",
+      "casNumber": "158876-82-5",
+      "dosageForm": "口服片剂（10 mg；富马酸卢帕他定 CAS 182349-12-8）",
+      "aliases": [
+        {
+          "alias": "卢帕菲",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Rupafin",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Rupall",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "富马酸卢帕他定",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Rupatadine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第二代H1抗组胺药",
+        "H1/PAF双受体拮抗剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n卢帕他定（**卢帕菲**）是独具特色的**双重阻断机制**第二代抗过敏药：同时强效拮抗外周组胺 **H1 受体**与**血小板活化因子（PAF）受体**（PAF 是引起鼻黏膜顽固水肿鼻塞、血管通透性增高及慢性荨麻疹风团的重要促炎脂质介质）。此外，其在肝脏代谢生成的活性代谢物即包括**地氯雷他定**及其羟基代谢物，共同延长 24 小时全天抗过敏效力。\n\n## 药代动力学与 CYP3A4 依赖性\n- **极速达峰与短母药半衰期 / 长效接力**：口服吸收极快（**Tmax ≈ 0.75–1.0 h**，10 mg 单次口服母药 Cmax ≈ **2.6 ng/mL**，母药半衰期 **~5.9 h**），但活性代谢物地氯雷他定与 3-羟基地氯雷他定半衰期长达 15–27 h，维持每日一次 24 小时覆盖。\n- **强依赖 CYP3A4 清除**：几乎完全经 **CYP3A4** 氧化代谢——**严禁与强效 CYP3A4 抑制剂（酮康唑、红霉素、克拉霉素）或西柚汁同服**（酮康唑可使母药暴露暴涨约 10 倍，显著增加头痛、嗜睡与乏力；但彻底 QTc 研究证实 100 mg 10 倍剂量下仍无显著 QTc 延长）。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Potent Selective Antagonist",
+            "affinity": "Ki = 1.6 nM"
+          },
+          {
+            "name": "Platelet-Activating Factor Receptor (PTAFR)",
+            "type": "GPCR",
+            "action": "Competitive Antagonist",
+            "affinity": "Ki = 550 nM (dual anti-congestion)"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **避免强 CYP3A4 抑制剂与西柚汁**：酮康唑、伊曲康唑、红霉素、克拉霉素及大量西柚汁可使卢帕他定血药浓度升高 3–10 倍，显著加重嗜睡、乏力与头痛，且与他汀类（如阿托伐他汀）合用须留意偶发肌酸激酶（CK）无症状升高。\n- **总体心脏安全但警惕嗜睡**：10 倍超治疗剂量彻底 QTc 研究为阴性（心脏安全性优于咪唑斯汀），但部分使用者仍感轻度困倦或疲乏，慎与镇静剂/酒精叠加。"
+      },
+      "effects": {
+        "markdown": "兼具 H1 + PAF 双重阻断且代谢接力生成地氯雷他定的强效抗过敏药，对顽固过敏性鼻塞与慢性荨麻疹表现突出，但必须避开西柚汁与强 CYP3A4 抑制剂。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "H1/PAF 双效缓解过敏性鼻炎（含鼻塞）与慢性荨麻疹",
+            "description": "快速起效（<1 h），24 小时持续压制喷嚏、鼻塞、眼痒与风团。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "多数人较清爽，少数人有轻度困意或乏力",
+            "description": "镇静感介于氯雷他定与西替利嗪之间。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、头痛、疲倦、头晕、口干及偶见肌酸激酶轻度升高",
+            "description": "避免以西柚汁送服。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "联用强 CYP3A4 抑制剂所致 10 倍暴露飙升与明显镇静乏力",
+            "description": "严重肝肾功能不全患者不推荐使用。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.9,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "evidenceSourceId": "ev-rupatadine-pk",
+        "notes": "极度依赖 CYP3A4 清除（fm ≈ 0.90）：禁与强 CYP3A4 抑制剂或西柚汁同服（AUC 可增至 10 倍）；强诱导剂（卡马西平）降低母药暴露；心脏彻底 QTc 研究阴性。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-rupatadine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Picado C, Rupatadine: pharmacological profile and its use in the treatment of allergic disorders (Expert Opin Pharmacother 2006); Peña J et al., Clinical PK of rupatadine (Clin Drug Investig 2008).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16999627/",
+          "license": "Academic Reference"
+        },
+        {
+          "id": "ev-rupatadine-spc",
+          "section": "GENERAL",
+          "citation": "European SmPC / Health Canada Monograph: Rupafin / Rupall (rupatadine fumarate) 10 mg tablets. Uriach.",
+          "url": "https://www.hpra.ie/",
+          "license": "Public Regulatory Document"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-rupatadine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（10 mg 参考剂量，母药动力学；活性代谢物含地氯雷他定）",
+          "v1Liters": 3350.0,
+          "clLitersPerHour": 394.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 4.8,
+          "bioavailabilityF": 0.25,
+          "lagTimeHours": 0.08,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 5.9,
+            "tmaxHours": 0.85,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 2.6,
+            "referenceAucInf": 26.2,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 45.0,
+            "v1CvPercent": 40.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-rupatadine-pk",
+          "notes": "按表观口服 V/F = 3250 L、CL/F = 382 L/h 刻画母药卢帕他定（强首过代谢致 10 mg 约 0.85 h 达峰 ~2.6 ng/mL，母药半衰期 ~5.9 h）；体内活性代谢物地氯雷他定接力维持 24 小时疗效。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-olopatadine",
+      "displayName": "奥洛他定",
+      "genericName": "olopatadine",
+      "systematicName": "{(11Z)-11-[3-(dimethylamino)propylidene]-6,11-dihydrodibenzo[b,e]oxepin-2-yl}acetic acid",
+      "casNumber": "113806-05-6",
+      "dosageForm": "口服片剂（阿洛刻 5 mg，每日两次）/ 鼻喷雾剂（0.6%）/ 滴眼液（盐酸盐 CAS 140462-76-6）",
+      "aliases": [
+        {
+          "alias": "阿洛刻",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "帕坦洛（滴眼液）",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Allelock",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Patanase",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸奥洛他定",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Olopatadine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第二代H1抗组胺药",
+        "抗过敏鼻喷剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n奥洛他定（**阿洛刻 / Patanase**）是高选择性第二代组胺 **H1 受体拮抗剂**兼**肥大细胞稳定剂**，还能抑制化学介质（白三烯、血栓素 A2）与神经肽 P 物质释放，从而在中日皮肤科与耳鼻喉科极受青睐——不仅对过敏性鼻炎、荨麻疹有效，对**湿疹、特应性皮炎及皮肤瘙痒症**的止痒表现尤为突出！\n\n## 药代动力学与双给药途径\n- **口服片剂（5 mg，每日早晚两次）**：吸收极快（**Tmax ≈ 1.0 h**，5 mg 单次口服 Cmax ≈ **108 ng/mL**），消除半衰期约 **8.8 h**；约 **60%–70% 以原型经肾脏排泄**，**极少经 CYP450 代谢，也不抑制任何 CYP 酶**，对精神科联合用药极度干净！\n- **鼻喷雾剂（0.6% Patanase，每侧 2 喷共约 1.33 mg）**：鼻腔局部 30 分钟快速起效，经鼻黏膜绝对生物利用度约 **57%**，约 **1.0 h** 达血浆峰浓度 ~**17.5 ng/mL**，终末半衰期 **8–12 h**。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Potent Selective Antagonist",
+            "affinity": "Ki = 3.1 nM"
+          },
+          {
+            "name": "Mast Cell Mediator Release (Histamine / LTC4 / Substance P)",
+            "type": "Cell Pathway",
+            "action": "Stabilizer / Inhibitor",
+            "affinity": "Broad anti-pruritic action"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **轻中度嗜睡率高于非索非那定/比拉斯汀**：虽然属于二代抗组胺药，但口服阿洛刻（5 mg BID）仍有约 **7%–11%** 的嗜睡发生率（略类西替利嗪），**初次服药或联用镇静类精神科药时须留意困倦与驾车安全**。\n- **肾功能不全调整**：主要经肾原型排出，重度肾功能不全（CrCl < 30 mL/min）患者血药浓度可升高 2–3 倍，应减量（如减为每日一次 5 mg）。\n- **鼻喷剂局部刺激**：鼻喷雾剂常见苦味、轻度鼻出血或鼻黏膜干燥，无显著 QTc 延长风险。"
+      },
+      "effects": {
+        "markdown": "中日皮肤科与鼻炎科高频使用的强效止痒抗过敏药，提供口服片与鼻喷剂双途径，无 CYP 酶冲突，但口服略易有轻微困倦感。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效止痒、抗荨麻疹、湿疹皮炎瘙痒及过敏性鼻炎",
+            "description": "口服 1 小时快起效、鼻喷 30 分钟通鼻止涕，对顽固皮肤瘙痒优势明显。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "部分口服使用者有轻微困倦感；鼻喷偶有口腔苦味",
+            "description": "无明显抗胆碱口干或心脏负担。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "轻度嗜睡、倦怠感、轻度 ALT 偶发升高及鼻喷苦味/鼻干",
+            "description": "肾功能不全患者需适当减量。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "治疗窗宽，主要注意与镇静剂/酒精叠加嗜睡",
+            "description": "无临床显著 QTc 延长风险。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "evidenceSourceId": "ev-olopatadine-fda",
+        "notes": "约 60%–70% 以原型经肾排泄，几乎无 CYP450 代谢与抑制作用，与抗抑郁药/抗精神病药无酶系冲突；口服有一定中枢嗜睡率，联用镇静剂或酒精需留意叠加。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-olopatadine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Patanase (olopatadine HCl) nasal spray 0.6%; PMDA Japan Prescribing Information: Allelock (olopatadine HCl) 5 mg tablets. Kyowa Kirin.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=patanase+olopatadine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-olopatadine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Ohmori K et al., Pharmacological, pharmacokinetic and clinical properties of olopatadine hydrochloride (Jpn J Pharmacol 2002).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12046980/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-olopatadine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（阿洛刻 5 mg 参考剂量，常早晚各一次）",
+          "v1Liters": 24.0,
+          "clLitersPerHour": 15.3,
+          "v2Liters": 55.0,
+          "q2LitersPerHour": 6.8,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.8,
+          "bioavailabilityF": 0.7,
+          "lagTimeHours": 0.08,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 8.8,
+            "tmaxHours": 1.0,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 108.0,
+            "referenceAucInf": 326.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 22.0,
+            "v1CvPercent": 20.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": 25.0,
+            "v2CvPercent": 25.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-olopatadine-pk",
+          "notes": "二室模型精确复现 PMDA Allelock 5 mg 临床 PK：约 1.0 h 迅速达峰 ~108 ng/mL，早期快速分布下降，终末半衰期 ~8.8 h。"
+        },
+        {
+          "id": "pk-olopatadine-intranasal",
+          "route": "INTRANASAL",
+          "formulation": "鼻喷雾剂（0.6% Patanase，每侧 2 喷共 1.33 mg 参考剂量）",
+          "v1Liters": 38.0,
+          "clLitersPerHour": 2.65,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 3.2,
+          "bioavailabilityF": 0.57,
+          "lagTimeHours": 0.05,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 10.0,
+            "tmaxHours": 1.1,
+            "referenceDoseMg": 1.33,
+            "referenceCmax": 18.0,
+            "referenceAucInf": 286.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-olopatadine-fda",
+          "notes": "0.6% 鼻喷雾剂单次双侧共 4 喷（1.33 mg）经鼻黏膜吸收 F ≈ 57%，约 1 h 达血浆峰 ~18 ng/mL，终末半衰期 ~10 h，局部起效仅需 30 分钟。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-epinastine",
+      "displayName": "依匹斯汀",
+      "genericName": "epinastine",
+      "systematicName": "(RS)-3-amino-9,13b-dihydro-1H-dibenz[c,f]imidazo[1,5-a]azepine",
+      "casNumber": "80012-43-7",
+      "dosageForm": "口服胶囊 / 片剂（10 / 20 mg；盐酸依匹斯汀 CAS 108929-04-0；亦见滴眼液）",
+      "aliases": [
+        {
+          "alias": "凯莱止",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "可元",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Alesion",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Elestat（滴眼液）",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸依匹斯汀",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Epinastine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第二代H1抗组胺药",
+        "肥大细胞稳定剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n依匹斯汀（**凯莱止 / Alesion**）是在中国与日本极常用的**非镇静型第二代 H1 受体拮抗剂兼肥大细胞稳定剂**，除高选择性阻断 H1 受体外，还能抑制白三烯 C4、PAF 及组胺释放，对**慢性荨麻疹、皮肤瘙痒、湿疹、过敏性鼻炎及支气管哮喘辅助控制**均有稳健疗效。\n\n## 药代动力学与高安全性特点\n- **极难透过血脑屏障、极少经 CYP 代谢**：极性氨基咪唑结构使其几乎不穿透血脑屏障，嗜睡率显著低于西替利嗪与一代药物；口服生物利用度约 **39%**，20 mg 单次口服约 **2.0 h** 达峰（Cmax ≈ **24–28 ng/mL**），消除半衰期约 **9–12 h**。\n- **极低代谢相互作用**：大部分以原型经肾脏与胆汁排泄，肝脏代谢比例 <10%，无显著 CYP 酶抑制/诱导，亦无 QTc 延长风险。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Potent Selective Antagonist",
+            "affinity": "Ki = 1–4 nM"
+          },
+          {
+            "name": "Mast Cell Degranulation / LTC4 & PAF Release",
+            "type": "Cell Pathway",
+            "action": "Inhibitor / Stabilizer",
+            "affinity": "Multi-mediator anti-allergy"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **极宽安全窗**：常规 10–20 mg/d 心脏与中枢安全性极佳，无明确 QTc 延长报道，抗胆碱副作用极低。\n- **进食影响与轻度肝酶偶见**：高脂饮食可轻度降低峰浓度（约 20%–30%），空腹或睡前服药更稳妥；极少数患者出现一过性肝酶微升或轻度倦意。"
+      },
+      "effects": {
+        "markdown": "中日临床口碑极佳的清爽型抗过敏/止痒药（凯莱止），几乎无 CYP 相互作用与心脏负担，嗜睡率低。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "缓解过敏性鼻炎、慢性荨麻疹与湿疹皮炎瘙痒",
+            "description": "20 mg 每日一次平稳控敏止痒，兼具肥大细胞稳定作用。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "白天普遍清醒，极少数人偶感轻微困倦",
+            "description": "几乎不影响日间工作学习。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "偶见轻度困倦、口干、胃部不适或一过性转氨酶轻度升高",
+            "description": "总体不良反应发生率低。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "安全窗宽，无显著 QTc 延长或严重器官毒性",
+            "description": "与精神科药物联用兼容性良好。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "P-gp",
+            "fm": 0.4,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-epinastine-pk",
+        "notes": "几乎不经 CYP450 代谢，无显著酶系抑制或诱导作用，亦无 QTc 延长风险，与各类精神科药物兼容度高。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-epinastine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Sarashina A et al., Pharmacokinetics of epinastine hydrochloride in healthy subjects (Clin Drug Investig / PMDA Alesion Monograph).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10647849/",
+          "license": "Academic Reference"
+        },
+        {
+          "id": "ev-epinastine-spc",
+          "section": "GENERAL",
+          "citation": "PMDA Japan / China NMPA Prescribing Information: Alesion (epinastine hydrochloride) 10 mg / 20 mg tablets. Boehringer Ingelheim.",
+          "url": "https://www.pmda.go.jp/english/",
+          "license": "Public Regulatory Document"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-epinastine-oral",
+          "route": "ORAL",
+          "formulation": "口服胶囊 / 片剂（20 mg 参考剂量）",
+          "v1Liters": 245.0,
+          "clLitersPerHour": 16.2,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.65,
+          "bioavailabilityF": 0.39,
+          "lagTimeHours": 0.15,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 10.5,
+            "tmaxHours": 2.1,
+            "referenceDoseMg": 20.0,
+            "referenceCmax": 27.5,
+            "referenceAucInf": 481.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 38.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-epinastine-pk",
+          "notes": "20 mg 口服 F ≈ 39%，约 2.1 h 达峰 ~27.5 ng/mL，消除半衰期 ~10.5 h；原型排泄为主，几乎无 CYP 相互作用。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-ketotifen",
+      "displayName": "酮替芬",
+      "genericName": "ketotifen",
+      "systematicName": "10-(1-methylpiperidin-4-ylidene)-5H-benzo[1,2]cyclohepta[2,4-b]thiophen-4-one",
+      "casNumber": "34580-13-7",
+      "dosageForm": "口服片剂 / 胶囊 / 糖浆（1 mg；富马酸酮替芬 CAS 34580-14-8；亦见滴眼液）",
+      "aliases": [
+        {
+          "alias": "富马酸酮替芬",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Zaditen",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "酮替芬片",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Ketotifen",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第一代强镇静H1抗组胺药",
+        "肥大细胞稳定剂",
+        "平喘预防药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n酮替芬（**富马酸酮替芬**）是经典的苯并环庚噻吩类**超强效非竞争性组胺 H1 受体拮抗剂（Ki < 0.2 nM）**兼**肥大细胞膜稳定剂**（阻断肥大细胞/嗜碱性粒细胞释放组胺、白三烯及炎症因子，并轻度上调被 β2 激动剂下调的 β2 受体）。广泛用于过敏性鼻炎、顽固性慢性荨麻疹、肥大细胞活化综合征（MCAS）及过敏性哮喘的长期预防（非急救）。\n\n## 药代动力学与显著中枢穿透\n- **高首过代谢与双相长半衰期**：口服吸收几乎完全，但经肝脏强烈首过代谢，母药生物利用度约 **50%**；1 mg 口服约 **2.5–3.5 h** 达峰（母药浓度极低，仅约 **0.35–0.45 ng/mL** [350–450 pg/mL]），双相消除终末半衰期均值约 **12–21 h**（主要经 UGT 葡萄糖醛酸化及少量 CYP3A4/1A2 代谢）。\n- **极强中枢 H1 阻滞效应**：极易穿透血脑屏障，带来极其显著的**嗜睡、头沉与食欲激增/体重增加**（颇似米氮平/赛庚啶的中枢 H1 特征）。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Ultra-Potent Non-competitive Inverse Agonist",
+            "affinity": "Ki = 0.16 nM"
+          },
+          {
+            "name": "Mast Cell Degranulation",
+            "type": "Cell Pathway",
+            "action": "Potent Stabilizer",
+            "affinity": "Inhibits histamine & leukotriene release"
+          },
+          {
+            "name": "Muscarinic ACh Receptors (M1–M3)",
+            "type": "GPCR",
+            "action": "Weak-to-Moderate Antagonist",
+            "affinity": "Mild anticholinergic dry mouth"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **强镇静与体重飙升**：起始 1–2 周内嗜睡、反应迟钝发生率极高（常需先从睡前 0.5–1 mg 起始适应），**严禁服后驾车或高空作业**；与苯二氮䓬、助眠药、酒精、米氮平、喹硫平、奥氮平联用将严重叠加嗜睡与食欲亢进/体重增加。\n- **罕见血小板减少（联用口服降糖药）**：与口服降糖药（如二甲双胍、磺脲类）合用有罕见可逆性血小板减少报告，需留意皮肤瘀斑。\n- **降低癫痫阈值与过量风险**：高剂量过量可致严重昏睡、心动过速、低血压、定向障碍甚至癫痫发作（癫痫史患者慎用）；不可用于哮喘急性发作急救。"
+      },
+      "effects": {
+        "markdown": "兼具极强 H1 阻滞与肥大细胞稳定的老牌平喘抗过敏药，对顽固性荨麻疹与过敏性咳嗽/鼻炎有效，但中枢嗜睡与增重效应极强（建议睡前起始）。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "稳定肥大细胞、预防过敏性哮喘与顽固荨麻疹/瘙痒",
+            "description": "长期规律使用可降低气道高反应性与肥大细胞脱颗粒频率，通常 2–4 周达充分预防效果。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "强烈困倦感、头重脚轻与碳水渴望/食欲大增",
+            "description": "起始数日尤为明显，多数人 1–2 周后嗜睡部分耐受，但食欲增加常持续。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "显著嗜睡、口干、头晕、体重增加及少数儿童反常性易激惹失眠",
+            "description": "建议晚间或睡前服药，并控制饮食防增重。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "严重中枢抑制叠加、癫痫阈值下降及罕见血小板减少（合用降糖药）",
+            "description": "严禁与酒精及其他强镇静精神科药物随意叠加驾车。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT1A4",
+            "fm": 0.55,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.25,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP1A2",
+            "fm": 0.1,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "ANTICHOLINERGIC",
+          "SEIZURE_THRESHOLD_LOWERING"
+        ],
+        "evidenceSourceId": "ev-ketotifen-pk",
+        "notes": "强效中枢穿透 H1 阻滞剂：与苯二氮䓬、Z-drugs、奥氮平、喹硫平、米氮平或酒精强烈叠加中枢镇静与增重；合并降糖药留意罕见血小板减少；癫痫患者慎用。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-ketotifen-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Grant SM et al., Ketotifen: a review of its pharmacodynamic and pharmacokinetic properties, and therapeutic use in asthma and allergic disorders (Drugs 1990).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2226222/",
+          "license": "Academic Reference"
+        },
+        {
+          "id": "ev-ketotifen-spc",
+          "section": "GENERAL",
+          "citation": "European SmPC / Health Canada Monograph: Zaditen (ketotifen fumarate) 1 mg tablets. Novartis.",
+          "url": "https://www.medicines.org.uk/emc/search?q=ketotifen",
+          "license": "Public Regulatory Document"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-ketotifen-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（1 mg 富马酸酮替芬参考剂量）",
+          "v1Liters": 1020.0,
+          "clLitersPerHour": 59.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.15,
+          "bioavailabilityF": 0.5,
+          "lagTimeHours": 0.2,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 12.0,
+            "tmaxHours": 3.0,
+            "referenceDoseMg": 1.0,
+            "referenceCmax": 400.0,
+            "referenceAucInf": 8475.0,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-ketotifen-pk",
+          "notes": "采用 pg/mL 单位（1000 pg/mL = 1 ng/mL）。1 mg 口服 F ≈ 50%，约 3.0 h 达峰 ~400 pg/mL（0.40 ng/mL），消除半衰期均值 ~12 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-azelastine",
+      "displayName": "氮卓斯汀（鼻喷雾剂）",
+      "genericName": "azelastine",
+      "systematicName": "(RS)-4-[(4-chlorophenyl)methyl]-2-(1-methylazepan-4-yl)phthalazin-1-one",
+      "casNumber": "58581-89-8",
+      "dosageForm": "鼻喷雾剂（0.1% 爱赛平 / 0.15% Astepro，单喷 137–205.5 μg；盐酸盐 CAS 79307-93-0；亦见滴眼液）",
+      "aliases": [
+        {
+          "alias": "爱赛平",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Astepro",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Astelin",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸氮卓斯汀鼻喷雾剂",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Azelastine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "抗过敏鼻喷剂",
+        "第二代H1抗组胺药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n氮卓斯汀（**爱赛平 / Astepro**）是全球一线**外用鼻腔局部第二代 H1 受体拮抗剂兼抗炎鼻喷剂**，兼具抑制肥大细胞释放白三烯与炎症细胞因子作用，获批用于季节性/常年性过敏性鼻炎及**非过敏性血管运动性鼻炎**。最大临床优势是**鼻腔局部 15 分钟极速起效**（远快于鼻用糖皮质激素的数天起效），且无鼻用减充血剂（羟甲唑啉）的药物性鼻炎反跳依赖风险！\n\n## 药代动力学与全身吸收特征\n- **鼻腔给药存在可观全身生物利用度**：经鼻黏膜吸收的绝对生物利用度高达 **~40%**；单次双侧鼻孔各 2 喷（0.15% 共 0.822 mg）后约 **2.5–3.0 h** 达全身血浆峰浓度（**~409 pg/mL**），母药消除半衰期长达 **~22 h**，经 **CYP3A4 / CYP2D6 / CYP1A2** 氧化生成活性代谢物去甲基氮卓斯汀（t1/2 ~54 h）。\n- **轻度镇静提示**：因为有 ~40% 全身吸收且有一定透脑性，**约 2%–11% 使用者仍可能出现轻度困倦**，远低于口服一代药但略高于纯零嗜睡口服药（比拉斯汀/非索非那定）。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Potent Selective Inverse Agonist",
+            "affinity": "Ki = 1–3 nM"
+          },
+          {
+            "name": "Mast Cell Leukotriene / Cytokine Release",
+            "type": "Cell Pathway",
+            "action": "Inhibitor",
+            "affinity": "Local nasal anti-inflammatory"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **标志性强烈苦味与正确喷鼻手法**：若喷药时仰头或深吸气，药液流至咽喉会产生极明显的**金属/苦涩味觉异常（发生率 8%–20%）**——正确手法为**略微低头、喷头朝向同侧外眼角方向轻喷并轻轻吸气**，可大幅减轻苦味。\n- **中枢镇静叠加提醒**：尽管是鼻喷剂，官方 FDA 说明书仍警示**避免与酒精或其他中枢神经抑制剂（苯二氮䓬、镇静抗抑郁药/抗精神病药）同用后驾车或操作危险机械**。\n- **无 QTc 延长风险**：全身暴露处于 pg/mL 极低量级，心脏安全性良好。"
+      },
+      "effects": {
+        "markdown": "15 分钟极速缓解打喷嚏、流涕与鼻塞的一线抗过敏鼻喷雾剂（爱赛平），不产生反跳性鼻塞依赖，但需注意低头喷药防咽喉苦味及极少数人的轻度困倦。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "15 分钟极速通鼻止涕、缓解过敏性与血管运动性鼻炎",
+            "description": "局部高浓度覆盖鼻黏膜，起效远快于口服抗组胺药与鼻用激素，持续约 12 小时。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "咽喉明显苦味（若倒流）及少数人轻度犯困",
+            "description": "低头外倾喷药可明显减少苦味。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "味觉异常（苦味）、轻度嗜睡、鼻部灼烧/打喷嚏、头痛及偶见轻微鼻涕带血",
+            "description": "避免用力猛吸以免药液入咽。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "与中枢抑制剂或酒精合用轻度加重嗜睡",
+            "description": "全身暴露极低（pg/mL 级），全身中毒风险极低。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.45,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP2D6",
+            "fm": 0.25,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP1A2",
+            "fm": 0.15,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "evidenceSourceId": "ev-azelastine-fda",
+        "notes": "经鼻局部给药全身暴露低（pg/mL 级），CYP 相互作用临床意义轻微；但因具 ~40% 全身吸收，FDA 说明书仍提示与酒精或中枢镇静剂合用可能叠加轻度嗜睡。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-azelastine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Astepro (azelastine hydrochloride) nasal spray 0.15% & Astelin 0.1%. Bayer / Meda.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=astepro+azelastine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-azelastine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Bernstein JA, Azelastine hydrochloride: a review of pharmacology, pharmacokinetics, clinical efficacy and tolerability (Curr Med Res Opin 2007).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17723160/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-azelastine-intranasal",
+          "route": "INTRANASAL",
+          "formulation": "鼻喷雾剂（0.15% Astepro 每侧 2 喷 = 0.822 mg 参考剂量，pg/mL 级全身暴露）",
+          "v1Liters": 710.0,
+          "clLitersPerHour": 22.4,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.4,
+          "bioavailabilityF": 0.4,
+          "lagTimeHours": 0.1,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 22.0,
+            "tmaxHours": 2.9,
+            "referenceDoseMg": 0.822,
+            "referenceCmax": 410.0,
+            "referenceAucInf": 14679.0,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 28.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-azelastine-fda",
+          "notes": "采用 pg/mL 单位，精确复现 FDA Astepro 0.15% 说明书数据：单次双侧各 2 喷（0.822 mg）F ≈ 40%，约 2.9 h 达血浆峰 ~410 pg/mL，母药半衰期 ~22 h（鼻腔局部抗过敏起效仅 15 分钟）。"
         }
       ]
     }

@@ -5,6 +5,7 @@ import org.shinokurosaki.psylog.core.common.DecimalAmount
 import org.shinokurosaki.psylog.core.common.EntityId
 import org.shinokurosaki.psylog.core.common.RecordedTime
 import org.shinokurosaki.psylog.core.domain.model.AdministrationRoute
+import org.shinokurosaki.psylog.core.domain.model.DailyClockTime
 import org.shinokurosaki.psylog.core.domain.model.DoseRecord
 import org.shinokurosaki.psylog.core.domain.model.DoseRecordStatus
 import org.shinokurosaki.psylog.core.domain.model.EffectRecord
@@ -23,6 +24,8 @@ import org.shinokurosaki.psylog.core.domain.model.PkNcaParams
 import org.shinokurosaki.psylog.core.domain.model.PkObservation
 import org.shinokurosaki.psylog.core.domain.model.PkParameterProfile
 import org.shinokurosaki.psylog.core.domain.model.PkParameterSource
+import org.shinokurosaki.psylog.core.domain.model.PlanSchedule
+import org.shinokurosaki.psylog.core.domain.model.PlanScheduleType
 import org.shinokurosaki.psylog.core.domain.model.PlanStatus
 import org.shinokurosaki.psylog.core.domain.model.Quantity
 import org.shinokurosaki.psylog.core.domain.model.Report
@@ -99,6 +102,16 @@ class PersonalJsonExporterImporter(
                         plannedDoseUnit = rev.plannedDose.unit,
                         route = rev.route.name,
                         scheduleSummary = rev.scheduleSummary,
+                        schedule = rev.schedule?.let { s ->
+                            PlanScheduleDto(
+                                type = s.type.name,
+                                dailyTimes = s.dailyTimes.map { it.format() },
+                                intervalDays = s.intervalDays,
+                                intervalHours = s.intervalHours,
+                                reminderEnabled = s.reminderEnabled,
+                                leadMinutes = s.leadMinutes
+                            )
+                        },
                         notes = rev.notes,
                         createdAtMillis = rev.createdAt.epochMillis,
                         createdAtZone = rev.createdAt.zoneId
@@ -338,6 +351,7 @@ class PersonalJsonExporterImporter(
                     plannedDose = Quantity(DecimalAmount(firstRev.plannedDoseValue), firstRev.plannedDoseUnit),
                     route = enumOrDefault(firstRev.route, AdministrationRoute.ORAL),
                     scheduleSummary = firstRev.scheduleSummary,
+                    schedule = firstRev.schedule?.toDomain(),
                     notes = firstRev.notes,
                     startAt = RecordedTime(dto.startAtMillis, dto.startAtZone),
                     endAt = if (dto.endAtMillis != null && dto.endAtZone != null) {
@@ -353,6 +367,7 @@ class PersonalJsonExporterImporter(
                         plannedDose = Quantity(DecimalAmount(rev.plannedDoseValue), rev.plannedDoseUnit),
                         route = enumOrDefault(rev.route, AdministrationRoute.ORAL),
                         scheduleSummary = rev.scheduleSummary,
+                        schedule = rev.schedule?.toDomain(),
                         notes = rev.notes
                     )
                 }
@@ -578,6 +593,23 @@ class PersonalJsonExporterImporter(
             reportsImported = reportsAdded,
             skippedDuplicates = skipped,
             errors = errors
+        )
+    }
+
+    private fun PlanScheduleDto.toDomain(): PlanSchedule {
+        val parsedType = enumOrDefault(type, PlanScheduleType.DAILY_TIMES)
+        val parsedTimes = dailyTimes.mapNotNull(DailyClockTime::parse).distinct().sorted()
+        return PlanSchedule(
+            type = parsedType,
+            dailyTimes = if (parsedType == PlanScheduleType.DAILY_TIMES && parsedTimes.isEmpty()) {
+                listOf(DailyClockTime(8, 0))
+            } else {
+                parsedTimes
+            },
+            intervalDays = intervalDays.coerceAtLeast(1),
+            intervalHours = intervalHours?.takeIf { it.isFinite() && it > 0.0 },
+            reminderEnabled = reminderEnabled,
+            leadMinutes = leadMinutes.coerceIn(0, 120)
         )
     }
 

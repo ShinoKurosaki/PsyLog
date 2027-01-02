@@ -285,6 +285,7 @@ CREATE TABLE plan_revision (
     planned_dose_unit TEXT NOT NULL,
     route TEXT NOT NULL,
     schedule_summary TEXT NOT NULL,
+    schedule_json TEXT,
     notes TEXT,
     created_at_millis INTEGER NOT NULL,
     created_at_zone TEXT NOT NULL,
@@ -317,10 +318,11 @@ INSERT INTO plan_revision(
     planned_dose_unit,
     route,
     schedule_summary,
+    schedule_json,
     notes,
     created_at_millis,
     created_at_zone
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 CREATE TABLE report_data_reference (
     id TEXT NOT NULL PRIMARY KEY,

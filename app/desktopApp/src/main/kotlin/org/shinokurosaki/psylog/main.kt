@@ -1,5 +1,6 @@
 package org.shinokurosaki.psylog
 
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.toComposeImageBitmap
@@ -24,12 +25,19 @@ fun main() = application {
     val updateConfigStore = remember { JvmCatalogUpdateConfigStore() }
     val nativeFilePicker = remember { JvmNativeFilePicker() }
     val appLockManager = remember { AppLockManager(JvmAppLockStore()) }
+    val reminderScheduler = remember { JvmPlanReminderScheduler() }
+    DisposableEffect(Unit) {
+        onDispose { reminderScheduler.shutdown() }
+    }
     val windowIcon = remember {
         val stream = Thread.currentThread().contextClassLoader?.getResourceAsStream("icon.png")
         stream?.use { ImageIO.read(it) }?.toComposeImageBitmap()?.let(::BitmapPainter)
     }
     Window(
-        onCloseRequest = ::exitApplication,
+        onCloseRequest = {
+            reminderScheduler.shutdown()
+            exitApplication()
+        },
         title = "PsyLog",
         icon = windowIcon,
     ) {
@@ -38,6 +46,7 @@ fun main() = application {
             catalogUpdateConfigStore = updateConfigStore,
             nativeFilePicker = nativeFilePicker,
             appLockManager = appLockManager,
+            planReminderScheduler = reminderScheduler,
         )
     }
 }

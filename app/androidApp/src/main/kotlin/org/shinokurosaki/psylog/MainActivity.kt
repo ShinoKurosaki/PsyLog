@@ -28,11 +28,13 @@ class MainActivity : ComponentActivity() {
         AppLockManager(AndroidAppLockStore(applicationContext))
     }
     private lateinit var nativeFilePicker: AndroidNativeFilePicker
+    private lateinit var reminderScheduler: AndroidPlanReminderScheduler
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         nativeFilePicker = AndroidNativeFilePicker(this)
+        reminderScheduler = AndroidPlanReminderScheduler(this)
 
         setContent {
             App(
@@ -40,6 +42,7 @@ class MainActivity : ComponentActivity() {
                 catalogUpdateConfigStore = updateConfigStore,
                 nativeFilePicker = nativeFilePicker,
                 appLockManager = appLockManager,
+                planReminderScheduler = reminderScheduler,
             )
         }
     }
