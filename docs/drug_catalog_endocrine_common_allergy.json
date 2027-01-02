@@ -1,0 +1,5044 @@
+{
+  "sourceName": "psylog-endocrine-common-allergy-catalog",
+  "sourceVersion": "1.0.0",
+  "items": [
+    {
+      "id": "catalog-levothyroxine",
+      "displayName": "左甲状腺素钠",
+      "genericName": "levothyroxine",
+      "systematicName": "(2S)-2-amino-3-[4-(4-hydroxy-3,5-diiodophenoxy)-3,5-diiodophenyl]propanoic acid",
+      "casNumber": "51-48-9",
+      "dosageForm": "口服片剂（25 / 50 / 100 μg；钠盐 CAS 55-03-8）",
+      "aliases": [
+        {
+          "alias": "优甲乐",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "雷替斯",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Synthroid",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Euthyrox",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "左旋甲状腺素",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Levothyroxine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "L-T4",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "甲状腺激素替代药",
+        "抗抑郁增效辅助药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n左甲状腺素钠（**L-T4**）是人工合成的左旋甲状腺素，与人体内源性甲状腺素（T4）结构完全一致。在外周组织（肝、肾、脑）经 **脱碘酶（DIO1/DIO2）** 转化为生物活性更高的 **三碘甲状腺原氨酸（T3）**，结合细胞核甲状腺激素受体（TRα/TRβ），调控基础代谢率、体温、心率、神经发育及单胺神经递质受体敏感性。在精神科中，甲状腺功能减退本身即可直接诱发抑郁与认知迟缓，且 L-T4 亦用于**锂盐所致甲减**的纠正或难治性抑郁/快速循环型双相障碍的辅助增效。\n\n## 药代动力学与代谢\n- **空腹吸收关键**：空腹口服生物利用度约 **60%–80%**，Tmax 约 **2–4 h**；食物、咖啡、豆制品及钙/铁剂、质子泵抑制剂（PPI）可大幅降低吸收，须清晨空腹温水吞服，间隔至少 30–60 分钟进食（与钙/铁剂间隔 ≥4 小时）。\n- **极高蛋白结合与超长半衰期**：血浆蛋白结合率 **>99.9%**（主要结合 TBG、TTR 及白蛋白）；表观分布容积约 **11–12 L**；甲状腺功能正常者半衰期约 **6–7 天（~168 h）**，甲减患者可延长至 9–10 天，调整剂量后需 **4–6 周** 复查 TSH 与 FT4 评估稳态。\n- **代谢与相互作用**：经外周脱碘及肝脏葡萄糖醛酸化/硫酸化消除；**卡马西平、苯妥英、舍曲林、雌激素** 可改变 TBG 水平或加速 T4 代谢，合用时需监测 TSH。",
+        "targets": [
+          {
+            "name": "Thyroid Hormone Receptor alpha / beta (TRα / TRβ)",
+            "type": "Nuclear Receptor",
+            "action": "Agonist (via peripheral T3 conversion)",
+            "affinity": "Kd (T3) = 0.06–0.2 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **治疗窗极窄（NTI 药物）**：剂量略高即诱发**医源性甲状腺毒症**，表现为心悸、窦性心动过速、房颤、手抖、焦虑激越、失眠、怕热多汗及长期骨质疏松。\n- **不可用于减肥**：FDA 黑框警告严禁将甲状腺激素单独或联合用于单纯肥胖减肥，高剂量可致危及生命的心律失常与心源性休克。\n- **精神科与心血管警戒**：老年或合并冠心病患者必须极低剂量起始（12.5–25 μg/d）缓慢滴定；双相障碍患者过量替代可诱发躁狂或焦虑加重；**未纠正的肾上腺皮质功能减退**患者先用左甲状腺素可诱发肾上腺危象。"
+      },
+      "effects": {
+        "markdown": "生理性甲状腺激素替代核心药物，半衰期长达 1 周，临床代谢与情绪改善通常在持续规律服药 2–6 周后充分显现。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "纠正甲状腺功能减退与代谢恢复",
+            "description": "恢复正常 TSH/FT4 水平，改善畏寒、乏力、体重增加、水肿、便秘及甲减相关性抑郁与脑雾。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "精力回升与觉醒度改善",
+            "description": "规律替代数周后晨起困倦减轻、思维速度与体温调节趋于正常。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "心悸、焦虑、失眠、手抖与多汗",
+            "description": "多提示剂量偏高或加量过快，需复查 TSH/FT4 并遵医嘱微调剂量。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "甲状腺毒症、房颤与骨密度下降",
+            "description": "长期 TSH 过度抑制显著增加老年房颤、心绞痛及绝经后骨质疏松骨折风险。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT1A1",
+            "fm": 0.35,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "UGT1A9",
+            "fm": 0.2,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-levothyroxine-fda",
+        "notes": "卡马西平/苯妥英/利福平等酶诱导剂及舍曲林可增加 L-T4 需求；口服雌激素升高 TBG 亦常需增加 L-T4 剂量；钙/铁剂、铝镁抗酸剂及咖啡会螯合或阻碍肠道吸收。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-levothyroxine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Synthroid (levothyroxine sodium) tablets. AbbVie.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=synthroid+levothyroxine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-levothyroxine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Colucci P et al., A Review of the Pharmacokinetics of Levothyroxine for the Treatment of Hypothyroidism (Eur Endocrinol 2013).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29922350/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-levothyroxine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（空腹吸收，参考剂量 0.1 mg = 100 μg，按总 T4 增量模拟）",
+          "v1Liters": 11.5,
+          "clLitersPerHour": 0.0475,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.8,
+          "bioavailabilityF": 0.7,
+          "lagTimeHours": 0.2,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 168.0,
+            "tmaxHours": 3.5,
+            "referenceDoseMg": 0.1,
+            "referenceCmax": 6.0,
+            "referenceAucInf": 1474.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 22.0,
+            "v1CvPercent": 18.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-levothyroxine-pk",
+          "notes": "模拟单次 0.1 mg (100 μg) 口服的外源性总 T4 浓度增量（稳态每日 100 μg 叠加后约 60–90 ng/mL，处于正常生理总 T4 范围）；实际游离 T4 (FT4) 仅占 ~0.03%。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-estradiol",
+      "displayName": "雌二醇",
+      "genericName": "estradiol",
+      "systematicName": "(8R,9S,13S,14S,17S)-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthrene-3,17-diol",
+      "casNumber": "50-28-2",
+      "dosageForm": "口服片剂（戊酸雌二醇 CAS 979-32-8 / 半水合雌二醇）/ 舌下含服 / 透皮贴剂与凝胶",
+      "aliases": [
+        {
+          "alias": "补佳乐",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "芬吗通（雌二醇片）",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "爱斯妥",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Estrace",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Progynova",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "17β-雌二醇",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Estradiol",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "E2",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "雌激素",
+        "激素替代疗法(HRT)"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n17β-雌二醇（**E2**）是人体生物活性最强的天然内源性雌激素，高亲和力结合细胞核雌激素受体 **ERα / ERβ** 及细胞膜 **GPER1**，调控生殖系统、骨代谢、血管内皮及中枢神经系统（增强 5-HT 合成、调节多巴胺与海马突触可塑性）。广泛用于围绝经期/绝经后激素治疗、卵巢早衰、辅助生殖及跨性别女性肯定激素治疗（GAHT）。\n\n## 不同给药途径的显著 PK 差异\n- **口服（补佳乐 / 微粒化 E2）**：肝脏首过效应极强（绝对生物利用度仅 **~3%–5%**），大量转化为活性较弱的**雌酮（E1）** 及硫酸雌酮（E1S），并通过肝肠循环呈现较长表观半衰期（**13–20 h**）；2 mg 口服单次 E2 峰浓度约 **35–55 pg/mL**（稳态谷浓度约 40–80 pg/mL），且升高肝脏凝血因子合成与 SHBG。\n- **舌下含服（Sublingual）**：绕过肝脏首过效应，生物利用度大幅提高（约 **20%–25%**），E2/E1 比值显著高于口服；1 mg 舌下含服在 **0.8–1.2 h** 迅速飙升至高峰（**~300–450 pg/mL**），随后经快速组织分布下降（早期分布相 2–3 h，终末相 8–12 h），临床常需每日分 2–3 次给药以减少谷峰波动。\n- **透皮贴剂 / 凝胶（Transdermal）**：直接经皮肤恒速入血（零级释放，贴剂常每 3.5 天更换一次，如 50 μg/24h 规格），几乎完全避免肝脏首过效应与静脉血栓（VTE）风险升高，血药浓度曲线最平稳（**~45–65 pg/mL**）。\n- **代谢**：主要经 **CYP3A4、CYP1A2** 羟化及 **UGT1A1 / SULT1E1** 结合消除。",
+        "targets": [
+          {
+            "name": "Estrogen Receptor alpha (ERα / ESR1)",
+            "type": "Nuclear Receptor",
+            "action": "Full Agonist",
+            "affinity": "Kd = 0.1–0.2 nM"
+          },
+          {
+            "name": "Estrogen Receptor beta (ERβ / ESR2)",
+            "type": "Nuclear Receptor",
+            "action": "Full Agonist",
+            "affinity": "Kd = 0.2–0.4 nM"
+          },
+          {
+            "name": "GPER1 (GPR30)",
+            "type": "GPCR",
+            "action": "Agonist",
+            "affinity": "Ki = 3–6 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **静脉血栓栓塞（VTE）与卒中风险**：口服雌二醇（因首过肝脏刺激凝血因子）存在深静脉血栓（DVT）与肺栓塞风险，吸烟、高龄、肥胖及血栓史者**优先选用透皮贴剂/凝胶**以将 VTE 风险降至最低。\n- **子宫内膜保护原则**：保留完整子宫的女性使用雌激素时，**必须联合足量孕激素**对抗子宫内膜增生及内膜癌风险。\n- **精神科重要相互作用**：雌激素可**诱导 UGT1A4** 加速**拉莫三嗪（Lamotrigine）** 清除（口服高剂量及复方炔雌醇最明显），亦可升高 TBG 增加**左甲状腺素**需求；激素水平剧烈波动（尤其舌下大剂量峰谷起伏）可能诱发情绪敏感、偏头痛或乳房胀痛。"
+      },
+      "effects": {
+        "markdown": "生理性天然雌激素核心药物，不同给药途径（口服 / 舌下 / 透皮）的血药峰值形态、E2/E1 比例及血栓风险谱差异极大。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "雌激素生理替代与围绝经期症状缓解",
+            "description": "显著改善潮热盗汗、睡眠障碍、泌尿生殖道萎缩并预防骨质疏松。"
+          },
+          {
+            "category": "THERAPEUTIC",
+            "name": "女性化第二性征发育与维持",
+            "description": "用于卵巢功能不全或跨性别女性肯定激素治疗中的体脂分布、皮肤与乳腺发育。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "情绪敏感度变化与水钠潴留感",
+            "description": "血药浓度剧烈波动时部分使用者出现情绪波动、易哭、头痛或轻度水肿。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "乳房胀痛、恶心、头痛与突破性出血",
+            "description": "常见于起始加量阶段，通常数周后耐受或通过调整途径改善。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "静脉血栓栓塞（DVT/PE）、胆囊结石与激素依赖性肿瘤风险",
+            "description": "出现单侧下肢肿痛、突发胸痛或呼吸困难须立即急诊排查血栓。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.55,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP1A2",
+            "fm": 0.25,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "UGT1A1",
+            "fm": 0.2,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "UGT1A4",
+            "action": "WEAK_INDUCER",
+            "foldEffect": 1.35
+          }
+        ],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-estradiol-fda",
+        "notes": "CYP3A4 强诱导剂（卡马西平、圣约翰草）可降低雌二醇血药浓度；口服雌二醇可轻中度诱导 UGT1A4（弱于炔雌醇）略降拉莫三嗪浓度，并可升高 TBG 增加左甲状腺素需求。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-estradiol-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Estrace (estradiol tablets) & Vivelle-Dot (estradiol transdermal system).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=estradiol",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-estradiol-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Kuhl H, Pharmacology of estrogens and progestogens: influence of different routes of administration (Climacteric 2005); Price TM et al., Single-dose pharmacokinetics of sublingual versus oral micronized estradiol (Obstet Gynecol 1997).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16112947/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-estradiol-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（2 mg 微粒化雌二醇 / 戊酸雌二醇等效，首过效应强）",
+          "v1Liters": 1800.0,
+          "clLitersPerHour": 83.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.45,
+          "bioavailabilityF": 0.045,
+          "lagTimeHours": 0.3,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 15.0,
+            "tmaxHours": 5.5,
+            "referenceDoseMg": 2.0,
+            "referenceCmax": 40.0,
+            "referenceAucInf": 1084.0,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 32.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-estradiol-pk",
+          "notes": "采用 pg/mL 单位。2 mg 口服首过效应导致 F ≈ 4.5%，约 5–6 h 达峰 ~40 pg/mL，肝肠循环使表观半衰期约 15 h（稳态每日一次约 50–80 pg/mL）。"
+        },
+        {
+          "id": "pk-estradiol-sublingual",
+          "route": "SUBLINGUAL",
+          "formulation": "舌下含服（1 mg 微粒化雌二醇，绕过首过效应，急峰双相消退）",
+          "v1Liters": 410.0,
+          "clLitersPerHour": 75.0,
+          "v2Liters": 510.0,
+          "q2LitersPerHour": 95.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.6,
+          "bioavailabilityF": 0.25,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 10.5,
+            "tmaxHours": 0.9,
+            "referenceDoseMg": 1.0,
+            "referenceCmax": 420.0,
+            "referenceAucInf": 3333.0,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 35.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": 35.0,
+            "v2CvPercent": 35.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-estradiol-pk",
+          "notes": "二室模型刻画舌下含服特征：1 mg 约 0.8–1.0 h 出现急尖高脉冲峰（~400–450 pg/mL），随后 2–4 h 快速组织分布下降，8–12 h 渐回基线；实际吸收受唾液吞咽比例影响较大。"
+        },
+        {
+          "id": "pk-estradiol-transdermal-patch",
+          "route": "TRANSDERMAL",
+          "formulation": "透皮贴剂（50 μg/24h 规格，每 84 h [3.5天] 更换，零级恒速释放）",
+          "v1Liters": 240.0,
+          "clLitersPerHour": 40.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "ZERO_ORDER",
+          "kaPerHour": null,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": 2.0,
+          "infusionDurationHours": 84.0,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 4.2,
+            "tmaxHours": 24.0,
+            "referenceDoseMg": 0.175,
+            "referenceCmax": 52.0,
+            "referenceAucInf": 4375.0,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": null,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-estradiol-pk",
+          "notes": "referenceDoseMg = 0.175 mg 表示一张 50 μg/24h 贴剂在 84 h (3.5 天) 佩戴期内恒速递送的标称总剂量（速率 2.08 μg/h），在 CL ≈ 40 L/h 下产生平稳 ~52 pg/mL 稳态平台，揭贴后约 4 h 迅速下降。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-progesterone",
+      "displayName": "黄体酮（微粒化孕酮）",
+      "genericName": "progesterone",
+      "systematicName": "pregn-4-ene-3,20-dione",
+      "casNumber": "57-83-0",
+      "dosageForm": "口服微粒化软胶囊（100 / 200 mg）/ 阴道缓释凝胶 / 肌注油剂",
+      "aliases": [
+        {
+          "alias": "琪宁",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "益玛欣",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Prometrium",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Utrogestan",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "天然孕酮",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Progesterone",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "P4",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "孕激素",
+        "神经甾体前体"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n黄体酮（孕酮，**P4**）是人体天然内源性孕激素，激活核受体 **PR-A / PR-B** 使雌激素增生期子宫内膜转化为分泌期，保护子宫内膜并维持妊娠。在精神药理上，口服微粒化黄体酮经肝脏 5α-还原酶与 3α-HSD 首过代谢生成大量**别孕烯醇酮（Allopregnanolone）** 与孕烷醇酮——它们是极强效的内源性 **GABAA 受体正向变构调节剂（神经甾体）**，因此口服睡前给药常带来显著的**镇静、助眠与轻度头晕微醺感**（与非天然合成孕激素截然不同）。\n\n## 药代动力学与代谢\n- **口服微粒化胶囊**：绝对生物利用度低（约 **5%–10%**），随餐服用可使 AUC 提高约 2 倍；单次口服 200 mg 约 **2–3 h** 达峰，母药消除半衰期约 **6–10 h**（文献报道多相终末可达 16 h，主要因缓慢吸收与脂溶性分布）。\n- **代谢**：经肝脏 5α/5β-还原酶、**CYP2C19** 与 **CYP3A4** 代谢并经 UGT 结合排出；血浆蛋白结合率约 96%–99%。",
+        "targets": [
+          {
+            "name": "Progesterone Receptor (PR-A / PR-B)",
+            "type": "Nuclear Receptor",
+            "action": "Full Agonist",
+            "affinity": "Kd = 0.5–1.0 nM"
+          },
+          {
+            "name": "GABAA Receptor (via Allopregnanolone metabolite)",
+            "type": "Ion Channel",
+            "action": "Positive Allosteric Modulator",
+            "affinity": "EC50 = 10–30 nM"
+          },
+          {
+            "name": "Mineralocorticoid Receptor (MR)",
+            "type": "Nuclear Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 1–5 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **中枢镇静与头晕**：口服后 1–3 小时因别孕烯醇酮高峰常出现明显嗜睡、头晕、视物模糊或站立不稳，**强烈建议睡前服用**，避免服后驾车或与酒精/苯二氮䓬合用。\n- **花生油辅料过敏**：部分进口微粒化软胶囊（如 Prometrium）含花生油基质，严重花生过敏者须核查说明书。\n- **禁忌症**：原因不明的异常阴道出血、活动性深静脉血栓/肺栓塞、严重肝功能损害及已知孕激素依赖性肿瘤禁用。"
+      },
+      "effects": {
+        "markdown": "天然生物等同孕激素；睡前口服微粒化胶囊在提供子宫内膜保护的同时，其神经甾体代谢物可产生显著的 GABAA 介导助眠与放松体验。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "子宫内膜保护与黄体功能支持",
+            "description": "对抗外源性雌激素诱发的内膜增生，调节月经周期及支持早期妊娠。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "显著睡意、微醺感与情绪放松",
+            "description": "口服后 1–2 小时受别孕烯醇酮（GABAA PAM）高峰驱动，常见深沉困倦或轻度漂浮感。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "头晕、乏力、乳房胀痛与轻度情绪低落",
+            "description": "部分对孕激素敏感人群（如 PMDD 易感者）可能出现短暂易怒或情绪下沉。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "过度镇静跌倒与肝胆淤积风险",
+            "description": "叠加镇静催眠药或酒精可加重共济失调与跌倒风险。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.45,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP2C19",
+            "fm": 0.35,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "evidenceSourceId": "ev-progesterone-fda",
+        "notes": "口服首过生成强效 GABAA 神经甾体别孕烯醇酮，与苯二氮䓬、Z-drugs、酒精或镇静类精神科药物合用可叠加中枢镇静；CYP3A4 诱导剂可降低孕酮暴露。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-progesterone-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Prometrium (progesterone, USP) capsules. Virtus Pharmaceuticals.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=prometrium+progesterone",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-progesterone-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Simon JA et al., The absorption of oral micronized progesterone: the effect of food, dose proportionality, and comparison with intramuscular progesterone (Fertil Steril 1993).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8339812/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-progesterone-oral-micronized",
+          "route": "ORAL",
+          "formulation": "微粒化软胶囊（200 mg 睡前口服）",
+          "v1Liters": 420.0,
+          "clLitersPerHour": 36.4,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.15,
+          "bioavailabilityF": 0.08,
+          "lagTimeHours": 0.25,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 8.0,
+            "tmaxHours": 2.6,
+            "referenceDoseMg": 200.0,
+            "referenceCmax": 30.0,
+            "referenceAucInf": 440.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 48.0,
+            "v1CvPercent": 45.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-progesterone-pk",
+          "notes": "模拟 200 mg 微粒化胶囊口服（F ≈ 8%），约 2.5 h 达峰 ~30 ng/mL，母药半衰期约 8 h；随高脂饮食可使吸收显著增加，个体间变异度较高。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-cyproterone-acetate",
+      "displayName": "醋酸环丙孕酮",
+      "genericName": "cyproterone acetate",
+      "systematicName": "[(1R,2S,7R,8R,10S,11S,14R,15S)-5-chloro-14-acetyl-2,15-dimethyl-4-oxopentacyclo[8.7.0.02,7.011,15.014,16]heptadeca-5,16-dien-14-yl] acetate",
+      "casNumber": "427-51-0",
+      "dosageForm": "口服片剂（10 / 50 mg；亦见 2 mg 复方炔雌醇环丙孕酮片达英-35）",
+      "aliases": [
+        {
+          "alias": "色普龙",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Androcur",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "达英-35（抗雄组分）",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "环丙孕酮",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Cyproterone Acetate",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "CPA",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "甾体抗雄激素",
+        "强效孕激素"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n醋酸环丙孕酮（**CPA**）是强效合成甾体类**抗雄激素与孕激素**：一方面通过强效激活下丘脑-垂体**孕激素受体（PR）** 产生强烈负反馈，深度抑制 LH/FSH 分泌从而使睾丸睾酮合成锐减（临床 10–12.5 mg/d 联合雌二醇即可实现近去势水平抑雄）；另一方面直接竞争性阻断靶组织**雄激素受体（AR）** 并抑制 5α-还原酶。此外兼具轻度糖皮质激素活性。\n\n## 药代动力学与代谢\n- **高口服吸收与脂肪蓄积**：口服几乎完全吸收（生物利用度 **~88%**），单次口服 50 mg 后约 **3–4 h** 达峰（Cmax ≈ 250–300 ng/mL）。\n- **长半衰期与代谢**：高度亲脂，主要分布于脂肪组织，双相消除终末半衰期约 **38–48 h**（多次给药存在蓄积）。主要经 **CYP3A4** 羟化代谢为仍具抗雄活性的 15β-羟基醋酸环丙孕酮；血浆蛋白结合率约 96%。",
+        "targets": [
+          {
+            "name": "Progesterone Receptor (PR)",
+            "type": "Nuclear Receptor",
+            "action": "Potent Agonist (GnRH/LH suppression)",
+            "affinity": "Relative binding ~90% of P4"
+          },
+          {
+            "name": "Androgen Receptor (AR)",
+            "type": "Nuclear Receptor",
+            "action": "Competitive Antagonist",
+            "affinity": "Ki = 20–40 nM"
+          },
+          {
+            "name": "Glucocorticoid Receptor (GR)",
+            "type": "Nuclear Receptor",
+            "action": "Weak Partial Agonist",
+            "affinity": "Low-to-moderate affinity"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（EMA/国际内分泌指南核心警戒）\n- **脑膜瘤（Meningioma）累积剂量依赖性风险**：EMA 安全审查明确证实 CPA 存在与**累积总剂量强相关**的颅内脑膜瘤风险（尤其每日 ≥25–50 mg 长期使用多年者）；现代临床强烈主张使用**最低有效剂量（如 ≤10–12.5 mg/d）**并定期评估停换方案；既往或现有脑膜瘤病史绝对禁用。\n- **精神情绪与泌乳素升高**：CPA 可显著升高血清**泌乳素（PRL）**（罕见诱发高泌乳素血症或微腺瘤），并有明确的**抑郁心境加重、乏力、动力下降及维生素 B12 降低**报道，合并抑郁症患者须密切追踪心境与 PRL/B12。\n- **肝毒性**：大剂量（≥50–100 mg/d）有罕见严重药物性肝损伤与黄疸报告，须定期监测肝功能（ALT/AST）。"
+      },
+      "effects": {
+        "markdown": "强效抗雄激素/孕激素，半衰期长、抑雄效率高，但须严格控制每日与累积剂量以规避脑膜瘤、高泌乳素与抑郁心境风险。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效抑制睾酮与抗雄激素效应",
+            "description": "用于重度雄激素性多毛/痤疮、前列腺癌抗雄治疗及跨性别女性激素治疗中的高效抑雄。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "性欲显著下降与精力偏低",
+            "description": "雄激素水平深度下降常伴随自发勃起减少、性欲减退及部分个体情绪偏低或易疲倦。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "高泌乳素血症、体重增加、抑郁倾向与肝酶轻度升高",
+            "description": "建议定期监测肝功、泌乳素、维生素 B12 及情绪状态。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "累积剂量相关性脑膜瘤与严重肝损伤",
+            "description": "长期高剂量用药者若出现持续头痛、视力视野缺损或耳鸣须警惕脑膜瘤并立即就医评估。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.8,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-cpa-ema",
+        "notes": "主要经 CYP3A4 代谢，强效 CYP3A4 抑制剂（酮康唑、利托那韦）可升高暴露，CYP3A4 诱导剂（卡马西平、苯妥英）可降低抑雄疗效；联用利培酮/帕利哌酮等升泌乳素抗精神病药可叠加高泌乳素风险。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-cpa-ema",
+          "section": "TOXICOLOGY",
+          "citation": "European Medicines Agency (EMA) PRAC Assessment Report: Restrictions in use of cyproterone due to meningioma risk (2020).",
+          "url": "https://www.ema.europa.eu/en/medicines/human/referrals/cyproterone-containing-medicinal-products",
+          "license": "Public Regulatory Document"
+        },
+        {
+          "id": "ev-cpa-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Huber J et al., Pharmacokinetics of cyproterone acetate and its main metabolite 15beta-hydroxy-cyproterone acetate (Contraception / Horm Res).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2967181/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-cyproterone-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（50 mg 参考剂量；按母药 CPA 消除动力学）",
+          "v1Liters": 140.0,
+          "clLitersPerHour": 2.43,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.2,
+          "bioavailabilityF": 0.88,
+          "lagTimeHours": 0.25,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 40.0,
+            "tmaxHours": 3.8,
+            "referenceDoseMg": 50.0,
+            "referenceCmax": 292.0,
+            "referenceAucInf": 18107.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 28.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-cpa-pk",
+          "notes": "50 mg 单次口服 F ≈ 88%，约 3.5–4 h 达峰 ~280–300 ng/mL，终末半衰期约 40 h；低剂量 10–12.5 mg/d 在线性动力学下按比例缩放，多次给药约 1 周达稳态。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-spironolactone",
+      "displayName": "螺内酯",
+      "genericName": "spironolactone",
+      "systematicName": "S-[(7R,8R,9S,10R,13S,14S,17R)-10,13-dimethyl-3,5'-dioxospiro[2,6,7,8,9,11,12,14,15,16-decahydro-1H-cyclopenta[a]phenanthrene-17,2'-oxolane]-7-yl] ethanethioate",
+      "casNumber": "52-01-7",
+      "dosageForm": "口服片剂（20 / 25 / 50 / 100 mg）",
+      "aliases": [
+        {
+          "alias": "安体舒通",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Aldactone",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Spironolactone",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "Spiro",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "保钾利尿剂",
+        "盐皮质激素受体拮抗剂",
+        "抗雄激素"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n螺内酯是竞争性**盐皮质激素受体（醛固酮受体，MR）拮抗剂**，作用于肾脏远曲小管与集合管产生温和**排钠保钾利尿与降压**作用；同时中等强度拮抗外周**雄激素受体（AR）** 并部分抑制 17α-羟化酶，因而在内分泌与皮肤科广泛用于多囊卵巢综合征（PCOS）高雄/痤疮及跨性别女性抗雄激素治疗（常 100–200 mg/d）。\n\n## 药代动力学与代谢\n- **前药样多活性代谢物特征**：进食可显著提高吸收（AUC 提高近 2 倍，建议随餐服用）。母药螺内酯在体内迅速脱乙酰化（母药 t1/2 仅 ~1.4 h），主要依靠长效活性代谢物 **7α-硫甲基螺内酯（7α-TMS，t1/2 ~13.8 h）** 与 **坎利酮（Canrenone，t1/2 ~16.5 h）** 发挥持久抗醛固酮与抗雄作用（本模型按总活性成分/坎利酮特征建模）。\n- **蛋白结合与排泄**：母药及坎利酮血浆蛋白结合率 >90%，经肾脏与胆汁双途径排出。",
+        "targets": [
+          {
+            "name": "Mineralocorticoid Receptor (MR / NR3C2)",
+            "type": "Nuclear Receptor",
+            "action": "Competitive Antagonist",
+            "affinity": "Ki = 2.3 nM"
+          },
+          {
+            "name": "Androgen Receptor (AR)",
+            "type": "Nuclear Receptor",
+            "action": "Competitive Antagonist",
+            "affinity": "Ki = 60–100 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **高钾血症（致命性心律失常风险）**：作为保钾利尿剂，严禁与补钾剂、含钾代盐随意同服；与 **ACEI/ARB（如氯沙坦）**、NSAIDs（布洛芬等）或肾功能不全合并使用时极易发生严重高钾血症，须定期复查血钾与肌酐。\n- **精神科锂盐警戒**：排钠利尿可降低肾脏锂清除率，**与碳酸锂联用可能升高血锂浓度并诱发锂中毒**，须严密监测血锂。\n- **低血压与电解质紊乱**：大剂量抗雄用量（100–200 mg/d）常致多尿、低钠、嗜盐及体位性头晕，需适当补水并监测血压与电解质。"
+      },
+      "effects": {
+        "markdown": "兼具保钾利尿、降压抗心衰与外周抗雄激素作用的经典药物，利尿起效需 2–3 天，抗雄/抗痤疮疗效通常需持续 1–3 个月显现。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "保钾利尿、降压与抗雄激素",
+            "description": "用于原发性醛固酮增多症、心衰、顽固性高血压，以及 PCOS 痤疮多毛与抗雄替代治疗。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "尿频增多、口渴、嗜咸与起身轻度发晕",
+            "description": "抗醛固酮排钠利尿的直接生理表现，夜间服药可能增加起夜。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "体位性低血压、乏力、月经不调与男性乳房发育",
+            "description": "剂量依赖性抗雄及抗醛固酮不良反应。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "高钾血症、低钠血症与肾前性氮质血症",
+            "description": "高钾血症可无明显前兆直接诱发致死性心律失常，务必定期查电解质。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CES1",
+            "fm": 0.6,
+            "role": "MAJOR",
+            "isProdrugActivation": true
+          },
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.2,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "ORTHOSTATIC_HYPOTENSION",
+          "HYPONATREMIA"
+        ],
+        "evidenceSourceId": "ev-spironolactone-fda",
+        "notes": "与 ACEI/ARB（如氯沙坦）、NSAIDs 合用显著增加高钾血症风险；排钠利尿作用可升高碳酸锂血药浓度；与低血压风险精神科药（喹硫平、哌唑嗪、氯氮平）叠加体位性低血压。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-spironolactone-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Aldactone (spironolactone) tablets. GD Searle / Pfizer.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=aldactone+spironolactone",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-spironolactone-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Gardiner P et al., Spironolactone metabolism: steady-state serum levels of the sulfur-containing metabolites (J Clin Pharmacol 1989).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2723123/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-spironolactone-oral-active",
+          "route": "ORAL",
+          "formulation": "口服片剂（100 mg 随餐口服，按主要活性代谢物坎利酮/7α-TMS 动力学模拟）",
+          "v1Liters": 340.0,
+          "clLitersPerHour": 14.3,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.9,
+          "bioavailabilityF": 0.75,
+          "lagTimeHours": 0.3,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 16.5,
+            "tmaxHours": 3.8,
+            "referenceDoseMg": 100.0,
+            "referenceCmax": 188.0,
+            "referenceAucInf": 5245.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 28.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-spironolactone-pk",
+          "notes": "因母药 t1/2 极短（~1.4 h）且临床效应由活性代谢物坎利酮（t1/2 ~16.5 h）和 7α-TMS（t1/2 ~13.8 h）主导，本模型刻画活性代谢物群的血药暴露曲线（100 mg 餐后 Cmax ~180–200 ng/mL，Tmax 3–4 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-testosterone",
+      "displayName": "睾酮（透皮凝胶 / 长效肌注）",
+      "genericName": "testosterone",
+      "systematicName": "(8R,9S,10R,13S,14S,17S)-17-hydroxy-10,13-dimethyl-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one",
+      "casNumber": "58-22-0",
+      "dosageForm": "透皮凝胶（AndroGel 1%/1.62%，50 mg/袋）/ 长效肌注油剂（庚酸睾酮 CAS 315-37-7 / 环戊丙酸睾酮 CAS 58-20-8）",
+      "aliases": [
+        {
+          "alias": "安特尔（同类口服十一酸）",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "AndroGel",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Depo-Testosterone",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "庚酸睾酮 / 环戊丙酸睾酮",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Testosterone",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "T",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "雄激素",
+        "激素替代疗法(HRT)"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n睾酮是人体最主要的内源性雄激素，既可直接激活**雄激素受体（AR）**，又可在靶组织经 **5α-还原酶** 转化为亲和力更高的**双氢睾酮（DHT）**，或经**芳香化酶（CYP19A1）** 转化为雌二醇（E2）。调控男性第二性征、肌肉与骨量合成、红细胞生成、性欲及能量代谢，用于男性性腺功能减退症及跨性别男性肯定激素治疗（GAHT）。\n\n## 两种核心剂型的 PK 差异\n- **透皮凝胶（AndroGel，50 mg/日）**：涂抹于干燥肩臂皮肤后，皮肤角质层作为缓释储库，约 **9%–14%**（均值 ~10%，即 ~5 mg/日）在 24 小时内平稳吸收入血，血药浓度模拟生理节律最平稳（增量约 **5–7 ng/mL**，折合 500–700 ng/dL），避免肌注的峰谷剧烈波动。\n- **长效酯化油剂肌注（庚酸/环戊丙酸睾酮，50–100 mg/周）**：油性酯化前药注入深部肌肉后缓慢溶出并由血浆酯酶水解为游离睾酮，呈典型翻转动力学（Flip-flop）：注射后 **2–3 天（48–60 h）** 达峰（100 mg 单针峰浓度约 **9–12 ng/mL**），有效半衰期约 **7–8 天（~168 h）**；每周一次注射比每两周一次情绪与精力更平稳。\n- **代谢与蛋白结合**：约 98% 结合于 SHBG（~40%）与白蛋白（~58%），主要经肝脏 17β-HSD、5α/5β-还原酶、**CYP3A4** 及 **UGT2B17** 代谢。",
+        "targets": [
+          {
+            "name": "Androgen Receptor (AR / NR3C4)",
+            "type": "Nuclear Receptor",
+            "action": "Full Agonist",
+            "affinity": "Kd = 0.2–0.5 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **红细胞增多症（Polycythemia）与血栓风险**：睾酮刺激促红细胞生成素分泌，**红细胞压积（Hct）> 54%** 将显著升高卒中、心肌梗死及静脉血栓风险，肌注高谷峰尤为常见，须每 3–6 个月监测血常规（Hct/Hb）。\n- **凝胶二次接触转移黑框警告**：透皮凝胶涂抹部位在干燥后仍可通过皮肤直接接触转移给儿童（诱发性早熟）或女性伴侣（诱发男性化），涂抹后必须彻底洗手并用衣物遮盖。\n- **情绪与心血管代谢**：血药浓度谷峰剧烈起伏（如间隔过长的肌注）可能诱发易激惹、情绪波动或周期末疲乏；亦可降低 HDL-C、加重阻塞性睡眠呼吸暂停（OSA）及抑制内源性精子生成。"
+      },
+      "effects": {
+        "markdown": "生理性雄激素替代核心药物；透皮凝胶每日恒速平稳，酯化油剂每周/每两周肌注便捷但存在明显达峰-回落节律。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "雄激素替代与男性化生理效应",
+            "description": "恢复生理睾酮水平，改善低睾酮所致疲劳、性欲低下、抑郁心境，促进肌肉量、体毛及声线低沉变化。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "精力充沛、性欲回升与情绪稳定性变化",
+            "description": "注射剂在峰值期（第 2–3 天）常感精力与自信较高，若间隔过长在谷底期可能感疲惫或情绪波动。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "痤疮、油脂分泌增多、脱发、情绪易激惹与注射部位酸痛",
+            "description": "部分患者出现水钠潴留、睡眠呼吸暂停加重或血脂谱变化。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "红细胞增多症（Hct 过高）、血栓事件与凝胶转移致儿童男性化",
+            "description": "定期监测血细胞比容、血脂、肝功及谷浓度睾酮水平是安全治疗的核心。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.45,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "UGT2B7",
+            "fm": 0.25,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-testosterone-fda",
+        "notes": "可增强华法林等香豆素类抗凝药的 INR 升高效应；与皮质类固醇（泼尼松/地塞米松）联用可能加重水肿；可能增加胰岛素敏感性需关注血糖。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-testosterone-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: AndroGel (testosterone gel) & Depo-Testosterone (testosterone cypionate injection), CIII.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=testosterone+cypionate",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-testosterone-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Behre HM & Nieschlag E, Testosterone preparations for clinical use in males (Testosterone: Action, Deficiency, Substitution, Cambridge Univ Press); Swerdloff RS et al., Transdermal testosterone gel PK (JCEM 2000).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11134099/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-testosterone-transdermal-gel",
+          "route": "TRANSDERMAL",
+          "formulation": "透皮凝胶（50 mg/日涂抹，约 10% 经皮零级恒速吸收）",
+          "v1Liters": 95.0,
+          "clLitersPerHour": 33.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "ZERO_ORDER",
+          "kaPerHour": null,
+          "bioavailabilityF": 0.1,
+          "lagTimeHours": 1.0,
+          "infusionDurationHours": 24.0,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.0,
+            "tmaxHours": 12.0,
+            "referenceDoseMg": 50.0,
+            "referenceCmax": 6.3,
+            "referenceAucInf": 152.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 28.0,
+            "kaCvPercent": null,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-testosterone-pk",
+          "notes": "50 mg 凝胶经皮绝对吸收率 ~10%（约 5 mg/24h 恒速入血），稳态产生约 5.5–6.5 ng/mL（550–650 ng/dL）的平稳外源性睾酮平台（1 ng/mL = 100 ng/dL）。"
+        },
+        {
+          "id": "pk-testosterone-im-depot",
+          "route": "INJECTION",
+          "formulation": "长效酯化油剂肌注（庚酸/环戊丙酸睾酮，100 mg 睾酮当量，双速率渡越储库模型）",
+          "v1Liters": 95.0,
+          "clLitersPerHour": 33.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.00413,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": 3,
+          "transitRatePerHour": 0.125,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 168.0,
+            "tmaxHours": 56.0,
+            "referenceDoseMg": 100.0,
+            "referenceCmax": 10.6,
+            "referenceAucInf": 3030.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 30.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-testosterone-pk",
+          "notes": "双速率渡越储库模型（N=3, ktr=0.125/h 负责注射后前 2–3 天平滑爬坡至 Tmax ≈ 56 h、Cmax ≈ 10.6 ng/mL [~1060 ng/dL]；储库慢释放速率 ka=0.00413/h 严格锁定 168 h [7 天] 真实终末消除半衰期）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-ethinylestradiol",
+      "displayName": "炔雌醇（复方避孕药雌激素组分）",
+      "genericName": "ethinylestradiol",
+      "systematicName": "(8R,9S,13S,14S,17R)-17-ethynyl-13-methyl-7,8,9,11,12,14,15,16-octahydro-6H-cyclopenta[a]phenanthrene-3,17-diol",
+      "casNumber": "57-63-6",
+      "dosageForm": "复方口服避孕药片剂（单日典型含 0.02–0.035 mg，即 20–35 μg，与孕激素复配）",
+      "aliases": [
+        {
+          "alias": "优思明 / 优思悦（雌激素组分）",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "妈富隆 / 达英-35（雌激素组分）",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Yaz / Yasmin (EE component)",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "乙炔雌二醇",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Ethinylestradiol",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "EE",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "合成雌激素",
+        "复方口服避孕药(COC)核心组分"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n炔雌醇（**EE**）是在天然雌二醇 C17α 位引入乙炔基的强效合成雌激素，从而显著抵御肝脏 17β-HSD 快速灭活，是绝大多数复方口服避孕药（COC，如优思明、优思悦、达英-35、妈富隆）的核心雌激素组分，通过抑制 FSH 抑制卵泡发育并稳定子宫内膜。\n\n## 药代动力学与精神科关键相互作用\n- **高口服效价**：口服生物利用度约 **38%–48%**（远高于天然 E2 的 ~4%），单次口服 30 μg (0.03 mg) 后 **1.5–2.0 h** 达峰（Cmax ≈ 65–85 pg/mL），经肝肠循环消除半衰期约 **16–20 h**。\n- **精神科必查双向 DDI 枢纽**：\n  1. **强效诱导 UGT1A4**：含炔雌醇的避孕药可使**拉莫三嗪（Lamotrigine）血药浓度暴跌 ~50%**（导致癫痫复发或双相抑郁复发），而在**停药间歇周（无药 7 天）** 拉莫三嗪血药浓度会反跳升高近一倍导致头晕复视毒性！\n  2. **CYP1A2 抑制**：可轻中度抑制 CYP1A2，小幅升高咖啡因、替扎尼定或氯氮平/奥氮平暴露。\n  3. **被酶诱导剂“打穿”避孕失效**：**卡马西平、奥卡西平、托吡酯（≥200 mg）、莫达非尼/阿莫达非尼、圣约翰草** 可强力诱导 CYP3A4 加速 EE 清除，**直接导致口服避孕药失效**！",
+        "targets": [
+          {
+            "name": "Estrogen Receptor alpha / beta (ERα / ERβ)",
+            "type": "Nuclear Receptor",
+            "action": "Potent Full Agonist",
+            "affinity": "Kd = 0.05–0.1 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **血栓与心血管黑框警戒**：**≥35 岁且吸烟女性**、有深静脉血栓/肺栓塞史、先兆偏头痛、未控高血压或严重动脉血栓危险因素者**禁用**含炔雌醇复方避孕药。\n- **拉莫三嗪与避孕失效双重警示**：服用拉莫三嗪者启用/停用含 EE 避孕药必须同步由医生调整拉莫三嗪剂量；服用卡马西平、奥卡西平或莫达非尼期间**不可单靠口服避孕药避孕**，须改用非激素屏障/宫内节育方案。\n- **情绪与代谢**：部分使用者报告经前期/用药期抑郁情绪、焦虑或性欲下降（SHBG 显著升高使游离睾酮下降）。"
+      },
+      "effects": {
+        "markdown": "绝大多数复方短效避孕药的雌激素引擎，也是精神科临床中与心境稳定剂（拉莫三嗪/卡马西平）及促醒药（莫达非尼）发生重大相互作用的头号内分泌药物。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "高效避孕、规律周期与改善高雄痤疮/痛经",
+            "description": "与孕激素复配抑制排卵、稳定子宫内膜并升高 SHBG 降低游离雄激素。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "情绪敏感或轻度低落、性欲变化",
+            "description": "部分敏感个体出现情绪波动或因 SHBG 升高所致的性欲轻度下降。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "恶心、乳房胀痛、头痛、点滴出血与血压轻度升高",
+            "description": "多见于前 1–3 个周期，多数随适应逐渐减轻。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "静脉/动脉血栓栓塞（VTE/卒中）与拉莫三嗪/酶诱导剂重大 DDI",
+            "description": "须排查吸烟/先兆偏头痛禁忌并核对全部精神科合用药。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.6,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "UGT1A1",
+            "fm": 0.2,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "UGT1A4",
+            "action": "MODERATE_INDUCER",
+            "foldEffect": 2.1
+          },
+          {
+            "enzyme": "CYP1A2",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.55
+          },
+          {
+            "enzyme": "CYP2C19",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.72
+          }
+        ],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-ee-fda",
+        "notes": "核心精神科 DDI 触发器：诱导 UGT1A4 使拉莫三嗪清除率约翻倍（AUC 降 ~50%）；抑制 CYP1A2 可升高氯氮平/咖啡因/奥氮平暴露；同时自身为 CYP3A4 底物，卡马西平/莫达非尼/圣约翰草可致避孕失效。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-ee-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Yasmin / Yaz (drospirenone and ethinyl estradiol) tablets. Bayer.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ethinyl+estradiol+drospirenone",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-ee-ddi",
+          "section": "PHARMACOLOGY",
+          "citation": "Sabers A et al., Lamotrigine plasma levels reduced by oral contraceptives (Epilepsy Res 2001); Zhang H et al., Clinical PK of ethinyl estradiol (Clin Pharmacokinet 2007).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11673029/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-ethinylestradiol-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（典型单日含量 0.03 mg = 30 μg）",
+          "v1Liters": 165.0,
+          "clLitersPerHour": 6.35,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.95,
+          "bioavailabilityF": 0.42,
+          "lagTimeHours": 0.2,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 18.0,
+            "tmaxHours": 1.9,
+            "referenceDoseMg": 0.03,
+            "referenceCmax": 71.0,
+            "referenceAucInf": 1984.0,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-ee-ddi",
+          "notes": "采用 pg/mL 单位。0.03 mg (30 μg) 口服 F ≈ 42%，约 1.8–2.0 h 达峰 ~71 pg/mL，经肝肠循环消除半衰期约 18 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-prednisone",
+      "displayName": "泼尼松",
+      "genericName": "prednisone",
+      "systematicName": "(8S,9S,10R,13S,14S,17R)-17-hydroxy-17-(2-hydroxyacetyl)-10,13-dimethyl-6,7,8,9,12,14,15,16-octahydrocyclopenta[a]phenanthrene-3,11-dione",
+      "casNumber": "53-03-2",
+      "dosageForm": "口服片剂（5 / 10 / 20 mg；常为醋酸泼尼松片）",
+      "aliases": [
+        {
+          "alias": "强的松",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "醋酸泼尼松",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Deltasone",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Rayos",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Prednisone",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "中效糖皮质激素",
+        "抗炎与免疫抑制药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n泼尼松是经典中效口服**糖皮质激素前药**，口服吸收后迅速在肝脏经 **11β-羟基类固醇脱氢酶 1 型（11β-HSD1）** 还原转化为活性代谢物**泼尼松龙（Prednisolone）**。结合细胞内糖皮质激素受体（GR），广泛抑制 NF-κB 促炎转录通路、抑制前列腺素/白三烯生成与淋巴细胞活化，用于自身免疫病、重度过敏、哮喘急性发作及肾病综合征。\n\n## 药代动力学与代谢\n- **快速转化与短血浆半衰期 / 长生物效应**：口服生物利用度约 **80%**，活性泼尼松龙于 **1–2 h** 达峰（20 mg 口服 Cmax ≈ 350–420 ng/mL），血浆消除半衰期仅 **2.5–3.5 h**，但因核受体基因转录效应，**生物学抗炎半衰期长达 18–36 h**。\n- **代谢**：经肝脏 **CYP3A4** 代谢并经肾脏排泄；生理节律上建议**清晨 8:00 餐后顿服**以最大程度减少 HPA 轴抑制与夜间失眠。",
+        "targets": [
+          {
+            "name": "Glucocorticoid Receptor (GR / NR3C1)",
+            "type": "Nuclear Receptor",
+            "action": "Full Agonist (via Prednisolone)",
+            "affinity": "Kd = 2–5 nM"
+          },
+          {
+            "name": "Mineralocorticoid Receptor (MR)",
+            "type": "Nuclear Receptor",
+            "action": "Weak Agonist",
+            "affinity": "Lower than hydrocortisone"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（精神科高频诱发源！）\n- **激素诱发精神障碍（Steroid-Induced Mania / Psychosis）**：剂量 **≥20–40 mg/d** 时，**失眠、焦虑激越、情绪高涨/轻躁狂、易怒甚至急性精神病性症状（妄想/幻觉）** 发生率显著升高！双相障碍患者使用时极易诱发转躁，需提前预警并密切随访。\n- **严禁长期用药后骤停**：连续使用超 2 周可抑制下丘脑-垂体-肾上腺（HPA）轴，骤停可诱发**急性肾上腺危象**、严重乏力及反跳性抑郁，必须遵医嘱阶梯减量。\n- **消化道出血与代谢风险**：与 **NSAIDs（布洛芬/阿司匹林）或 SSRI** 合用显著升高消化道溃疡/出血风险；长期用药可致库欣貌、高血糖、高血压、骨质疏松及股骨头坏死。"
+      },
+      "effects": {
+        "markdown": "最强效常用的中效口服抗炎激素；血药浓度虽在数小时内消退，但其基因调控抗炎效应与中枢兴奋/失眠效应可持续全天。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效抗炎、抗过敏与免疫抑制",
+            "description": "迅速控制哮喘急性发作、严重荨麻疹/过敏反应、风湿免疫病及炎症活动期。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "亢奋感、精力过剩、食欲暴增与入睡困难",
+            "description": "常见于中高剂量启动前 3–7 天，晚间服药极易导致整夜失眠。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "失眠、焦虑易怒、胃部不适、血糖升高与水肿满月脸",
+            "description": "晨间餐后服药可减轻夜间失眠与胃刺激。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "激素性躁狂/精神病、消化道出血、HPA 轴抑制与骨质疏松",
+            "description": "双相/精神病史患者中高剂量使用须高度警惕情绪与思维异常。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.65,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP3A4",
+            "action": "WEAK_INDUCER",
+            "foldEffect": 1.25
+          }
+        ],
+        "pdRiskTags": [
+          "BLEEDING_RISK"
+        ],
+        "evidenceSourceId": "ev-prednisone-fda",
+        "notes": "与 NSAIDs 及 SSRI 合用叠加消化道出血风险；强 CYP3A4 诱导剂（卡马西平）加速泼尼松龙清除降低抗炎效价；中高剂量极易诱发失眠、激越及双相转躁。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-prednisone-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Prednisone Tablets, USP. Roxane / West-Ward.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=prednisone+tablets",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-prednisone-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Czock D et al., Pharmacokinetics and pharmacodynamics of systemically administered glucocorticoids (Clin Pharmacokinet 2005).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15634032/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-prednisone-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（20 mg 口服，按活性代谢物泼尼松龙血药浓度模拟）",
+          "v1Liters": 32.0,
+          "clLitersPerHour": 7.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.9,
+          "bioavailabilityF": 0.8,
+          "lagTimeHours": 0.15,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 3.2,
+            "tmaxHours": 1.4,
+            "referenceDoseMg": 20.0,
+            "referenceCmax": 385.0,
+            "referenceAucInf": 2286.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 22.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-prednisone-pk",
+          "notes": "按泼尼松口服后迅速生成的活性泼尼松龙建模：20 mg 口服约 1.4 h 达峰 ~385 ng/mL，血浆半衰期 ~3.2 h（但生物学抗炎与中枢效应持续 18–36 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-dexamethasone",
+      "displayName": "地塞米松",
+      "genericName": "dexamethasone",
+      "systematicName": "(8S,9R,10S,11S,13S,14S,16R,17R)-9-fluoro-11,17-dihydroxy-17-(2-hydroxyacetyl)-10,13,16-trimethyl-6,7,8,11,12,14,15,16-octahydrocyclopenta[a]phenanthren-3-one",
+      "casNumber": "50-02-2",
+      "dosageForm": "口服片剂（0.75 / 4 mg）/ 注射液（磷酸钠盐）",
+      "aliases": [
+        {
+          "alias": "氟美松",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Decadron",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Dexamethasone",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "DEX",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "长效强效糖皮质激素",
+        "抗炎与止吐药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n地塞米松是人工合成氟化**长效强效糖皮质激素**，抗炎效价约为氢化可的松的 **25–30 倍**、泼尼松的 **6–7 倍**，几乎无盐皮质激素水钠潴留活性。广泛用于严重急性过敏/喉头水肿、脑水肿、化疗止吐、重症肺炎炎症风暴及内分泌库欣综合征筛查（地塞米松抑制试验）。\n\n## 药代动力学与代谢\n- **口服吸收与超长生物效应**：口服生物利用度约 **75%–85%**，Tmax 约 **1–1.5 h**（4 mg 口服 Cmax ≈ 42–50 ng/mL）。血浆消除半衰期约 **3.5–4.5 h**，但**生物学半衰期高达 36–54 h**，HPA 轴抑制力极强。\n- **显著 CYP3A4 诱导**：地塞米松既是 **CYP3A4 底物**，在连续或较高剂量下也是临床显著的 **CYP3A4 诱导剂**（激活 PXR 核受体），可加速喹硫平、阿普唑仑、咪达唑仑等 CYP3A4 底物消除。",
+        "targets": [
+          {
+            "name": "Glucocorticoid Receptor (GR / NR3C1)",
+            "type": "Nuclear Receptor",
+            "action": "Potent Full Agonist",
+            "affinity": "Kd = 0.5–1.5 nM"
+          },
+          {
+            "name": "Pregnane X Receptor (PXR / NR1I2)",
+            "type": "Nuclear Receptor",
+            "action": "Activator (CYP3A4 induction)",
+            "affinity": "EC50 ~ μM range"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **极强中枢失眠与神经精神风险**：因高效价及长生物半衰期，即使单日短期使用（如化疗止吐或感冒滥用）即可引起剧烈**彻夜失眠、心慌激越、情绪高涨/躁狂或急性精神病**。\n- **HPA 轴深度抑制与高血糖**：单次即可强力抑制内源性皮质醇，糖尿病患者常出现显著血糖飙升；不宜用于普通轻症感冒退热。\n- **胃肠道出血与感染掩盖**：联用 NSAIDs/SSRI 显著增加消化道出血风险；抑制免疫反应可能掩盖严重感染体征。"
+      },
+      "effects": {
+        "markdown": "超强效长效糖皮质激素，生物学作用可持续 1.5–2 天以上，对睡眠节律、血糖及 CYP3A4 酶活性的冲击显著强于泼尼松。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效抗炎、抗脑水肿与预防化疗恶心呕吐",
+            "description": "在危重抗炎、急性过敏水肿与肿瘤支持治疗中具有不可替代地位。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "强烈亢奋、睡眠剥夺感与饥饿感",
+            "description": "即使晨服也常导致当晚及次晚入睡极度困难、多梦或早醒。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "严重失眠、血糖飙升、面部潮红、胃灼热与顽固性呃逆",
+            "description": "呃逆（打嗝）是地塞米松颇具特征性的中枢/膈神经不良反应。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "急性类固醇精神病/转躁、消化道穿孔出血与肾上腺危象",
+            "description": "连续使用超过数日须严格遵医嘱减停，并避免与 NSAIDs 随意叠加。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.75,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP3A4",
+            "action": "MODERATE_INDUCER",
+            "foldEffect": 1.8
+          }
+        ],
+        "pdRiskTags": [
+          "BLEEDING_RISK"
+        ],
+        "evidenceSourceId": "ev-dexamethasone-fda",
+        "notes": "连续或较高剂量下通过激活 PXR 产生中度 CYP3A4 诱导，可降低喹硫平/阿普唑仑/阿托伐他汀等 CYP3A4 底物浓度；联用 NSAIDs 或 SSRI 显著升高消化道出血风险。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-dexamethasone-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Dexamethasone Tablets, USP. Par / Hikma Pharmaceuticals.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=dexamethasone+tablets",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-dexamethasone-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Spoorenberg SMC et al., Pharmacokinetics of oral vs. intravenous dexamethasone in patients hospitalized with community-acquired pneumonia (Br J Clin Pharmacol 2014).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24400953/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-dexamethasone-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（4 mg 参考剂量）",
+          "v1Liters": 55.0,
+          "clLitersPerHour": 9.5,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.2,
+          "bioavailabilityF": 0.8,
+          "lagTimeHours": 0.15,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 4.0,
+            "tmaxHours": 1.4,
+            "referenceDoseMg": 4.0,
+            "referenceCmax": 47.0,
+            "referenceAucInf": 337.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 22.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-dexamethasone-pk",
+          "notes": "4 mg 口服约 1.3–1.5 h 达峰 ~47 ng/mL，血浆半衰期 ~4.0 h，但基因组抗炎与 HPA 轴抑制效应持续 36–54 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-finasteride",
+      "displayName": "非那雄胺",
+      "genericName": "finasteride",
+      "systematicName": "(1S,3aS,3bS,5aR,9aR,9bS,11aS)-N-tert-butyl-9a,11a-dimethyl-7-oxo-1,2,3,3a,3b,4,5,5a,6,9b,10,11-dodecahydroindeno[5,4-f]quinoline-1-carboxamide",
+      "casNumber": "98319-26-7",
+      "dosageForm": "口服片剂（1 mg 雄激素性脱发规格 / 5 mg 良性前列腺增生规格）",
+      "aliases": [
+        {
+          "alias": "保法止",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "保列治",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "启悦",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Propecia",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Proscar",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Finasteride",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "5α-还原酶抑制剂",
+        "抗脱发/前列腺药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n非那雄胺是高选择性 **II 型（及 III 型）类固醇 5α-还原酶抑制剂**，通过不可逆机制样慢解离抑制睾酮向强效雄激素**双氢睾酮（DHT）** 的转化，使血清及头皮 DHT 浓度下降约 **65%–70%**，同时血浆睾酮轻度代偿升高约 10%–15%。1 mg/d 用于男性雄激素性脱发，5 mg/d 用于良性前列腺增生（BPH）。\n\n## 药代动力学与神经甾体精神科关注点\n- **短血浆半衰期 vs 长组织酶抑制**：口服生物利用度约 **65%**（不受食物影响），Tmax 约 **1.8–2.0 h**（1 mg 单次口服 Cmax ≈ 8–9 ng/mL），血浆消除半衰期仅 **5–6 h**（老年略延至 ~8 h），但因与 5α-还原酶复合物解离极慢，单日给药后 DHT 抑制可持续数天至 2 周。\n- **神经甾体通路影响**：5α-还原酶同样参与中枢孕酮向 **别孕烯醇酮（Allopregnanolone，内源性 GABAA 正向调节神经甾体）** 的转化，因此少数易感个体用药期间可出现**情绪低落、焦虑、情感钝化或性功能障碍**。\n- **代谢**：主要经肝脏 **CYP3A4** 氧化代谢，无显著 CYP 酶抑制或诱导作用。",
+        "targets": [
+          {
+            "name": "Steroid 5α-Reductase Type 2 (SRD5A2)",
+            "type": "Enzyme",
+            "action": "Potent Slow-dissociating Inhibitor",
+            "affinity": "IC50 = 4–10 nM"
+          },
+          {
+            "name": "Steroid 5α-Reductase Type 3 (SRD5A3)",
+            "type": "Enzyme",
+            "action": "Inhibitor",
+            "affinity": "IC50 = 17 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **抑郁情绪与自杀意念监管警示（EMA/FDA）**：各国药监部门均已将**抑郁心境、焦虑、自杀意念**及持续性性功能障碍（性欲下降、勃起障碍、射精量减少）列入警示；若服药后出现新发或加重的抑郁、脑雾或显著性功能障碍，应及时停药并向医生评估。\n- **妊娠期致畸绝对禁忌**：妊娠期或可能怀孕的女性**严禁服用，且严禁徒手接触破碎或压碎的药片**（经皮微量吸收即可抑制男性胎儿外生殖器分化致尿道下裂）。\n- **PSA 检测干扰**：可使血清前列腺特异性抗原（PSA）降低约 **50%**，前列腺癌筛查解读时须将实测 PSA 值乘以 2 校正。"
+      },
+      "effects": {
+        "markdown": "广泛使用的雄激素性脱发与前列腺增生药物；止脱生发通常需连续服药 3–6 个月显效，精神科使用者需关注情绪低落与性欲变化。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "抑制头皮毛囊萎缩与缩小增生前列腺",
+            "description": "降低 DHT 约 70%，延缓雄激素性脱发进展并改善 BPH 排尿梗阻。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "少数个体出现性欲轻度下降、情绪偏低或轻度脑雾",
+            "description": "可能与中枢 5α-还原神经甾体（如别孕烯醇酮）水平下降有关。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "性欲减退、勃起功能障碍、精液量减少及乳房轻度触痛",
+            "description": "临床试验总体发生率约 2%–4%，多数停药后可逆，少数报道恢复较慢。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "抑郁加重/自杀意念（罕见）及妊娠男性胎儿致畸",
+            "description": "有抑郁症史者启动前应权衡利弊并监测心境变化；孕妇严禁接触碎药片。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.75,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-finasteride-fda",
+        "notes": "对主要 CYP 酶无临床显著抑制或诱导作用；但与 SSRI/SNRI 合用时需注意性功能障碍及抑郁心境症状的鉴别归因。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-finasteride-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Propecia (finasteride) 1 mg tablets & Proscar 5 mg tablets. Organon / Merck.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=propecia+finasteride",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-finasteride-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Steiner JF, Clinical pharmacokinetics and pharmacodynamics of finasteride (Clin Pharmacokinet 1996).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8846625/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-finasteride-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（1 mg 防脱规格参考剂量；5 mg BPH 规格呈线性 5 倍缩放）",
+          "v1Liters": 65.0,
+          "clLitersPerHour": 8.2,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.65,
+          "bioavailabilityF": 0.65,
+          "lagTimeHours": 0.15,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 5.5,
+            "tmaxHours": 1.8,
+            "referenceDoseMg": 1.0,
+            "referenceCmax": 8.1,
+            "referenceAucInf": 79.3,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 24.0,
+            "kaCvPercent": 38.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-finasteride-pk",
+          "notes": "1 mg 口服 F ≈ 65%，约 1.8 h 达峰 ~8.1 ng/mL，血浆半衰期 ~5.5 h（5 mg 规格 Cmax ~40 ng/mL）；组织 5α-还原酶抑制持续时间远长于血浆半衰期。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-semaglutide",
+      "displayName": "司美格鲁肽",
+      "genericName": "semaglutide",
+      "systematicName": "N6.26-[18-[N-(17-carboxyheptadecanoyl)-L-gamma-glutamyl]-10-oxo-3,6,12,15-tetraoxa-9,18-diazaoctadecanoyl]-[Aib8,Arg34]GLP-1(7-37)",
+      "casNumber": "910463-68-2",
+      "dosageForm": "每周一次皮下注射笔（0.25 / 0.5 / 1.0 / 2.4 mg；亦有口服片 Rybelsus）",
+      "aliases": [
+        {
+          "alias": "诺和泰",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "诺和盈",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Ozempic",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Wegovy",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Rybelsus",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "索马鲁肽",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Semaglutide",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "激素与内分泌药",
+        "GLP-1受体激动剂",
+        "降糖与减重药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n司美格鲁肽是与人胰高血糖素样肽-1（GLP-1）序列同源性达 94% 的**长效 GLP-1 受体激动剂**。通过连接 C18 脂肪酸链与血浆白蛋白紧密结合（结合率 >99%）并抵抗 DPP-4 降解，实现**每周一次皮下注射**。激活胰腺、胃肠道及下丘脑/脑干弓状核 GLP-1R，葡萄糖依赖性促胰岛素分泌、显著**延缓胃排空**并强效抑制中枢“食物噪音（Food noise）”与食欲，近年亦被高度关注用于对抗**奥氮平/氯氮平等抗精神病药所致严重代谢体重增加**。\n\n## 药代动力学与代谢\n- **超长真实体循环半衰期**：皮下注射绝对生物利用度高达 **89%**；因白蛋白强结合且分布容积接近血浆与细胞外液（**V ≈ 12.5 L**，**CL ≈ 0.05 L/h**），其真实消除半衰期长达 **~168 h（7 天）**！注射后约 **24–72 h（典型 ~48 h）** 达峰（1.0 mg 单针增量 Cmax ≈ 58–62 ng/mL，每周稳态谷峰约 100–160 ng/mL），需 **4–5 周** 达稳态。\n- **代谢**：非 CYP 途径，经蛋白水解酶肽链裂解与脂肪酸 β-氧化缓慢降解，无直接 CYP 酶抑制/诱导，但**延缓胃排空可推迟所有口服合并药物的 Tmax**！",
+        "targets": [
+          {
+            "name": "GLP-1 Receptor (GLP1R)",
+            "type": "GPCR (Class B)",
+            "action": "Potent Full Agonist",
+            "affinity": "EC50 = 6.2 pM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **甲状腺 C 细胞肿瘤黑框警告**：动物试验见甲状腺髓样癌（MTC），**个人或家族有 MTC 病史或 MEN 2 综合征患者绝对禁用**。\n- **胃肠动力与麻醉误吸风险**：显著延缓胃排空，恶心、呕吐、早饱、反酸及便秘极常见（须从 0.25 mg/周极低剂量每 4 周阶梯滴定）；**择期全麻手术前需按麻醉指南评估停药或禁食调整以防反流误吸**；亦可能推迟口服精神科急救药或避孕药的起效时间。\n- **急性胰腺炎、胆囊疾病与情绪监测**：突发剧烈持续上腹痛放射至背部须立即停药就医排查胰腺炎；减重人群亦应留意罕见情绪低落或快感减退反馈。"
+      },
+      "effects": {
+        "markdown": "每周一次超长效 GLP-1 受体激动剂，4–5 周达稳态，可强效降糖、减重并平抑进食冲动，但胃肠道反应与胃排空延迟须精细滴定管理。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效降糖、显著减重与心血管保护",
+            "description": "显著降低 HbA1c 与体重，并可改善抗精神病药相关的代谢综合征与体重飙升。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "饱腹感极强、“食物噪音”消失与对油腻/酒精兴趣下降",
+            "description": "进食少量即感饱胀，部分使用者同时报告对饮酒或冲动进食的渴望减弱。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "恶心、反酸嗳气、腹胀、便秘或腹泻及轻度疲倦",
+            "description": "多集中于起始及每次加量后的前 1–2 周，清淡少食多餐可显著缓解。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "急性胰腺炎、胆石症、严重脱水致急性肾损伤及胃潴留误吸",
+            "description": "持续剧烈呕吐或剧烈腹痛须及时停药就医。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-semaglutide-fda",
+        "notes": "不经 CYP/UGT 代谢，无直接酶系 PK 相互作用；但显著延缓胃排空，可延迟窄治疗窗口服药（左甲状腺素、锂盐、华法林）或速效口服药的达峰时间；与胰岛素/磺脲类联用增加低血糖风险。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-semaglutide-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Ozempic & Wegovy (semaglutide) injection. Novo Nordisk.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ozempic+semaglutide",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-semaglutide-poppk",
+          "section": "PHARMACOLOGY",
+          "citation": "Overgaard RV et al., Population Pharmacokinetics of Subcutaneous Semaglutide in Subjects with Obesity or Type 2 Diabetes (Clin Pharmacokinet 2021).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33997942/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-semaglutide-sc-weekly",
+          "route": "INJECTION",
+          "formulation": "每周一次皮下注射液（1.0 mg 参考剂量，白蛋白结合长半衰期模型）",
+          "v1Liters": 12.5,
+          "clLitersPerHour": 0.05,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.062,
+          "bioavailabilityF": 0.89,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 173.0,
+            "tmaxHours": 47.0,
+            "referenceDoseMg": 1.0,
+            "referenceCmax": 58.6,
+            "referenceAucInf": 17800.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 18.0,
+            "v1CvPercent": 16.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-semaglutide-poppk",
+          "notes": "直接采用 FDA/Novo Nordisk PopPK 参数（V=12.5 L, CL=0.05 L/h, F=0.89, ka=0.062/h）：天然呈现约 47 h (~2 天) 达峰（1.0 mg 单针 ~59 ng/mL，约 14 nM）与 173 h (~7.2 天) 超长真实消除半衰期，4–5 周达稳态。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-acetaminophen",
+      "displayName": "对乙酰氨基酚（扑热息痛）",
+      "genericName": "acetaminophen",
+      "systematicName": "N-(4-hydroxyphenyl)acetamide",
+      "casNumber": "103-90-2",
+      "dosageForm": "口服片剂 / 缓释片 / 混悬液 / 复方感冒药核心组分",
+      "aliases": [
+        {
+          "alias": "泰诺林",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "必理通",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Tylenol",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Panadol",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "扑热息痛",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Paracetamol",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "APAP",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "解热镇痛药",
+        "非阿片类镇痛药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n对乙酰氨基酚（**APAP / 扑热息痛**）是全球最常用的非阿片类解热镇痛药。主要在中枢神经系统抑制环氧合酶过氧化物酶位点（中枢 **COX-2 / COX** 活性），并经代谢产物 AM404 激活中枢 **TRPV1** 与间接增强内源性大麻素/下行 5-HT 镇痛通路，从而发挥优异的退热与轻中度镇痛效应；但几乎无外周抗炎与抗血小板作用，因此**不升高锂盐血药浓度、也不显著增加 SSRI 消化道出血风险**，是服用锂盐、SSRI 或抗凝药患者的首选解热镇痛替代药！\n\n## 药代动力学与代谢\n- **快速吸收与短半衰期**：口服吸收迅速，生物利用度约 **75%–88%**，空腹 **0.5–1.0 h** 达峰（500 mg 口服 Cmax ≈ 6–8 mg/L），消除半衰期约 **2.0–2.5 h**。\n- **肝脏结合为主、CYP2E1 产毒**：约 85%–90% 经肝脏 **UGT1A1/1A6/1A9** 葡萄糖醛酸化及 SULT 硫酸化无毒排出；仅约 5%–10% 经 **CYP2E1** 生成高活性肝毒代谢物 **NAPQI**，正常剂量下由谷胱甘肽（GSH）迅速解毒。",
+        "targets": [
+          {
+            "name": "Central COX (Peroxidase Site)",
+            "type": "Enzyme",
+            "action": "Reducing Co-substrate Inhibitor",
+            "affinity": "IC50 ~ 10–30 μM (low peroxide)"
+          },
+          {
+            "name": "TRPV1 / Endocannabinoid (via AM404)",
+            "type": "Ion Channel / Pathway",
+            "action": "Indirect Activator",
+            "affinity": "Central analgesic pathway"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（极窄的过量肝毒性红线！）\n- **严控每日最大剂量与严防复方叠加**：健康成人每日总量**严禁超过 4,000 mg**（多数临床安全建议 **≤3,000 mg/d**）；**长期饮酒、肝病、低体重或营养不良者每日须限 ≤2,000 mg**。极常见意外过量来源是**同时服用多种复方感冒药（泰诺、白加黑、999 感冒灵、日夜百服宁均含 APAP）**！\n- **急性过量与特效解毒**：单次超量（>7.5–10 g 或 >150 mg/kg）耗竭谷胱甘肽致 NAPQI 蓄积引发致命性急性肝坏死；早期症状仅轻度恶心极易麻痹大意，**一旦怀疑过量必须立即急诊测定 4 小时血药浓度（Rumack-Matthew 诺莫图）并在 8 小时内尽早给予特效解毒剂 N-乙酰半胱氨酸（NAC）**。\n- **酒精与酶诱导剂**：慢性酒精摄入或卡马西平诱导 CYP2E1/耗竭 GSH，大幅压低肝毒阈值。"
+      },
+      "effects": {
+        "markdown": "起效快（30–45 min）、胃肠耐受极佳的退热止痛一线药，不干扰锂盐与血小板，但必须严守每日总剂量与复方感冒药重复用药红线。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "退热与轻中度镇痛",
+            "description": "有效缓解发热、紧张性头痛、牙痛、肌肉酸痛及感冒全身不适；适合不能耐受 NSAIDs 或联用锂盐/SSRI 人群。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "无明显中枢镇静或精神活性",
+            "description": "常规剂量不影响警觉度与驾车能力。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "常规剂量不良反应极少，偶见轻度恶心或皮疹",
+            "description": "罕见严重皮肤反应（SJS/TEN）或过敏。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "急性爆发性肝细胞坏死（NAPQI 毒性）",
+            "description": "过量后 24–72 小时肝酶飙升并可进展为急性肝衰竭，须严防多种感冒药叠加并忌酒。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT1A1",
+            "fm": 0.45,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "UGT1A9",
+            "fm": 0.25,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP2E1",
+            "fm": 0.1,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-apap-fda",
+        "notes": "慢性酒精（诱导 CYP2E1 并耗竭谷胱甘肽）及卡马西平显著升高肝毒风险；大剂量连续使用可增强华法林抗凝效果；相对 NSAIDs 而言不升高血锂且不伤胃，是精神科用药期更安全的止痛选择。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-apap-fda",
+          "section": "GENERAL",
+          "citation": "FDA Drug Facts & Prescribing Information: Acetaminophen (Tylenol) OTC/Rx Monographs.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=acetaminophen",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-apap-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Forrest JA et al., Clinical pharmacokinetics of paracetamol (Clin Pharmacokinet 1982).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7039926/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-acetaminophen-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片剂（500 mg 参考剂量）",
+          "v1Liters": 56.0,
+          "clLitersPerHour": 17.6,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 3.2,
+          "bioavailabilityF": 0.82,
+          "lagTimeHours": 0.1,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.2,
+            "tmaxHours": 0.9,
+            "referenceDoseMg": 500.0,
+            "referenceCmax": 5.8,
+            "referenceAucInf": 23.3,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 24.0,
+            "v1CvPercent": 20.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-apap-pk",
+          "notes": "采用 mg/L 单位（与临床毒理诺莫图单位一致：4 h 毒性处理线为 150 mg/L）。500 mg 口服约 0.9 h 达峰 ~5.8 mg/L，半衰期 ~2.2 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-ibuprofen",
+      "displayName": "布洛芬",
+      "genericName": "ibuprofen",
+      "systematicName": "2-[4-(2-methylpropyl)phenyl]propanoic acid",
+      "casNumber": "15687-27-1",
+      "dosageForm": "口服片剂 / 缓释胶囊（芬必得 300 mg）/ 混悬液（美林）",
+      "aliases": [
+        {
+          "alias": "芬必得",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "美林",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Advil",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Motrin",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "异丁苯丙酸",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Ibuprofen",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "非甾体抗炎药(NSAID)",
+        "解热镇痛抗炎药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n布洛芬是经典的丙酸类**非选择性环氧合酶（COX-1 / COX-2）可逆性抑制剂**，通过阻断花生四烯酸向致炎、致痛、致热前列腺素（PGE2、PGI2）转化，兼具强效**抗炎、镇痛（痛经、牙痛、关节肌痛、偏头痛）与退热**作用，对血小板 COX-1 呈可逆性短暂抑制。\n\n## 药代动力学与代谢\n- **高生物利用度与短半衰期**：口服吸收完全（生物利用度 **>85%–95%**），速释片 **1–2 h** 达峰（400 mg 单次口服 Cmax ≈ 28–35 mg/L），缓释胶囊达峰延至 3–5 h；血浆蛋白结合率 **>99%**，分布容积小（~10–12 L），消除半衰期仅 **1.8–2.2 h**。\n- **代谢**：主要经 **CYP2C9**（及少量 CYP2C8）羟化/羧化后经 UGT 结合由肾脏排出。",
+        "targets": [
+          {
+            "name": "COX-1 (PTGS1)",
+            "type": "Enzyme",
+            "action": "Reversible Competitive Inhibitor",
+            "affinity": "IC50 = 13 μM"
+          },
+          {
+            "name": "COX-2 (PTGS2)",
+            "type": "Enzyme",
+            "action": "Reversible Competitive Inhibitor",
+            "affinity": "IC50 = 4–15 μM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（精神科高频踩雷药！）\n- **锂盐中毒高危警戒**：布洛芬等 NSAIDs 抑制肾脏前列腺素并减少肾血流量，可使**碳酸锂清除率骤降 15%–40% 以上**，联用数日即可诱发严重**锂中毒**（粗大震颤、共济失调、意识模糊），服用锂盐者应尽量改用对乙酰氨基酚。\n- **SSRI/SNRI 消化道出血倍增**：SSRI 耗竭血小板 5-HT，与布洛芬叠加使**上消化道溃疡与出血风险成倍上升**，确需短期合用须加用 PPI/法莫替丁护胃。\n- **肾毒、心血管与阿司匹林拮抗**：脱水、高龄或联用 **ACEI/ARB + 利尿剂（“三重打击 Triple Whammy”）** 极易诱发急性肾损伤；布洛芬占据血小板 COX-1 位点可**抵消低剂量阿司匹林的心血管抗血小板保护作用**（如需联用须错开服药时间）；孕晚期禁用（动脉导管早闭）。"
+      },
+      "effects": {
+        "markdown": "疗效确切的抗炎镇痛退热一线非处方药，但对胃黏膜、肾灌注及精神科合用药（锂盐、SSRI）具有明确风险边界。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效抗炎镇痛与退热",
+            "description": "对炎症性疼痛（原发性痛经、关节扭伤、牙痛、偏头痛及高热）效果常优于对乙酰氨基酚。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "一般无明显中枢镇静，少数感轻度胃部灼热",
+            "description": "建议餐后或随少量食物服用以减少胃部刺激。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "胃灼热、上腹痛、恶心、轻度水肿与血压微升",
+            "description": "避免空腹大剂量连续服用。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "消化道溃疡出血、急性肾损伤、诱发锂中毒与心血管血栓风险",
+            "description": "服药期间出现黑便、呕血、尿量锐减或锂盐服用者出现震颤呕吐须立即停药就医。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C9",
+            "fm": 0.75,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP2C8",
+            "fm": 0.15,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "BLEEDING_RISK"
+        ],
+        "evidenceSourceId": "ev-ibuprofen-fda",
+        "notes": "与 SSRI/SNRI、抗凝药或糖皮质激素合用大幅叠加消化道出血风险；抑制肾脏前列腺素可显著升高碳酸锂血药浓度诱发锂中毒；与 ARB/ACEI 及利尿剂合用警惕急性肾损伤。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-ibuprofen-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Motrin / Ibuprofen Tablets, USP.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ibuprofen+tablets",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-ibuprofen-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Davies NM, Clinical pharmacokinetics of ibuprofen: the first 30 years (Clin Pharmacokinet 1998).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9515184/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-ibuprofen-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服速释片剂（400 mg 参考剂量）",
+          "v1Liters": 9.5,
+          "clLitersPerHour": 3.3,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.6,
+          "bioavailabilityF": 0.9,
+          "lagTimeHours": 0.15,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.0,
+            "tmaxHours": 1.4,
+            "referenceDoseMg": 400.0,
+            "referenceCmax": 25.0,
+            "referenceAucInf": 109.1,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 22.0,
+            "v1CvPercent": 18.0,
+            "kaCvPercent": 38.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-ibuprofen-pk",
+          "notes": "400 mg 速释片口服 F ≈ 90%，约 1.4 h 达峰 ~25 mg/L，消除半衰期 ~2.0 h（缓释胶囊 300 mg 峰值更平缓、Tmax 延至 3–5 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-aspirin",
+      "displayName": "阿司匹林",
+      "genericName": "aspirin",
+      "systematicName": "2-acetyloxybenzoic acid",
+      "casNumber": "50-78-2",
+      "dosageForm": "肠溶片（75 / 100 mg 抗血小板）/ 普通泡腾片或片剂（300–500 mg 解热镇痛）",
+      "aliases": [
+        {
+          "alias": "拜阿司匹灵",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "乙酰水杨酸",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Aspirin",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "ASA",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "抗血小板药",
+        "非甾体抗炎药(NSAID)"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n阿司匹林（乙酰水杨酸，**ASA**）通过将血小板 **COX-1** 活性中心丝氨酸残基**不可逆乙酰化**，彻底阻断血栓素 A2（TXA2）合成；由于血小板无细胞核不能再生 COX-1，**单次低剂量（75–100 mg）即可产生持续 7–10 天（血小板全寿命期）的抗血小板聚集效应**，是冠心病与缺血性卒中二级预防的基石。较高剂量（300–1000 mg）则通过母药及活性代谢物**水杨酸**发挥解热、镇痛及抗炎作用。\n\n## 药代动力学与代谢\n- **快速水解为水杨酸**：母药阿司匹林在肠壁与肝脏酯酶作用下迅速去乙酰化（母药 t1/2 仅 **15–20 分钟**），转化为活性代谢物**水杨酸（Salicylate）**。\n- **剂量依赖性消除**：低至常规镇痛剂量（300 mg）下水杨酸表观半衰期约 **2.5–3.0 h**（本模型按 300 mg 速释片水杨酸暴露建模）；大剂量抗炎或中毒剂量（>3–4 g）下甘氨酸结合通路饱和，半衰期骤延至 **15–30 h**。",
+        "targets": [
+          {
+            "name": "COX-1 (PTGS1)",
+            "type": "Enzyme",
+            "action": "Irreversible Covalent Inhibitor (Ser530 acetylation)",
+            "affinity": "IC50 = 1.7 μM"
+          },
+          {
+            "name": "COX-2 (PTGS2)",
+            "type": "Enzyme",
+            "action": "Covalent Modifier (shifts to 15-R-HETE / lipoxin)",
+            "affinity": "IC50 = 278 μM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **消化道与颅内出血风险**：即使每日 100 mg 肠溶片也具明确上消化道出血风险；与 **SSRI/SNRI**、其他 NSAIDs、抗凝药或糖皮质激素合用时出血风险显著叠加，高危者需联用 PPI。\n- **儿童/青少年瑞氏综合征（Reye Syndrome）禁用**：18 岁以下儿童青少年病毒感染（流感、水痘）发热期间**严禁使用阿司匹林**，以防致死性脑病合并急性肝脂肪变性。\n- **水杨酸中毒与阿司匹林哮喘**：过量典型表现为**耳鸣、听力下降、过度换气（呼吸性碱中毒合并代谢性酸中毒）、高热与意识障碍**；部分哮喘/鼻息肉患者可诱发严重支气管痉挛（AERD）。"
+      },
+      "effects": {
+        "markdown": "低剂量（75–100 mg）不可逆抗血小板护心脑，中剂量（300–500 mg）解热镇痛；其出血叠加效应与精神科 SSRI 类药物密切相关。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "预防心脑血管血栓事件（低剂量）与解热镇痛",
+            "description": "不可逆抑制血小板聚集，显著降低心肌梗死与缺血性脑卒中复发风险。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "常规剂量无精神活性，高剂量可现耳鸣",
+            "description": "双侧高频耳鸣是水杨酸接近中毒阈值的重要早期预警信号。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "胃部刺激、消化道隐性失血、瘀斑及轻度出血倾向",
+            "description": "肠溶片建议空腹温水整片吞服，不可嚼碎。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "大出血、水杨酸中毒（酸碱失衡/耳鸣）、哮喘急性发作与儿童瑞氏综合征",
+            "description": "联用 SSRI/布洛芬须评估胃肠出血风险；青少年发热禁用于退热。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CES1",
+            "fm": 0.7,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "UGT1A6",
+            "fm": 0.2,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "BLEEDING_RISK"
+        ],
+        "evidenceSourceId": "ev-aspirin-fda",
+        "notes": "不可逆抑制血小板，与 SSRI/SNRI、布洛芬、糖皮质激素或抗凝药合用显著叠加出血风险；高剂量水杨酸可竞争丙戊酸蛋白结合位点使游离丙戊酸飙升；布洛芬先服可阻断阿司匹林抗血小板作用。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-aspirin-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information & OTC Professional Labeling: Aspirin (Acetylsalicylic Acid).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=aspirin",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-aspirin-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Needs CJ & Brooks PM, Clinical pharmacokinetics of the salicylates (Clin Pharmacokinet 1985).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3888490/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-aspirin-oral-salicylate",
+          "route": "ORAL",
+          "formulation": "口服普通片剂（300 mg 参考剂量，按总活性水杨酸动力学模拟）",
+          "v1Liters": 11.5,
+          "clLitersPerHour": 3.05,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.4,
+          "bioavailabilityF": 0.85,
+          "lagTimeHours": 0.1,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.6,
+            "tmaxHours": 1.1,
+            "referenceDoseMg": 300.0,
+            "referenceCmax": 17.5,
+            "referenceAucInf": 83.6,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 25.0,
+            "v1CvPercent": 20.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-aspirin-pk",
+          "notes": "按主要循环活性代谢物水杨酸建模（母药 ASA 半衰期仅 ~0.3 h）：300 mg 速释片约 1.1 h 达峰 ~17.5 mg/L，低中剂量半衰期 ~2.6 h；抗血小板效应为不可逆机制，持续 7–10 天远超血药浓度。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-celecoxib",
+      "displayName": "塞来昔布",
+      "genericName": "celecoxib",
+      "systematicName": "4-[5-(4-methylphenyl)-3-(trifluoromethyl)pyrazol-1-yl]benzenesulfonamide",
+      "casNumber": "169590-42-5",
+      "dosageForm": "口服胶囊（100 / 200 mg）",
+      "aliases": [
+        {
+          "alias": "西乐葆",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Celebrex",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Celecoxib",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "选择性COX-2抑制剂",
+        "非甾体抗炎药(NSAID)"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n塞来昔布是高选择性 **环氧合酶-2（COX-2）抑制剂**，精准抑制炎症部位诱生型 COX-2 介导的前列腺素生成，同时最大程度保留胃黏膜保护性 COX-1 与血小板 TXA2 功能，因此**胃肠道溃疡风险及抗血小板出血风险显著低于布洛芬等传统非选择性 NSAIDs**（在部分精神科临床研究中还作为抗炎辅助药探索用于炎症表型抑郁）。\n\n## 药代动力学与代谢\n- **较长半衰期支持每日 1–2 次**：口服约 **3 h** 达峰（200 mg 单次口服 Cmax ≈ 400–600 ng/mL），高脂饮食可延迟达峰但轻度提高 AUC；血浆蛋白结合率约 **97%**，表观分布容积大（V/F ≈ 400–450 L），有效半衰期约 **11 h**。\n- **代谢与 CYP2D6 抑制**：主要经肝脏 **CYP2C9**（~70%–80%）代谢（CYP2C9*3 慢代谢者暴露升高 ≥2 倍）；同时具有临床意义的 **CYP2D6 抑制作用**，可升高托莫西汀、美托洛尔、利培酮及三环类抗抑郁药浓度！",
+        "targets": [
+          {
+            "name": "COX-2 (PTGS2)",
+            "type": "Enzyme",
+            "action": "Selective Reversible Inhibitor",
+            "affinity": "IC50 = 40 nM (~30x over COX-1)"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **心血管血栓与肾脏风险**：尽管较护胃，仍携带所有 NSAID 类黑框警告——高剂量长期使用可升高心肌梗死与卒中风险（**冠状动脉搭桥术 CABG 围术期禁用**），同样减少肾灌注并**可升高碳酸锂血药浓度（约 17%–25%）**。\n- **磺胺类过敏禁忌**：分子含苯磺酰胺结构，**明确磺胺类药物严重过敏史者禁用**。\n- **CYP2D6 抑制相互作用**：与强依赖 CYP2D6 清除的精神科药（托莫西汀、文拉法辛、阿立哌唑、利培酮）联用时可使后者暴露升高。"
+      },
+      "effects": {
+        "markdown": "每日 1–2 次的护胃型选择性 COX-2 抗炎镇痛药，适合关节炎、肌骨骼痛及痛经，但仍须留意锂盐升高、CYP2D6 抑制与磺胺过敏禁忌。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "长效抗炎镇痛（较低胃肠刺激）",
+            "description": "用于骨关节炎、类风湿关节炎、强直性脊柱炎、急性肌骨骼痛与原发性痛经。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "无明显中枢镇静，止痛平稳持久",
+            "description": "单次给药镇痛抗炎可持续约 12 小时。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "轻度消化不良、外周水肿、血压轻度升高与头痛",
+            "description": "消化道溃疡率低于传统 NSAIDs，但并非零风险。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "心血管血栓事件、急性肾损伤、磺胺过敏皮疹及血锂升高",
+            "description": "严禁与另一 NSAID 叠用；磺胺过敏者禁用。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C9",
+            "fm": 0.75,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.15,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.55
+          }
+        ],
+        "pdRiskTags": [
+          "BLEEDING_RISK"
+        ],
+        "evidenceSourceId": "ev-celecoxib-fda",
+        "notes": "具临床意义的 CYP2D6 抑制剂，可升高托莫西汀、阿立哌唑、利培酮、右美沙芬及美托洛尔暴露；氟西汀/氟伏沙明或氟康唑可经 CYP2C9 升高塞来昔布浓度；同样可降低肾锂清除率升高血锂。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-celecoxib-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Celebrex (celecoxib) capsules. Pfizer / Viatris.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=celebrex+celecoxib",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-celecoxib-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Davies NM et al., Clinical pharmacokinetics and pharmacodynamics of celecoxib (Clin Pharmacokinet 2000).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10749518/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-celecoxib-oral",
+          "route": "ORAL",
+          "formulation": "口服胶囊（200 mg 参考剂量）",
+          "v1Liters": 340.0,
+          "clLitersPerHour": 21.4,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.9,
+          "bioavailabilityF": 0.7,
+          "lagTimeHours": 0.25,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 11.0,
+            "tmaxHours": 3.4,
+            "referenceDoseMg": 200.0,
+            "referenceCmax": 335.0,
+            "referenceAucInf": 6542.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 32.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-celecoxib-pk",
+          "notes": "200 mg 胶囊口服约 3–3.5 h 达峰 ~335 ng/mL，消除半衰期约 11 h；CYP2C9 慢代谢基因型患者清除率可下降 50% 以上。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-omeprazole",
+      "displayName": "奥美拉唑",
+      "genericName": "omeprazole",
+      "systematicName": "6-methoxy-2-[(4-methoxy-3,5-dimethylpyridin-2-yl)methylsulfinyl]-1H-benzimidazole",
+      "casNumber": "73590-58-6",
+      "dosageForm": "肠溶胶囊 / 肠溶片（10 / 20 / 40 mg）",
+      "aliases": [
+        {
+          "alias": "洛赛克",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "奥克",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Prilosec",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Losec",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Omeprazole",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "质子泵抑制剂(PPI)",
+        "抑酸护胃药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n奥美拉唑是第一代经典**质子泵抑制剂（PPI）**，为弱碱性酸活化前药：经肠溶包衣通过胃部后在小肠吸收，随血流富集于胃壁细胞泌酸小管强酸环境中，转化为活性次磺酰胺，与胃壁细胞 **H+/K+-ATP 酶（质子泵）** 形成**不可逆二硫键共价结合**。尽管血浆半衰期极短，但抑酸作用需待新质子泵蛋白重新合成，故可持续 **24–72 小时**。\n\n## 药代动力学与关键 CYP2C19 抑制\n- **肠溶延迟吸收与极短血浆半衰期**：建议**早餐前 30–60 分钟空腹吞服**（使达峰恰好吻合进食激活质子泵的窗口）；经约 0.5 h 肠溶滞后，约 **1.5–2.0 h** 达峰，血浆消除半衰期仅 **0.7–1.2 h**；连续用药 3–5 天因自身机制性抑制 CYP2C19，生物利用度由初服 ~35% 升至 ~60%。\n- **核心精神科/心血管 DDI 警示**：奥美拉唑是强至中度机制性 **CYP2C19 抑制剂**，可显著**升高艾司西酞普兰/西酞普兰（增加 QTc 延长风险！）、地西泮、舍曲林血药浓度**，并**显著削弱抗血小板前药氯吡格雷的活化**！需长期联用 SSRI 护胃时，常考虑换用对 CYP2C19 影响极小的泮托拉唑、雷贝拉唑或法莫替丁。",
+        "targets": [
+          {
+            "name": "Gastric H+/K+-ATPase (Proton Pump)",
+            "type": "Ion Pump",
+            "action": "Irreversible Covalent Inhibitor (acid-activated)",
+            "affinity": "IC50 = 0.5–2 μM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **CYP2C19 药物相互作用**：联用**艾司西酞普兰 / 西酞普兰**可使其血药浓度升高约 50%（增加 QTc 延长风险，西酞普兰最大剂量须限 ≤20 mg/d）；联用**地西泮**可显著延长其半衰期与过度镇静；**禁与氯吡格雷联用**。\n- **长期用药风险（>1 年）**：低镁血症（可诱发心律失常与抽搐）、**维生素 B12 缺乏**（诱发乏力/神经病变/抑郁加重）、骨质疏松骨折风险轻度增加、艰难梭菌肠道感染及罕见急性间质性肾炎。\n- **停药酸反跳**：连续服药超 8 周后骤停常出现持续 1–2 周的反跳性胃酸分泌亢进，建议减量或以法莫替丁过渡。"
+      },
+      "effects": {
+        "markdown": "强效长时抑酸药，血浆仅存数小时却可稳控胃酸全天，但作为经典 CYP2C19 抑制剂，与艾司西酞普兰、地西泮及氯吡格雷存在重要代谢冲突。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效持久抑制胃酸与胃黏膜愈合",
+            "description": "一线治疗胃食管反流病（GERD）、消化性溃疡、幽门螺杆菌根除方案及 NSAID/SSRI 相关胃黏膜保护。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "烧心反酸迅速缓解，无明显中枢体感",
+            "description": "通常连续服用 2–4 天达最大稳态抑酸效果。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "头痛、腹胀、腹泻或便秘及轻度恶心",
+            "description": "短期耐受性极佳。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "CYP2C19 抑制致合用药蓄积、低镁/低 B12 血症及停药反酸",
+            "description": "长期合用艾司西酞普兰或氯吡格雷者建议咨询医生评估替代抑酸方案。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C19",
+            "fm": 0.75,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.2,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2C19",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.35
+          }
+        ],
+        "pdRiskTags": [
+          "HYPONATREMIA"
+        ],
+        "evidenceSourceId": "ev-omeprazole-fda",
+        "notes": "机制性中强效 CYP2C19 抑制剂，显著升高艾司西酞普兰/西酞普兰、地西泮、伏立康唑暴露，并削弱氯吡格雷活化；升高胃内 pH 亦影响左甲状腺素及部分弱碱性药物吸收。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-omeprazole-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Prilosec (omeprazole) delayed-release capsules. AstraZeneca.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=prilosec+omeprazole",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-omeprazole-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Regårdh CG et al., Pharmacokinetics of omeprazole in man (Scand J Gastroenterol 1985); Ogilvie BW et al., Time-dependent CYP2C19 inhibition by omeprazole (DMD 2011).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21849518/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-omeprazole-oral-ec",
+          "route": "ORAL",
+          "formulation": "肠溶胶囊 / 肠溶片（20 mg 空腹餐前服用，含 0.5 h 肠溶滞后）",
+          "v1Liters": 24.0,
+          "clLitersPerHour": 16.6,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.65,
+          "bioavailabilityF": 0.45,
+          "lagTimeHours": 0.5,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1.0,
+            "tmaxHours": 1.4,
+            "referenceDoseMg": 20.0,
+            "referenceCmax": 200.0,
+            "referenceAucInf": 542.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 55.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-omeprazole-pk",
+          "notes": "20 mg 肠溶胶囊经约 0.5 h 胃排空滞后迅速在小肠释放，约 1.4–1.8 h 达峰 ~200 ng/mL，血浆半衰期仅 ~1.0 h（CYP2C19 慢代谢者可达 3 h 且 AUC 升高数倍），但共价抑酸效应持续 24 h 以上。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-famotidine",
+      "displayName": "法莫替丁",
+      "genericName": "famotidine",
+      "systematicName": "3-[[[2-[(diaminomethylidene)amino]-1,3-thiazol-4-yl]methyl]sulfanyl]-N'-sulfamoylpropanimidamide",
+      "casNumber": "76824-35-6",
+      "dosageForm": "口服片剂 / 咀嚼片 / 钙镁复方片（10 / 20 mg）",
+      "aliases": [
+        {
+          "alias": "高舒达",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Pepcid",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Famotidine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "H2受体拮抗剂",
+        "抑酸护胃药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n法莫替丁是高选择性、高效价第三代**组胺 H2 受体竞争性拮抗剂**，阻断胃壁细胞基底膜 H2 受体，迅速抑制基础胃酸及夜间胃酸分泌（30–60 分钟即起效，维持约 10–12 小时），常用于按需缓解烧心反酸、夜间酸突破及慢性荨麻疹联合 H1 抗组胺药的辅助治疗。\n\n## 药代动力学与“精神科友好”优势\n- **极干净的 CYP 相互作用谱**：不同于西咪替丁（强广谱 CYP 抑制剂）和奥美拉唑（CYP2C19 抑制剂），法莫替丁**几乎不抑制任何 CYP450 酶**，因此与**艾司西酞普兰、地西泮、舍曲林、氯吡格雷**合用安全性极高！\n- **肾脏排泄为主**：口服生物利用度约 **40%–50%**，Tmax 约 **1.5–2.5 h**（20 mg 口服 Cmax ≈ 70–85 ng/mL），消除半衰期约 **2.5–3.5 h**；约 65%–70% 以原型经肾脏排泄，中重度肾功能不全（CrCl < 50 mL/min）须减半或隔日给药以防中枢蓄积。",
+        "targets": [
+          {
+            "name": "Histamine H2 Receptor (HRH2)",
+            "type": "GPCR",
+            "action": "Competitive Antagonist / Inverse Agonist",
+            "affinity": "Ki = 14–18 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **肾功能不全与老年中枢神经反应**：肾清除率显著下降时（CrCl < 50 mL/min），法莫替丁蓄积可罕见引起**意识模糊、谵妄、幻觉、激越或 QTc 轻度延长**，老年或肾病患者必须减量。\n- **耐受性现象（Tachyphylaxis）**：连续高频率服用 H2 受体拮抗剂 1–2 周后可能出现一定程度的抑酸效能减弱，更适合按需或夜间联合使用。"
+      },
+      "effects": {
+        "markdown": "起效快、几乎无 CYP 酶相互作用的清爽型抑酸药，对需要护胃但正在服用艾司西酞普兰或地西泮的精神科患者尤为友好。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "快速按需缓解烧心反酸与夜间胃酸",
+            "description": "口服后 30–60 分钟起效，适用于餐后烧心、轻中度 GERD 及夜间反流控制。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "胃部灼热迅速平复，无嗜睡",
+            "description": "常规肾功能正常者几乎无中枢镇静。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "轻度头痛、头晕、便秘或腹泻",
+            "description": "总体耐受性极佳。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "肾衰蓄积所致老年谵妄/激越及罕见 QTc 延长",
+            "description": "CrCl < 50 mL/min 须严格减量至 20 mg 隔日一次或 10 mg 每日一次。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "OCT2",
+            "fm": 0.5,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-famotidine-fda",
+        "notes": "几乎无 CYP450 抑制或诱导作用，是联用 SSRI/地西泮/氯吡格雷时较奥美拉唑和西咪替丁更干净的抑酸替代品；主要经肾脏主动分泌（OCT2/OAT3）排泄。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-famotidine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Pepcid (famotidine) tablets. Merck / Johnson & Johnson.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=pepcid+famotidine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-famotidine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Echizen H & Ishizaki T, Clinical pharmacokinetics of famotidine (Clin Pharmacokinet 1991).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1764869/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-famotidine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（20 mg 参考剂量）",
+          "v1Liters": 82.0,
+          "clLitersPerHour": 18.9,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.15,
+          "bioavailabilityF": 0.45,
+          "lagTimeHours": 0.15,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 3.0,
+            "tmaxHours": 1.9,
+            "referenceDoseMg": 20.0,
+            "referenceCmax": 74.0,
+            "referenceAucInf": 476.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 26.0,
+            "v1CvPercent": 22.0,
+            "kaCvPercent": 38.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-famotidine-pk",
+          "notes": "20 mg 口服 F ≈ 45%，约 1.9 h 达峰 ~74 ng/mL，肾功能正常者半衰期 ~3.0 h（中重度肾功能不全可延长至 10–20 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-dextromethorphan",
+      "displayName": "右美沙芬",
+      "genericName": "dextromethorphan",
+      "systematicName": "(1S,9S,10S)-4-methoxy-17-methyl-17-azatetracyclo[7.5.3.01,10.02,7]heptadeca-2(7),3,5-triene",
+      "casNumber": "125-71-3",
+      "dosageForm": "口服片剂 / 糖浆（氢溴酸右美沙芬 CAS 125-69-9，常规止咳 15–30 mg；复方抗抑郁剂 Auvelity 含 45 mg + 安非他酮 105 mg）",
+      "aliases": [
+        {
+          "alias": "氢溴酸右美沙芬",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "右甲吗南",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Delsym / Robitussin DM",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Auvelity（复方组分）",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Dextromethorphan",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "DXM",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "中枢性镇咳药",
+        "NMDA拮抗剂/Sigma-1激动剂",
+        "二类精神药品(中国管控)"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n右美沙芬（**DXM**）是吗啡喃类右旋异构体，几乎无 μ-阿片受体镇痛活性，作为强效中枢性镇咳药广泛用于干咳。其神经药理谱在精神科极具特殊性：母药 DXM 是强效 **Sigma-1 受体激动剂**、中等强度 **5-羟色胺再摄取抑制剂（SERT Ki ≈ 23 nM）** 及弱 **NMDA 受体拮抗剂**；而经肝脏 **CYP2D6** O-脱甲基生成的活性代谢物**右啡烷（Dextrorphan, DXO）** 是强效 **NMDA 谷氨酸受体通道阻滞剂**（类似氯胺酮机制）。FDA 已批准 **右美沙芬 45 mg + 安非他酮 105 mg（Auvelity）** 用于成人重性抑郁障碍——利用安非他酮强效抑制 CYP2D6 锁住高浓度母药 DXM 实现 1 周内快速抗抑郁！\n\n## 药代动力学与 CYP2D6 基因多态性\n- **极度依赖 CYP2D6 代谢**：在 CYP2D6 正常快代谢者（EM）中，首过代谢极强（母药口服生物利用度仅 **~11%**，30 mg 单次口服母药 Cmax 仅约 **2–4 ng/mL**，母药半衰期约 **2.5–4 h**）。\n- **CYP2D6 慢代谢者（PM）或联用抑制剂（氟西汀、帕罗西汀、安非他酮、奎尼丁）**：母药 DXM 的 AUC 与 Cmax 可**暴涨 10–30 倍以上**，半衰期骤延至 **20–45 h**，即使常规止咳剂量也可出现显著头晕、解离感甚至 5-羟色胺毒性！",
+        "targets": [
+          {
+            "name": "SERT (SLC6A4)",
+            "type": "Transporter",
+            "action": "Inhibitor",
+            "affinity": "Ki = 23–40 nM"
+          },
+          {
+            "name": "Sigma-1 Receptor",
+            "type": "Receptor",
+            "action": "Agonist",
+            "affinity": "Ki = 140–200 nM"
+          },
+          {
+            "name": "NMDA Receptor (DXM / DXO)",
+            "type": "Ion Channel",
+            "action": "Non-competitive Antagonist",
+            "affinity": "Ki = 2100 nM (DXM) / 480 nM (DXO)"
+          },
+          {
+            "name": "α3β4 Nicotinic ACh Receptor",
+            "type": "Ion Channel",
+            "action": "Antagonist",
+            "affinity": "IC50 ~ 1–3 μM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（中国已列管为第二类精神药品！）\n- **5-羟色胺综合征高危红线**：因右美沙芬本身具备显著 SERT 抑制活性，**绝对禁止与 MAOI（需间隔 14 天）合用**；与 **SSRI（尤其氟西汀、帕罗西汀——既抑制 CYP2D6 又升 5-HT，双重放大！）**、SNRI、曲马多或利奈唑胺联用极易诱发危及生命的 **5-羟色胺综合征**（高热、大汗、肌阵挛、反射亢进、激越谵妄）。\n- **超剂量滥用与解离中毒**：高剂量滥用可诱发严重解离幻觉、共济失调、心动过速、高血压、癫痫发作、呼吸抑制及心理依赖，**中国已于 2024 年 7 月将右美沙芬单方制剂列入第二类精神药品严格管制**。\n- **复方感冒药隐藏陷阱**：许多止咳/感冒药（如惠菲宁、部分氨酚烷胺/美敏伪麻制剂）含右美沙芬，服用抗抑郁药期间感冒购药必须逐字核对成分表！"
+      },
+      "effects": {
+        "markdown": "常规剂量（15–30 mg）为干咳镇咳药，但因强 SERT 抑制、NMDA 阻滞及对 CYP2D6 的极端敏感性，是精神科用药期最易触发严重 5-羟色胺相互作用与滥用风险的常见止咳成分。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "中枢镇咳（及特定复方快速抗抑郁机制）",
+            "description": "提高延髓咳嗽中枢阈值缓解无痰干咳；与安非他酮复配（Auvelity）在海外获批快速抗抑郁。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "常规剂量轻度头晕倦意；CYP2D6 被抑制或超量时出现解离漂浮感",
+            "description": "合并氟西汀/帕罗西汀/安非他酮时，普通止咳片也可能带来明显头重脚轻或抽离感。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "头晕、嗜睡、恶心、口干与轻度胃部不适",
+            "description": "CYP2D6 慢代谢人群对常规剂量即非常敏感。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "5-羟色胺综合征、解离谵妄、高血压心动过速、癫痫及成瘾依赖",
+            "description": "正在服用 SSRI/SNRI/MAOI 者严禁擅自服用含右美沙芬的止咳感冒药。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "fm": 0.85,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.1,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "CNS_DEPRESSION"
+        ],
+        "evidenceSourceId": "ev-dxm-fda",
+        "notes": "经典 CYP2D6 极敏感探针底物（fm ≈ 0.85）且自带 SERT 抑制活性：联用氟西汀、帕罗西汀或安非他酮可使母药暴露暴涨数倍至十倍以上；与 MAOI/SSRI/SNRI 合用高危诱发 5-羟色胺综合征！"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-dxm-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Auvelity (dextromethorphan HBr and bupropion HCl) & OTC Antitussive Monograph; China NMPA 2024 Schedule II Psychotropic Notice.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=dextromethorphan",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-dxm-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Taylor CP et al., Pharmacology of dextromethorphan: relevance to dextromethorphan/quinidine (Pharmacol Ther 2016).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27139517/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-dextromethorphan-oral-em",
+          "route": "ORAL",
+          "formulation": "口服片剂 / 糖浆（30 mg 常规镇咳剂量，CYP2D6 正常快代谢者母药动力学）",
+          "v1Liters": 650.0,
+          "clLitersPerHour": 173.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.9,
+          "bioavailabilityF": 0.11,
+          "lagTimeHours": 0.2,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.6,
+            "tmaxHours": 2.1,
+            "referenceDoseMg": 30.0,
+            "referenceCmax": 3.0,
+            "referenceAucInf": 19.1,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 70.0,
+            "v1CvPercent": 40.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-dxm-pk",
+          "notes": "按 CYP2D6 正常快代谢者（EM）母药 DXM 建模：30 mg 单次口服因首过效应强烈（F ≈ 11%），母药 Cmax 仅 ~3 ng/mL、t1/2 ~2.6 h；若合用氟西汀/帕罗西汀/安非他酮或为 CYP2D6 慢代谢者，母药浓度可飙升 10–30 倍！"
+        }
+      ]
+    },
+    {
+      "id": "catalog-pseudoephedrine",
+      "displayName": "伪麻黄碱",
+      "genericName": "pseudoephedrine",
+      "systematicName": "(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol",
+      "casNumber": "90-82-4",
+      "dosageForm": "复方感冒药片剂 / 缓释片（常见 30–60 mg 速释或 120 mg 缓释；盐酸盐 CAS 345-78-8）",
+      "aliases": [
+        {
+          "alias": "新康泰克（减充血组分）",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "白加黑 / 日夜百服宁（减充血组分）",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Sudafed",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸伪麻黄碱",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Pseudoephedrine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "PSE",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "鼻黏膜减充血剂",
+        "拟交感神经药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n伪麻黄碱是麻黄碱的非对映异构体，属于**间接为主的拟交感神经胺**：主要促进交感神经末梢释放去甲肾上腺素并直接温和激动 **α1-肾上腺素能受体**，强效收缩鼻咽部黏膜微血管，在 30 分钟内显著缓解鼻塞、耳咽管充血及流涕；同时具一定中枢交感唤醒效应（弱于麻黄碱，但仍足以诱发失眠、心悸与焦虑）。\n\n## 药代动力学与尿液 pH 敏感性\n- **高吸收与肾脏原形排泄**：口服生物利用度高达 **~95%–100%**，速释 60 mg 口服后 **1.5–2.0 h** 达峰（Cmax ≈ 190–220 ng/mL），消除半衰期成人平均 **5.5–7.0 h**。\n- **显著尿液 pH 依赖性**：约 70%–90% 以原型经肾脏排泄；酸性尿（pH ≈ 5）半衰期缩短至 3–5 h，碱性尿（pH ≈ 8，如服用碳酸氢钠/乙酰唑胺）半衰期可延长至 **9–16 h**，易致蓄积心悸。",
+        "targets": [
+          {
+            "name": "α1-Adrenergic Receptor (Indirect via NE release)",
+            "type": "GPCR",
+            "action": "Indirect / Weak Direct Agonist",
+            "affinity": "Sympathomimetic vasoconstriction"
+          },
+          {
+            "name": "β1 / β2-Adrenergic Receptor",
+            "type": "GPCR",
+            "action": "Indirect Agonist",
+            "affinity": "Tachycardia / mild bronchodilation"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（精神科感冒购药高频坑！）\n- **MAOI 高血压危象绝对禁忌**：与任何单胺氧化酶抑制剂（司来吉兰高剂量、反苯环丙胺、吗氯贝胺或利奈唑胺）合用可触发灾难性**高血压危象与脑出血**（需停用 MAOI 至少 14 天）。\n- **加重焦虑、失眠、ADHD 兴奋剂与双相激越**：与**哌甲酯（专注达）、安非他命、托莫西汀、安非他酮、文拉法辛或大量咖啡因**合用会强烈叠加交感神经兴奋，诱发剧烈心悸、惊恐发作、血压飙升、手抖及整夜失眠；双相患者亦可能被诱发激越。\n- **心血管与前列腺警示**：未控制高血压、冠心病、甲亢、闭角型青光眼及前列腺增生排尿困难者慎用或禁用；因属易制毒前体，中国大陆药店实名限购。"
+      },
+      "effects": {
+        "markdown": "最有效的口服通鼻塞成分，潜伏于各类感冒药（新康泰克、泰诺感冒片、白加黑日片）中，易与精神科兴奋剂/SNRI 叠加心悸、焦虑与失眠。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效缓解鼻塞与鼻窦充血",
+            "description": "收缩鼻黏膜血管，迅速打通感冒或过敏性鼻炎所致的顽固鼻塞。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "清醒提神、轻度心慌、坐立不安或神经紧绷",
+            "description": "午后或晚间服用常导致入睡困难；焦虑障碍患者极易将其躯体心悸误判为惊恐发作前兆。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "失眠、心动过速、血压轻度升高、口干、手抖及排尿不畅",
+            "description": "尽量安排在白天服用，避免与浓茶/咖啡及 ADHD 兴奋剂同服。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "高血压危象（联用 MAOI）、严重心律失常与急性缺血性结肠炎",
+            "description": "出现剧烈搏动性头痛、胸痛或血压骤升须立即停药急诊。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-pseudoephedrine-fda",
+        "notes": "原型经肾排泄（几乎无 CYP 代谢）；但作为强拟交感胺，绝对禁与 MAOI 合用（高血压危象），并与哌甲酯、安非他命、托莫西汀、文拉法辛、安非他酮及咖啡因强烈叠加心动过速、焦虑与失眠。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-pseudoephedrine-fda",
+          "section": "GENERAL",
+          "citation": "FDA OTC Cold, Cough, Allergy, Bronchodilator, and Antiasthmatic Drug Products Monograph: Pseudoephedrine Hydrochloride.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=sudafed+pseudoephedrine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-pseudoephedrine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Kanfer I et al., Pharmacokinetics of oral decongestants (Pharmacotherapy 1993).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7507589/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-pseudoephedrine-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服速释片剂（60 mg 参考剂量）",
+          "v1Liters": 200.0,
+          "clLitersPerHour": 25.2,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.65,
+          "bioavailabilityF": 0.95,
+          "lagTimeHours": 0.15,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 5.5,
+            "tmaxHours": 1.8,
+            "referenceDoseMg": 60.0,
+            "referenceCmax": 230.0,
+            "referenceAucInf": 2262.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 22.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-pseudoephedrine-pk",
+          "notes": "60 mg 速释片口服 F ≈ 95%，约 1.8 h 达峰 ~230 ng/mL，中性尿 pH 下半衰期 ~5.5 h（碱性尿可延长至 12 h 以上）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-amlodipine",
+      "displayName": "氨氯地平",
+      "genericName": "amlodipine",
+      "systematicName": "3-O-ethyl 5-O-methyl 2-(2-aminoethoxymethyl)-4-(2-chlorophenyl)-6-methyl-1,4-dihydropyridine-3,5-dicarboxylate",
+      "casNumber": "88150-42-9",
+      "dosageForm": "口服片剂（2.5 / 5 / 10 mg；苯磺酸氨氯地平 CAS 111470-99-6）",
+      "aliases": [
+        {
+          "alias": "络活喜",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "安内真",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Norvasc",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "苯磺酸氨氯地平",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Amlodipine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "二氢吡啶类钙通道阻滞剂(CCB)",
+        "一线降压药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n氨氯地平是第三代超长效二氢吡啶类 **L 型电压门控钙离子通道（Cav1.2）阻滞剂**，高选择性扩张外周小动脉平滑肌、降低外周血管阻力从而平稳持久降压，同时扩张冠状动脉缓解心绞痛。因起效极缓、无反射性剧烈心动过速，是最常用的慢病一线降压药之一，且与**锂盐、SSRI** 几乎无危险药代冲突（对锂盐患者而言，常比 ACEI/ARB/利尿剂更稳妥）。\n\n## 药代动力学与代谢\n- **缓慢吸收与超长半衰期**：口服生物利用度 **64%–80%**（不受食物影响），吸收平缓（Tmax **6–9 h**，5 mg 单次口服 Cmax ≈ 2.8–3.2 ng/mL）；表观分布容积高达 **~21 L/kg（~1470 L）**，血浆蛋白结合率 ~98%，终末消除半衰期长达 **35–50 h**（稳态需 **7–8 天**，漏服一顿血压波动亦极小）。\n- **代谢**：主要经肝脏 **CYP3A4** 缓慢氧化为无活性吡啶代谢物，重度肝硬化患者清除率下降需从 2.5 mg 起始。",
+        "targets": [
+          {
+            "name": "L-type Voltage-Gated Calcium Channel (Cav1.2)",
+            "type": "Ion Channel",
+            "action": "Vascular-Selective Blocker",
+            "affinity": "Ki = 1–3 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **低血压与过量危机**：常规剂量平稳安全，但**超量吞服可致顽固性严重血管扩张性休克、反射性心动过速（极端高剂量可致心动过缓传导阻滞）及高血糖**，因半衰期极长（>40 h），过量须 ICU 长期升压与高剂量胰岛素-葡萄糖（HIET）抢救。\n- **剂量依赖性下肢水肿**：5 mg → 10 mg 加量时踝部凹陷性水肿发生率显著上升（属前毛细血管扩张机制，非心衰水肿，利尿剂效果不佳，联用 ARB/ACEI 可显著减轻）。\n- **CYP3A4 相互作用**：强效 CYP3A4 抑制剂（克拉霉素、伊曲康唑）或大量西柚汁可升高氨氯地平暴露致低血压；氨氯地平本身轻度抑制 CYP3A4，联用辛伐他汀时辛伐他汀剂量上限为 20 mg/d。"
+      },
+      "effects": {
+        "markdown": "全球最常用的“稳态长效”降压基石，起效温和、24 小时覆盖且漏服容错率高，对大多数精神科药物兼容性良好。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "24 小时平稳降压与抗心绞痛",
+            "description": "持续扩张外周动脉降低收缩压/舒张压，显著减少卒中与心血管事件。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "平稳无感，起始期偶有轻度头胀或面部微热",
+            "description": "血管扩张适应期通常 1–2 周内缓解。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "双侧踝部水肿、面部潮红、轻度心悸、头痛及牙龈增生（少见）",
+            "description": "踝部水肿呈剂量依赖，必要时减量或联用沙坦类药物缓解。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "过量所致顽固性血管麻痹休克与器官低灌注",
+            "description": "与低血压倾向的精神科药（哌唑嗪、喹硫平、氯丙嗪）联用需关注体位性头晕。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.85,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP3A4",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.78
+          }
+        ],
+        "pdRiskTags": [
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "evidenceSourceId": "ev-amlodipine-fda",
+        "notes": "主要经 CYP3A4 清除，强 CYP3A4 诱导剂（卡马西平）可削弱降压疗效；与喹硫平、哌唑嗪、氯氮平等 α1 阻滞药合用需留意直立性低血压叠加；不升高血锂，对锂盐服用者友好。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-amlodipine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Norvasc (amlodipine besylate) tablets. Pfizer / Viatris.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=norvasc+amlodipine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-amlodipine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Meredith PA & Elliott HL, Clinical pharmacokinetics of amlodipine (Clin Pharmacokinet 1992).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1532771/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-amlodipine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（5 mg 参考剂量）",
+          "v1Liters": 1030.0,
+          "clLitersPerHour": 17.8,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.5,
+          "bioavailabilityF": 0.7,
+          "lagTimeHours": 0.25,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 40.0,
+            "tmaxHours": 7.2,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 3.0,
+            "referenceAucInf": 196.6,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-amlodipine-pk",
+          "notes": "5 mg 单次口服 F ≈ 70%，约 7 h 缓慢达峰 ~3.0 ng/mL，终末半衰期 ~40 h；每日 5 mg 连续约 7–8 天达稳态（稳态血药浓度 ~8–12 ng/mL）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-losartan",
+      "displayName": "氯沙坦",
+      "genericName": "losartan",
+      "systematicName": "[2-butyl-5-chloro-3-[[4-[2-(2H-tetrazol-5-yl)phenyl]phenyl]methyl]imidazol-4-yl]methanol",
+      "casNumber": "114798-26-4",
+      "dosageForm": "口服片剂（50 / 100 mg；氯沙坦钾 CAS 124750-99-8）",
+      "aliases": [
+        {
+          "alias": "科素亚",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Cozaar",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "氯沙坦钾",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Losartan",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "血管紧张素II受体拮抗剂(ARB)",
+        "一线降压药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n氯沙坦是首个上市的**血管紧张素 II 1 型受体（AT1R）选择性拮抗剂（ARB/沙坦类）**，阻断血管紧张素 II 的缩血管与促醛固酮分泌效应，兼具降压、保护糖尿病肾病蛋白尿及独特的**温和降尿酸（抑制肾小管 URAT1）**优势，且不引起 ACEI 类常见的干咳。\n\n## 药代动力学与活性代谢物 E-3174\n- **前药样活化特征**：口服生物利用度约 **33%**，母药约 **1–1.5 h** 达峰（50 mg 单次口服母药 Cmax ≈ 250–320 ng/mL），母药半衰期约 **2.0 h**；但约 14% 经肝脏 **CYP2C9（及 CYP3A4）** 氧化转化为药理活性强 **10–40 倍**、消除半衰期长达 **6–9 h** 的羧酸代谢物 **EXP-3174**，承担了全天降压的核心作用（CYP2C9 抑制剂如氟康唑、氟伏沙明可减少 E-3174 生成削弱降压）。",
+        "targets": [
+          {
+            "name": "Angiotensin II Type 1 Receptor (AT1R)",
+            "type": "GPCR",
+            "action": "Competitive / Surmountable (E-3174: Insurmountable) Antagonist",
+            "affinity": "Ki = 20 nM (Losartan) / 1.3 nM (E-3174)"
+          },
+          {
+            "name": "Renal Urate Transporter 1 (URAT1)",
+            "type": "Transporter",
+            "action": "Inhibitor (mild uricosuric)",
+            "affinity": "Secondary beneficial effect"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **妊娠期胎儿毒性黑框警告**：作用于肾素-血管紧张素系统（RAAS）的药物在妊娠中晚期可致羊水过少、胎儿肾衰竭及死亡，**一旦确认妊娠必须立即停药换药**。\n- **精神科锂盐中毒高危相互作用**：ARB 类降低肾小管钠水重吸收代偿性增加近曲小管对锂的重吸收，**与碳酸锂联用可显著升高血锂浓度并诱发锂中毒**，须严密监测血锂或优先选用氨氯地平。\n- **高钾血症与肾功能**：与**螺内酯**、补钾剂或 **NSAIDs（布洛芬）** 联用显著增加高钾血症及急性肾损伤（“三重打击”）风险；双侧肾动脉狭窄患者禁用。"
+      },
+      "effects": {
+        "markdown": "耐受性极佳、无干咳且兼具轻度降尿酸优势的一线沙坦类降压药，但必须规避妊娠、高钾组合及严密防范与碳酸锂联用所致的血锂升高。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "平稳降压、护肾降蛋白尿与轻度降尿酸",
+            "description": "一线治疗高血压、伴蛋白尿的糖尿病肾病及高血压伴高尿酸血症。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "极少主观不适，起始偶有轻度站立头晕",
+            "description": "不引起普利类（ACEI）常见的刺激性干咳。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "轻度头晕、乏力、血钾轻度升高与低血压",
+            "description": "服药初期 1–2 周建议复查血钾与血肌酐。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "高钾血症、急性肾损伤（联用 NSAIDs）、血锂飙升与妊娠致畸",
+            "description": "与碳酸锂、螺内酯、布洛芬同服须高度警惕。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C9",
+            "fm": 0.65,
+            "role": "MAJOR",
+            "isProdrugActivation": true
+          },
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.25,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "evidenceSourceId": "ev-losartan-fda",
+        "notes": "需经 CYP2C9 活化为长效强效代谢物 EXP-3174（CYP2C9 抑制剂如氟伏沙明/氟西汀可能减弱降压）；与碳酸锂联用可升高血锂致中毒；与螺内酯/NSAIDs 合用显著增加高钾血症及急性肾损伤风险。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-losartan-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Cozaar (losartan potassium) tablets. Organon / Merck.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=cozaar+losartan",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-losartan-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Sica DA et al., Clinical pharmacokinetics of losartan (Clin Pharmacokinet 2005).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16029066/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-losartan-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（50 mg 参考剂量，母药动力学；活性代谢物 E-3174 半衰期 6–9 h）",
+          "v1Liters": 38.0,
+          "clLitersPerHour": 13.2,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.2,
+          "bioavailabilityF": 0.33,
+          "lagTimeHours": 0.1,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.0,
+            "tmaxHours": 1.1,
+            "referenceDoseMg": 50.0,
+            "referenceCmax": 300.0,
+            "referenceAucInf": 1250.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-losartan-pk",
+          "notes": "50 mg 口服 F ≈ 33%，母药约 1.1 h 达峰 ~300 ng/mL、半衰期 ~2.0 h；活性羧酸代谢物 EXP-3174 约 3–4 h 达峰且半衰期 6–9 h，维持全天平稳降压。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-atorvastatin",
+      "displayName": "阿托伐他汀",
+      "genericName": "atorvastatin",
+      "systematicName": "(3R,5R)-7-[2-(4-fluorophenyl)-3-phenyl-4-(phenylcarbamoyl)-5-propan-2-ylpyrrol-1-yl]-3,5-dihydroxyheptanoic acid",
+      "casNumber": "134523-00-5",
+      "dosageForm": "口服片剂（10 / 20 / 40 / 80 mg；钙盐 CAS 134523-03-8）",
+      "aliases": [
+        {
+          "alias": "立普妥",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "阿乐",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Lipitor",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "阿托伐他汀钙",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Atorvastatin",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "他汀类降脂药",
+        "HMG-CoA还原酶抑制剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n阿托伐他汀是强效长效合成 **HMG-CoA 还原酶竞争性抑制剂**，通过阻断肝脏胆固醇合成限速步骤并上调肝细胞表面 LDL 受体表达，显著降低低密度脂蛋白胆固醇（LDL-C，降幅 35%–55%）、轻度降低甘油三酯并稳定动脉粥样硬化斑块。在精神科中亦广泛用于管理**奥氮平、氯氮平、喹硫平等非典型抗精神病药所致血脂异常**。\n\n## 药代动力学与代谢\n- **高首过低绝对利用度、长效活性代谢物**：口服吸收迅速（Tmax **1–2 h**），但因肠壁与肝脏首过代谢强，绝对生物利用度仅 **~12%–14%**（20 mg 单次口服母药 Cmax ≈ 9–12 ng/mL）；母药消除半衰期约 **14 h**，且邻/对羟基活性代谢物使 HMG-CoA 还原酶抑制生物半衰期长达 **20–30 h**，故**全天任意固定时间均可服用**（不限于睡前）。\n- **CYP3A4 与 OATP1B1 底物**：主要经 **CYP3A4** 代谢并依赖肝摄取转运体 **OATP1B1** 入肝，血浆蛋白结合率 ≥98%。",
+        "targets": [
+          {
+            "name": "HMG-CoA Reductase (HMGCR)",
+            "type": "Enzyme",
+            "action": "Potent Competitive Inhibitor",
+            "affinity": "Ki = 1.2 nM / IC50 = 8 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **他汀相关性肌病与横纹肌溶解**：最需关注的毒性为剂量/浓度依赖性肌痛、肌无力及肌酸激酶（CK）显著升高（罕见致死性横纹肌溶解）；强效 **CYP3A4 抑制剂（克拉霉素、伊曲康唑、利托那韦）或大量西柚汁（>1.2 L/日）** 可令血药浓度暴涨诱发肌病。\n- **肝酶与血糖**：约 1%–2% 出现无症状转氨酶轻度升高（ALT/AST > 3×ULN 须减停），活动性肝病禁用；可轻度升高 HbA1c，但心血管获益远大于新发糖尿病风险。\n- **酶诱导剂削弱降脂**：**卡马西平**等强 CYP3A4 诱导剂可显著降低阿托伐他汀暴露，联用时需复查血脂或换用不经 CYP3A4 代谢的瑞舒伐他汀/匹伐他汀。"
+      },
+      "effects": {
+        "markdown": "全天任意时间可服用的强效长效降脂基石，对精神科抗精神病药相关的血脂飙升尤为常用，须留意西柚汁/CYP3A4 药物相互作用及肌肉酸痛预警。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效降低 LDL-C 与稳定动脉斑块",
+            "description": "显著降低冠心病与缺血性卒中风险，常用于高胆固醇血症及抗精神病药所致代谢性血脂异常。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "通常无中枢体感，少数服药者留意不明原因肌肉酸沉",
+            "description": "大多数人群耐受性极佳。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "肌痛/关节痛、轻度转氨酶升高、消化不良及轻度血糖上升",
+            "description": "若出现持续全身肌肉酸痛、无力或茶色尿须立即查肌酸激酶（CK）。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "横纹肌溶解伴急性肾衰竭（罕见）及药物性肝损伤",
+            "description": "避免与强 CYP3A4 抑制剂或大量西柚汁同服；妊娠期通常停用。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.75,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "P-gp",
+            "fm": 0.15,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-atorvastatin-fda",
+        "notes": "主要经 CYP3A4 与 OATP1B1 清除：强 CYP3A4 抑制剂及大量西柚汁显著增加肌病/横纹肌溶解风险；强 CYP3A4 诱导剂（卡马西平）大幅降低降脂疗效。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-atorvastatin-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Lipitor (atorvastatin calcium) tablets. Pfizer / Viatris.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lipitor+atorvastatin",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-atorvastatin-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Lennernäs H, Clinical pharmacokinetics of atorvastatin (Clin Pharmacokinet 2003).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14531725/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-atorvastatin-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（20 mg 参考剂量，按母药动力学）",
+          "v1Liters": 265.0,
+          "clLitersPerHour": 13.1,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.4,
+          "bioavailabilityF": 0.14,
+          "lagTimeHours": 0.15,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 14.0,
+            "tmaxHours": 1.6,
+            "referenceDoseMg": 20.0,
+            "referenceCmax": 9.8,
+            "referenceAucInf": 214.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 45.0,
+            "v1CvPercent": 38.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-atorvastatin-pk",
+          "notes": "20 mg 口服 F ≈ 14%，约 1.6 h 达峰 ~9.8 ng/mL，母药半衰期 ~14 h（含羟基活性代谢物总降脂抑制半衰期达 20–30 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-levofloxacin",
+      "displayName": "左氧氟沙星",
+      "genericName": "levofloxacin",
+      "systematicName": "(2S)-7-fluoro-2-methyl-6-(4-methylpiperazin-1-yl)-10-oxo-4-oxa-1-azatricyclo[7.3.1.05,13]trideca-5(13),6,8,11-tetraene-11-carboxylic acid",
+      "casNumber": "100986-85-4",
+      "dosageForm": "口服片剂（250 / 500 / 750 mg）/ 静脉滴注液 / 滴眼液",
+      "aliases": [
+        {
+          "alias": "可乐必妥",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Cravit",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Levaquin",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "左旋氧氟沙星",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Levofloxacin",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "LVFX",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "常用药",
+        "氟喹诺酮类抗菌药",
+        "广谱抗生素"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n左氧氟沙星是氧氟沙星的活性左旋异构体（第三代呼吸氟喹诺酮），通过抑制细菌 **DNA 旋转酶（拓扑异构酶 II）** 与 **拓扑异构酶 IV** 阻断细菌 DNA 复制，具有强效广谱杀菌活性（覆盖肺炎链球菌、革兰阴性菌及非典型病原体），用于社区获得性肺炎、复杂尿路感染及细菌性前列腺炎。\n\n## 药代动力学与中枢 GABAA 拮抗机制\n- **近 100% 口服生物利用度**：口服吸收极其完全（**F ≈ 99%**，口服与静脉生物等效！），**1–2 h** 达峰（500 mg 口服 Cmax ≈ 5.2–5.7 mg/L），半衰期 **6–8 h**，每日仅需一次给药；约 87% 以原型经肾脏排泄（CrCl < 50 mL/min 须减量）。\n- **金属离子螯合**：铝/镁抗酸剂、钙剂、铁剂、锌剂及硫糖铝会与左氧氟沙星强力螯合致吸收暴跌，须**至少错开 2 小时**服用。\n- **精神科必知神经毒性**：氟喹诺酮类具有中枢 **GABAA 受体拮抗活性**（联用 NSAIDs 时尤强！），可诱发严重**失眠、急性焦虑/惊恐、抑郁恶化、谵妄、幻觉及降低癫痫阈值**！",
+        "targets": [
+          {
+            "name": "Bacterial DNA Gyrase & Topoisomerase IV",
+            "type": "Enzyme",
+            "action": "Bactericidal Inhibitor",
+            "affinity": "MIC90 = 0.03–1.0 mg/L"
+          },
+          {
+            "name": "CNS GABAA Receptor (Off-target)",
+            "type": "Ion Channel",
+            "action": "Antagonist (neurotoxicity mechanism)",
+            "affinity": "Low-affinity off-target, enhanced by NSAIDs"
+          },
+          {
+            "name": "hERG Cardiac K+ Channel (Off-target)",
+            "type": "Ion Channel",
+            "action": "Weak-to-Moderate Blocker",
+            "affinity": "QTc prolongation risk"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（FDA 多重严重黑框警告！）\n- **致残性多系统不良反应黑框警告**：包括**肌腱炎与跟腱断裂**（尤其 >60 岁或联用**泼尼松/地塞米松等糖皮质激素**者风险暴增）、不可逆**周围神经病变**（麻木针刺烧灼感）以及**中枢神经精神毒副作用**（剧烈失眠、急性焦虑、激越、偏执妄想、幻觉、自杀意念、癫痫发作）——对单纯轻症急性支气管炎或非复杂尿路感染，**仅在无更安全替代抗菌药时方可使用**。\n- **QTc 延长叠加风险**：与**艾司西酞普兰、喹硫平、氟哌啶醇、齐拉西酮、氨磺必利、美沙酮**等延长 QTc 的精神科药联用显著升高尖端扭转型室速（TdP）风险！\n- **血糖剧烈波动与未成年禁忌**：可致严重低血糖（甚至昏迷）或高血糖；18 岁以下儿童青少年及孕妇原则禁用（软骨发育毒性）；重症肌无力绝对禁用。"
+      },
+      "effects": {
+        "markdown": "口服生物利用度近 100% 的强效广谱抗生素，但因 FDA 黑框警示的肌腱断裂、中枢 GABAA 拮抗精神不良反应及 QTc 延长，在精神科合并用药时需高度警惕。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效广谱抗菌（肺炎、复杂尿感、前列腺炎）",
+            "description": "组织穿透力强、每日一次给药便捷，对多种社区及院内致病菌具强杀菌力。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "部分人群出现失眠、莫名焦虑烦躁、多梦或轻度头晕",
+            "description": "由脱靶中枢 GABAA 拮抗介导，焦虑/失眠患者服用期间尤为敏感。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "恶心腹泻、头痛失眠、光敏皮疹及跟腱酸胀感",
+            "description": "服药期间如出现脚后跟或任何肌腱疼痛肿胀、手脚发麻或突发严重焦虑幻觉须立即停药就医。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "跟腱断裂、周围神经病变、急性精神病/癫痫发作、QTc 延长及主动脉瘤风险",
+            "description": "严禁轻易与激素（泼尼松/地塞米松）、NSAIDs 或 QTc 延长抗精神病药随意叠加。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "SEIZURE_THRESHOLD_LOWERING"
+        ],
+        "evidenceSourceId": "ev-levofloxacin-fda",
+        "notes": "原型经肾排泄，无显著 CYP 酶抑制（比环丙沙星对 CYP1A2 安全得多）；但具明确 QTc 延长风险与中枢 GABAA 拮抗（降癫痫阈值、诱发急性焦虑/精神病）；联用糖皮质激素大幅升高肌腱断裂风险，联用 NSAIDs 升高癫痫风险。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-levofloxacin-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Levaquin (levofloxacin) tablets and injection (Boxed Warning Updates).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=levofloxacin+tablets",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-levofloxacin-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Fish DN & Chow AT, The clinical pharmacokinetics of levofloxacin (Clin Pharmacokinet 1997).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9068926/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-levofloxacin-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（500 mg 参考剂量，生物利用度 ~99%）",
+          "v1Liters": 79.0,
+          "clLitersPerHour": 7.8,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.0,
+          "bioavailabilityF": 0.99,
+          "lagTimeHours": 0.1,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 7.0,
+            "tmaxHours": 1.6,
+            "referenceDoseMg": 500.0,
+            "referenceCmax": 5.4,
+            "referenceAucInf": 63.5,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 20.0,
+            "v1CvPercent": 16.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-levofloxacin-pk",
+          "notes": "500 mg 口服 F ≈ 99%，约 1.6 h 达峰 ~5.4 mg/L，肾功能正常者半衰期 ~7.0 h（与静脉 500 mg 暴露高度一致）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-cetirizine",
+      "displayName": "西替利嗪",
+      "genericName": "cetirizine",
+      "systematicName": "2-[2-[4-[(4-chlorophenyl)-phenylmethyl]piperazin-1-yl]ethoxy]acetic acid",
+      "casNumber": "83881-51-0",
+      "dosageForm": "口服片剂 / 滴剂 / 咀嚼片（10 mg；盐酸西替利嗪 CAS 83881-52-1）",
+      "aliases": [
+        {
+          "alias": "仙特明",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Zyrtec",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸西替利嗪",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Cetirizine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第二代H1抗组胺药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n西替利嗪是羟嗪（Hydroxyzine）的羧酸活性代谢物，属于强效、速效**第二代外周选择性组胺 H1 受体反向激动剂**。因其两性离子极性结构且为血脑屏障 **P-gp** 外排底物，入脑比例远低于第一代抗组胺药（但仍略高于非索非那定/氯雷他定，约 10%–14% 人群可有轻度嗜睡）；几乎无抗胆碱（M 受体）与心脏 hERG 阻滞作用。\n\n## 药代动力学与代谢\n- **1 小时极速起效、极少经肝代谢**：口服吸收迅速，生物利用度 **≥70%**，空腹约 **1.0 h** 达峰（10 mg 单次口服 Cmax ≈ 280–310 ng/mL），消除半衰期约 **8.3 h**，抗过敏作用持续 **24 h**。\n- **原型经肾排泄**：约 70% 以原型经肾脏排泄，**几乎不经 CYP450 代谢**，药物代谢相互作用极少；中重度肾功能不全需减量至 5 mg/d。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Selective Inverse Agonist",
+            "affinity": "Ki = 6.0 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **轻度嗜睡与镇静叠加**：在二代抗组胺药中嗜睡率略高于非索非那定与氯雷他定（约 10%–14%），**与酒精、苯二氮䓬、米氮平、喹硫平等中枢抑制剂联用时嗜睡更明显**，易犯困者建议晚间服用。\n- **长期每日用药后停药反跳性瘙痒（FDA 2025 警示）**：连续数月/数年每日服用西替利嗪或左西替利嗪后骤停，极少数患者在停药 1–3 天内可能出现剧烈全身无皮疹瘙痒（Pruritus after discontinuation），必要时需逐步减量过渡。\n- **安全窗宽**：无 QTc 延长风险，肾功能不全减量即可。"
+      },
+      "effects": {
+        "markdown": "起效极快（~1 h）、止痒抗荨麻疹效力强劲的一线二代抗过敏药，几乎无 CYP 相互作用，但少数人略犯困且长期连用骤停偶见反跳瘙痒。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效缓解过敏性鼻炎与急慢性荨麻疹",
+            "description": "迅速减轻打喷嚏、流涕、眼痒、风团与剧烈皮肤瘙痒，每日一次覆盖 24 小时。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "部分使用者感轻度困倦或头沉",
+            "description": "比扑尔敏/苯海拉明清爽得多，但若白天易困可改至睡前服或换非索非那定。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "轻度嗜睡、疲倦、口干与轻度头痛",
+            "description": "总体耐受性良好，无显著抗胆碱便秘或尿潴留。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "中枢抑制叠加与长期用药骤停后反跳性剧痒（罕见）",
+            "description": "与酒精或镇静精神科药联用时注意驾车警觉度。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "P-gp",
+            "fm": 0.35,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "evidenceSourceId": "ev-cetirizine-fda",
+        "notes": "原型经肾排泄，无 CYP450 代谢冲突；但有一定中枢 H1 占据率，与镇静类精神科药或酒精合用可轻度叠加嗜睡。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-cetirizine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Drug Facts & Prescribing Information: Zyrtec (cetirizine HCl) & FDA Drug Safety Communication on Pruritus After Stopping Cetirizine/Levocetirizine (2025).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=zyrtec+cetirizine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-cetirizine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Chen C, Physicochemical, pharmacological and pharmacokinetic properties of the zwitterionic antihistamines cetirizine and levocetirizine (Curr Med Chem 2008).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18781943/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-cetirizine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（10 mg 参考剂量）",
+          "v1Liters": 21.5,
+          "clLitersPerHour": 1.8,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 3.0,
+          "bioavailabilityF": 0.7,
+          "lagTimeHours": 0.1,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 8.3,
+            "tmaxHours": 1.2,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 290.0,
+            "referenceAucInf": 3889.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 22.0,
+            "v1CvPercent": 18.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-cetirizine-pk",
+          "notes": "10 mg 口服 F ≈ 70%，约 1.1–1.2 h 迅速达峰 ~290 ng/mL，半衰期 ~8.3 h；主要原型经肾排泄。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-levocetirizine",
+      "displayName": "左西替利嗪",
+      "genericName": "levocetirizine",
+      "systematicName": "2-[2-[4-[(R)-(4-chlorophenyl)-phenylmethyl]piperazin-1-yl]ethoxy]acetic acid",
+      "casNumber": "130018-77-8",
+      "dosageForm": "口服片剂 / 口服液（5 mg；盐酸左西替利嗪 CAS 130018-87-0）",
+      "aliases": [
+        {
+          "alias": "迪皿",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "优泽",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Xyzal",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸左西替利嗪",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Levocetirizine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第二代H1抗组胺药",
+        "手性纯抗组胺药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n左西替利嗪是消旋西替利嗪的活性 **R-对映异构体**，对人组胺 **H1 受体**的亲和力是 S-异构体的约 **30 倍**（Ki ≈ 3 nM），且从 H1 受体解离速度更慢。因此仅需西替利嗪一半剂量（**5 mg**）即可达到同等甚至更持久的 24 小时抗过敏与抗荨麻疹效力。\n\n## 药代动力学与代谢\n- **高吸收、极小分布容积与极少代谢**：口服吸收迅速且近乎完全（生物利用度 **≥85%–95%**），**0.9 h** 达峰（5 mg 单次口服 Cmax ≈ 250–270 ng/mL）；因两性离子及高蛋白结合（~91%），分布容积仅 **~0.25–0.30 L/kg（~18 L）**，极少穿透血脑屏障；消除半衰期约 **8.0 h**，约 85% 以原型经肾脏排泄，无显著 CYP450 相互作用。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Potent Selective Inverse Agonist",
+            "affinity": "Ki = 3.2 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **轻度镇静与晚间服药建议**：尽管剂量减半，仍有约 5%–8% 使用者感轻度困倦，官方说明书建议**晚间服用**，并避免与酒精或强镇静药物叠加驾车。\n- **肾功能不全禁忌/减量**：终末期肾病（CrCl < 10 mL/min）及透析患者禁用；中度肾功能不全减为隔日一次。\n- **停药反跳性瘙痒警示（FDA 2025）**：与西替利嗪相同，长期每日服用数月以上后骤停偶可触发一过性剧烈全身瘙痒，必要时缓慢减停。"
+      },
+      "effects": {
+        "markdown": "西替利嗪的纯活性右旋/R-对映体升级版，5 mg 即可实现极速、持久的强效抗过敏止痒，无 CYP 相互作用。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "高效缓解常年性/季节性鼻炎与慢性自发性荨麻疹",
+            "description": "5 mg 等效 10 mg 消旋西替利嗪，1 小时内快速止痒消风团。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "多数人群神志清晰，少数晚间服药略助眠",
+            "description": "镇静感通常轻于西替利嗪但略高于非索非那定。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "轻度嗜睡、口干、乏力与鼻咽干",
+            "description": "建议睡前服用以兼顾夜间鼻塞控制与白天清醒。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "肾衰蓄积嗜睡与长期用药骤停后反跳瘙痒（罕见）",
+            "description": "无心脏 QTc 延长风险，治疗窗宽。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "P-gp",
+            "fm": 0.35,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "evidenceSourceId": "ev-levocetirizine-fda",
+        "notes": "几乎不经 CYP450 代谢，与精神科抗抑郁/抗精神病药无酶系冲突；与镇静剂/酒精合用可能轻度增加嗜睡。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-levocetirizine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Xyzal (levocetirizine dihydrochloride) tablets and oral solution. UCB / Sanofi.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=xyzal+levocetirizine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-levocetirizine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Baltes E et al., Absorption and disposition of levocetirizine, the eutomer of cetirizine, administered alone or as cetirizine to healthy volunteers (Fundam Clin Pharmacol 2001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11564134/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-levocetirizine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（5 mg 参考剂量）",
+          "v1Liters": 16.5,
+          "clLitersPerHour": 1.43,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 3.5,
+          "bioavailabilityF": 0.92,
+          "lagTimeHours": 0.1,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 8.0,
+            "tmaxHours": 1.1,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 252.0,
+            "referenceAucInf": 3217.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 20.0,
+            "v1CvPercent": 16.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-levocetirizine-pk",
+          "notes": "5 mg 口服吸收近完全（F ≈ 92%），约 1.0 h 达峰 ~252 ng/mL，半衰期 ~8.0 h；因分布容积小（~16.5 L），血药峰浓度与 10 mg 消旋西替利嗪接近。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-loratadine",
+      "displayName": "氯雷他定",
+      "genericName": "loratadine",
+      "systematicName": "ethyl 4-(8-chloro-5,6-dihydro-11H-benzo[5,6]cyclohepta[1,2-b]pyridin-11-ylidene)piperidine-1-carboxylate",
+      "casNumber": "79794-75-5",
+      "dosageForm": "口服片剂 / 口腔崩解片 / 糖浆（10 mg）",
+      "aliases": [
+        {
+          "alias": "开瑞坦",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "息斯敏（现代氯雷他定版）",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Claritin",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Loratadine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第二代H1抗组胺药",
+        "无嗜睡抗过敏药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n氯雷他定是全球最经典的**无镇静型第二代外周选择性 H1 受体反向激动剂**。口服吸收后经肝脏强首过代谢迅速转化为效力强 **4 倍**、半衰期长达 **27 小时** 的活性代谢物**地氯雷他定（Desloratadine）**，从而实现“白昼几乎零嗜睡 + 全天 24 小时平稳抗过敏”。\n\n## 药代动力学与代谢\n- **快速首过活化**：口服吸收迅速，母药约 **1.2–1.5 h** 达峰（10 mg 单次口服母药 Cmax 仅约 **4–8 ng/mL**，母药半衰期约 **8.4 h**），而活性代谢物地氯雷他定约 2.5–3 h 达峰且半衰期长达 **27–28 h**。\n- **双酶代谢韧性**：主要经肝脏 **CYP3A4** 与 **CYP2D6** 双通路代谢为地氯雷他定，单一条通路被抑制时另一通路可部分代偿，且无阿司咪唑/特非那定式心脏 hERG 致心律失常风险。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Selective Peripheral Inverse Agonist (mainly via Desloratadine)",
+            "affinity": "Ki = 138 nM (parent) / 0.9 nM (Desloratadine)"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **极高安全冗余度**：在推荐剂量 10 mg/d 下镇静率与安慰剂相当，无心脏 QTc 延长或显著抗胆碱负担，适合日间驾车、高空作业及需保持清醒的学习工作人群。\n- **肝功能不全调整**：因依赖肝脏首过与代谢清除，严重肝功能损害者建议改为 10 mg 隔日一次。\n- **超剂量反应**：超量 4–10 倍（40–180 mg）方出现嗜睡、心动过速与头痛。"
+      },
+      "effects": {
+        "markdown": "白天完全不犯困的国民级二代抗过敏药，安全性极高，适合轻中度过敏性鼻炎与皮疹，但急性剧烈荨麻疹的即刻止痒速度略逊于西替利嗪。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "无嗜睡 24 小时缓解过敏性鼻炎与轻中度荨麻疹",
+            "description": "有效减轻喷嚏、流涕、眼痒与皮肤风团，不影响日间认知与驾驶。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "几乎无中枢嗜睡或脑雾感",
+            "description": "适合对西替利嗪仍觉犯困的敏感人群。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "偶见轻度头痛、口干或极少数人轻微乏力",
+            "description": "不良反应发生率接近安慰剂。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "极高剂量过量所致嗜睡与窦性心动过速",
+            "description": "常规剂量下心脏与中枢安全性极高。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.55,
+            "role": "MAJOR",
+            "isProdrugActivation": true
+          },
+          {
+            "enzyme": "CYP2D6",
+            "fm": 0.35,
+            "role": "MINOR",
+            "isProdrugActivation": true
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-loratadine-fda",
+        "notes": "经 CYP3A4 与 CYP2D6 双通路转化为强效活性代谢物地氯雷他定；酮康唑或氟西汀等抑制剂虽可升高母药氯雷他定血药浓度，但临床上几乎不引起 QTc 延长或明显毒性。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-loratadine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Drug Facts & Prescribing Information: Claritin (loratadine) 10 mg tablets. Bayer.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=claritin+loratadine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-loratadine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Hilbert J et al., Pharmacokinetics and dose proportionality of loratadine (J Clin Pharmacol 1987).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3667971/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-loratadine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（10 mg 参考剂量，母药动力学；活性代谢物地氯雷他定 t1/2 ≈ 27 h）",
+          "v1Liters": 1150.0,
+          "clLitersPerHour": 95.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.4,
+          "bioavailabilityF": 0.15,
+          "lagTimeHours": 0.15,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 8.4,
+            "tmaxHours": 1.6,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 7.5,
+            "referenceAucInf": 105.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 50.0,
+            "v1CvPercent": 45.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-loratadine-pk",
+          "notes": "按表观口服分布容积 V/F = 1150 L、CL/F = 95 L/h 刻画母药氯雷他定（10 mg 约 1.5 h 达峰 ~7.5 ng/mL，t1/2 ~8.4 h）；全天抗过敏效力主要由长效活性代谢物地氯雷他定接力。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-desloratadine",
+      "displayName": "地氯雷他定",
+      "genericName": "desloratadine",
+      "systematicName": "8-chloro-11-(piperidin-4-ylidene)-5,6-dihydrobenzo[5,6]cyclohepta[1,2-b]pyridine",
+      "casNumber": "100643-71-8",
+      "dosageForm": "口服片剂 / 分散片 / 干混悬剂（5 mg）",
+      "aliases": [
+        {
+          "alias": "恩理思",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "芙必叮",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "地恒赛",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Clarinex",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Aerius",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Desloratadine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第二代/第三代H1抗组胺药",
+        "无嗜睡长效抗过敏药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n地氯雷他定是氯雷他定的直接主要活性代谢物，对外周组胺 **H1 受体** 具有极高亲和力（Ki ≈ 0.9 nM）与超慢解离动力学，兼具抑制肥大细胞/嗜碱性粒细胞释放炎症细胞因子（IL-4、IL-6、IL-8）的抗炎效应，且对过敏性鼻炎伴发的**鼻塞**改善略优于常规抗组胺药。\n\n## 药代动力学与代谢\n- **超长半衰期与平稳全天候**：口服不受食物影响，约 **3.0 h** 达峰（5 mg 单次口服 Cmax ≈ 3.6–4.0 ng/mL），消除半衰期长达 **27 小时**，每日仅 5 mg 即可实现极平稳的 24 小时持续受体覆盖。\n- **代谢**：经 **CYP2C8** 与 **UGT2B10** 羟化结合生成 3-羟基地氯雷他定排出，约 6% 人群为慢代谢表型（暴露升高约 6 倍，但耐受性仍良好）。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "High-Affinity Slow-Dissociating Inverse Agonist",
+            "affinity": "Ki = 0.87 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **极低镇静与无心脏毒性**：几乎不穿透血脑屏障，不增强酒精对精神运动功能的损害，无 QTc 延长风险。\n- **肝肾不全调整**：严重肝肾功能不全者建议改为 5 mg 隔日一次。"
+      },
+      "effects": {
+        "markdown": "氯雷他定的直接长效活性体，半衰期长达 27 小时、5 mg 每日一次不嗜睡、几乎无食物与常见精神科药物相互作用。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "超长效无嗜睡抗过敏与轻度抗鼻炎炎症",
+            "description": "持续 24 小时控制打喷嚏、流涕、眼痒及慢性特发性荨麻疹风团。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "白天高度清醒，无明显中枢疲劳",
+            "description": "适合长期慢性过敏性鼻炎/荨麻疹维持治疗。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "偶见轻度口干、咽炎、头痛或轻微疲倦",
+            "description": "发生率与安慰剂高度接近。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "过量反应轻微（偶见心动过速或轻度困倦）",
+            "description": "45 mg（9 倍剂量）临床试验亦未见严重心脏毒性。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C8",
+            "fm": 0.45,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "UGT2B10",
+            "fm": 0.45,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-desloratadine-fda",
+        "notes": "不依赖 CYP3A4/2D6 活化，几乎不抑制常见 CYP 酶，与绝大多数抗抑郁药、抗焦虑药及心境稳定剂兼容良好。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-desloratadine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Clarinex (desloratadine) 5 mg tablets. Organon / Merck.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clarinex+desloratadine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-desloratadine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Gupta S et al., Pharmacokinetics and safety of desloratadine in healthy adults (Clin Pharmacokinet 2002).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12169041/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-desloratadine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂 / 分散片（5 mg 参考剂量）",
+          "v1Liters": 1220.0,
+          "clLitersPerHour": 31.3,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.35,
+          "bioavailabilityF": 0.7,
+          "lagTimeHours": 0.2,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 27.0,
+            "tmaxHours": 3.0,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 3.8,
+            "referenceAucInf": 159.7,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 32.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-desloratadine-pk",
+          "notes": "按表观口服 V/F = 1220 L、CL/F = 31.3 L/h 建模：5 mg 口服约 3.0 h 达峰 ~3.8 ng/mL，终末半衰期 ~27 h，连续 5–6 天达稳态。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-fexofenadine",
+      "displayName": "非索非那定",
+      "genericName": "fexofenadine",
+      "systematicName": "2-[4-[1-hydroxy-4-[4-[hydroxy(diphenyl)methyl]piperidin-1-yl]butyl]phenyl]-2-methylpropanoic acid",
+      "casNumber": "83799-24-0",
+      "dosageForm": "口服片剂（60 / 120 / 180 mg；盐酸盐 CAS 153439-40-8）",
+      "aliases": [
+        {
+          "alias": "艾来",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Allegra",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Telfast",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸非索非那定",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Fexofenadine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第二代/第三代H1抗组胺药",
+        "零嗜睡抗过敏药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n非索非那定是特非那定的羧酸活性代谢物，属于**真正“零嗜睡”标杆的第三代外周选择性 H1 受体反向激动剂**——因其是强效血脑屏障 **P-gp（外排泵）底物**，中枢 H1 受体占据率接近 **0%**（甚至获欧美航空医学监管认可允许飞行员日间服用），同时彻底去除了母药特非那定的 hERG 心脏毒性。\n\n## 药代动力学与“果汁大坑”\n- **几乎不经肝代谢**：仅约 5% 经代谢，**80% 经胆汁/粪便、11% 经尿液以原型排泄**，口服生物利用度约 **33%**，约 **2.0–2.6 h** 达峰（120 mg 单次口服 Cmax ≈ 230–280 ng/mL），半衰期约 **14.4 h**。\n- **著名 OATP 转运体食物相互作用（千万别用果汁送服！）**：非索非那定依赖肠道摄取转运体 **OATP1A2** 吸收，**西柚汁、橙汁、苹果汁** 强力抑制 OATP1A2，会使非索非那定生物利用度与血药浓度**暴跌 40%–70%** 致疗效大打折扣！含铝/镁抗酸剂同样大幅降低吸收；必须用**白开水**送服。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Strictly Peripheral Inverse Agonist",
+            "affinity": "Ki = 10–30 nM (0% CNS occupancy)"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **顶级中枢与心脏安全性**：即便超常规剂量亦不引起嗜睡、认知迟钝或 QTc 延长，是最适合对任何镇静效应极度敏感人群（或已服用多种镇静精神科药不想再叠加困倦者）的抗过敏首选。\n- **服药避坑**：严禁与西柚汁、橙汁、苹果汁或铝镁胃药同服（至少间隔 2 小时）；P-gp 强抑制剂（酮康唑、红霉素）可使血药浓度升高 2–3 倍，但通常无心脏安全性隐患。"
+      },
+      "effects": {
+        "markdown": "脑内 H1 占据率近乎为零的“飞行员级”清醒抗过敏药，不经 CYP 代谢、不加重精神科镇静负担，只需记住**用清水送服、避开果汁**。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "全天候零嗜睡缓解过敏性鼻炎与慢性荨麻疹",
+            "description": "120–180 mg 每日一次（或 60 mg 每日两次）有效止痒通气且完全不犯困。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "完全清醒、无困倦与认知影响",
+            "description": "对日间警觉度与反应速度无任何负面影响。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "偶见轻度头痛、胃部不适或背痛",
+            "description": "嗜睡率与安慰剂完全一致。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "极宽安全边界（果汁/抗酸剂同服仅致失效而非中毒）",
+            "description": "无已知严重器官毒性或心律失常风险。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "P-gp",
+            "fm": 0.7,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-fexofenadine-fda",
+        "notes": "不经 CYP450 代谢，经典 P-gp 与 OATP1A2 转运体探针底物：西柚汁/橙汁/苹果汁抑制 OATP1A2 使其吸收暴跌 40%–70%；P-gp 强抑制剂升高其血药浓度但极少诱发毒性。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-fexofenadine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Allegra (fexofenadine HCl) tablets. Sanofi.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=allegra+fexofenadine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-fexofenadine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Simpson K & Jarvis B, Fexofenadine: a review of its use in the management of seasonal allergic rhinitis and chronic idiopathic urticaria (Drugs 2000); Dresser GK et al., Fruit juices inhibit OATP-mediated fexofenadine uptake (Clin Pharmacol Ther 2002).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11823753/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-fexofenadine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（120 mg 清水空腹送服参考剂量）",
+          "v1Liters": 160.0,
+          "clLitersPerHour": 7.7,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.35,
+          "bioavailabilityF": 0.33,
+          "lagTimeHours": 0.2,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 14.4,
+            "tmaxHours": 2.7,
+            "referenceDoseMg": 120.0,
+            "referenceCmax": 220.0,
+            "referenceAucInf": 5143.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-fexofenadine-pk",
+          "notes": "120 mg 清水送服 F ≈ 33%，约 2.5–2.7 h 达峰 ~220 ng/mL，消除半衰期 ~14.4 h；若以西柚/橙/苹果汁送服，生物利用度将骤降 40%–70%。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-chlorpheniramine",
+      "displayName": "氯苯那敏（扑尔敏）",
+      "genericName": "chlorpheniramine",
+      "systematicName": "3-(4-chlorophenyl)-N,N-dimethyl-3-pyridin-2-ylpropan-1-amine",
+      "casNumber": "132-22-9",
+      "dosageForm": "口服片剂（4 mg；马来酸氯苯那敏 CAS 113-92-8；高频藏匿于多种复方感冒药）",
+      "aliases": [
+        {
+          "alias": "扑尔敏",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "马来酸氯苯那敏",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Chlor-Trimeton",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Piriton",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "999感冒灵 / 维C银翘片（抗过敏组分）",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Chlorpheniramine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "CPM",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "第一代H1抗组胺药",
+        "强镇静/抗胆碱抗过敏药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n氯苯那敏（**扑尔敏**）是经典**第一代烷胺类 H1 受体拮抗剂**，脂溶性高、轻易穿透血脑屏障，兼具中枢 **H1 阻滞（显著嗜睡）** 与 **M 毒蕈碱受体拮抗（口干、便秘、视物模糊）** 作用，在各类中成药/西药复方感冒药（999 感冒灵、感康、速效伤风胶囊、维 C 银翘片）中极高频出现。\n\n## 精神科鲜为人知的“冷门硬核机制”：强效 SERT 抑制！\n- **现代 SSRI 的化学鼻祖**：氯苯那敏其实是最早启发现代 SSRI（如氟西汀、西酞普兰）研发的先导骨架——其自身对 **5-羟色胺转运体（SERT）** 具有相当可观的抑制亲和力（**Ki ≈ 15–30 nM**）！因此在高剂量或与 **MAOI / SSRI / SNRI / 曲马多** 联用时，具有真实的 **5-羟色胺综合征叠加风险**！\n- **药代动力学与长半衰期**：口服首过代谢显著（F ≈ 25%–50%，均值 ~35%），**2–4 h** 达峰（4 mg 口服 Cmax ≈ 10–12 ng/mL），经肝脏 **CYP2D6** 代谢，**终末半衰期长达 18–24 h**（远长于多数人以为的 4–6 小时，极易导致次日宿醉困倦与老年人抗胆碱蓄积！）。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor (HRH1)",
+            "type": "GPCR",
+            "action": "Potent Antagonist / Inverse Agonist",
+            "affinity": "Ki = 2.0–4.0 nM"
+          },
+          {
+            "name": "SERT (SLC6A4)",
+            "type": "Transporter",
+            "action": "Inhibitor (SSRI lead scaffold)",
+            "affinity": "Ki = 15–30 nM"
+          },
+          {
+            "name": "Muscarinic ACh Receptors (M1–M3)",
+            "type": "GPCR",
+            "action": "Antagonist",
+            "affinity": "Anticholinergic drying & cognitive burden"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（老年人 Beers 标准慎用 / 精神科三重叠加警告）\n- **三重叠加风险**：\n  1. **中枢镇静叠加**：与苯二氮䓬、助眠药、喹硫平、米氮平或酒精合用显著损伤驾车与次日认知；\n  2. **抗胆碱负荷叠加**：与氯氮平、奥氮平、三环类抗抑郁药、苯海索联用可诱发严重便秘/肠梗阻、尿潴留、青光眼急性发作及老年谵妄；\n  3. **5-羟色胺毒性**：因其 SERT 抑制活性，**禁与 MAOI 合用**，高剂量或联合多种升 5-HT 药亦偶见 5-羟色胺综合征报道。\n- **长半衰期宿醉**：实际半衰期约 20 小时，感冒期间反复服用复方感冒药易致次日严重昏沉，日常过敏强烈建议优先换用第二/三代抗过敏药。"
+      },
+      "effects": {
+        "markdown": "廉价强效但“全身穿脑”的第一代老牌抗过敏药，常潜伏于各类感冒药中；半衰期长达约 20 小时，且兼具嗜睡、抗胆碱及隐匿 SERT 抑制三重精神科相互作用。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "迅速止流涕、止痒与抗急性过敏",
+            "description": "因附加抗胆碱作用，对感冒清水鼻涕与急性皮肤瘙痒收敛效果明显。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "明显昏沉嗜睡、脑雾、口鼻发干与次日宿醉感",
+            "description": "因半衰期约 20 h，晚服次日早晨仍常感反应迟钝。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、口干、便秘、视物模糊、排尿困难与注意力下降",
+            "description": "闭角型青光眼、前列腺增生及老年人群慎用。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "抗胆碱谵妄、与 MAOI/SSRI 叠加 5-羟色胺毒性、癫痫阈值下降与过量心律失常",
+            "description": "服用精神科药期间买感冒药务必排查成分表中的“马来酸氯苯那敏”。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "fm": 0.65,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.2,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.78
+          }
+        ],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "ANTICHOLINERGIC",
+          "SEROTONERGIC"
+        ],
+        "evidenceSourceId": "ev-cpm-fda",
+        "notes": "兼具中枢镇静、抗胆碱及 SERT 抑制（Ki ~15–30 nM）三重药效叠加风险；主要经 CYP2D6 清除，氟西汀/帕罗西汀/安非他酮可升高其暴露并加重镇静与升 5-HT 风险。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-cpm-fda",
+          "section": "GENERAL",
+          "citation": "FDA OTC Antihistamine Monograph: Chlorpheniramine Maleate; AGS Beers Criteria for Potentially Inappropriate Medication Use in Older Adults.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=chlorpheniramine+maleate",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-cpm-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Yasuda SU et al., Chlorpheniramine plasma concentration and histamine H1-receptor occupancy (Clin Pharmacol Ther 1995); Hellbom E, Chlorpheniramine, selective serotonin-reuptake inhibitors (SSRIs) and over-the-counter (OTC) treatment (Med Hypotheses 2006).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16300906/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-chlorpheniramine-oral",
+          "route": "ORAL",
+          "formulation": "口服片剂（4 mg 参考剂量）",
+          "v1Liters": 115.0,
+          "clLitersPerHour": 4.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.15,
+          "bioavailabilityF": 0.35,
+          "lagTimeHours": 0.2,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 20.0,
+            "tmaxHours": 3.3,
+            "referenceDoseMg": 4.0,
+            "referenceCmax": 10.9,
+            "referenceAucInf": 350.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-cpm-pk",
+          "notes": "4 mg 口服 F ≈ 35%，约 3.3 h 达峰 ~10.9 ng/mL，终末半衰期长达 ~20 h（远超主观认知的短效，每日多次服用感冒药易致显著蓄积困倦）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-montelukast",
+      "displayName": "孟鲁司特钠",
+      "genericName": "montelukast",
+      "systematicName": "2-[1-[[(1R)-1-[3-[(E)-2-(7-chloroquinolin-2-yl)ethenyl]phenyl]-3-[2-(2-hydroxypropan-2-yl)phenyl]propyl]sulfanylmethyl]cyclopropyl]acetic acid",
+      "casNumber": "158966-92-8",
+      "dosageForm": "口服片剂（10 mg）/ 咀嚼片（4 / 5 mg；钠盐 CAS 151767-02-1）",
+      "aliases": [
+        {
+          "alias": "顺尔宁",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Singulair",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "孟鲁司特",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Montelukast",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗过敏药",
+        "白三烯受体拮抗剂(LTRA)",
+        "平喘与过敏性鼻炎药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n孟鲁司特是高选择性**半胱氨酰白三烯 1 型受体（CysLT1R）拮抗剂**，非激素、非抗组胺机制，通过阻断气道平滑肌与炎症细胞上的白三烯 LTC4/LTD4/LTE4 信号，强效减轻气道支气管痉挛、嗜酸性粒细胞浸润、黏液分泌与鼻黏膜水肿。常用于哮喘长期控制、运动诱发支气管痉挛及中重度过敏性鼻炎（尤对鼻塞有效），推荐**晚间顿服**。\n\n## 药代动力学与代谢\n- **高蛋白结合与较短血浆半衰期**：口服生物利用度约 **64%**（不受食物影响），**3–4 h** 达峰（10 mg 薄膜衣片 Cmax ≈ 420–550 ng/mL）；血浆蛋白结合率 **>99%**，分布容积仅 **8–11 L**，消除半衰期约 **3.5–5.5 h**（虽血浆半衰期仅约 4.5 h，但受体阻断与抗炎效应覆盖 24 h）。\n- **代谢**：主要经肝脏 **CYP2C8**（~70%–80%）及 **CYP3A4 / CYP2C9** 氧化代谢，几乎全部经胆汁排泄；对 CYP2C8 体外抑制较强但体内通常不影响常规精神科药物。",
+        "targets": [
+          {
+            "name": "Cysteinyl Leukotriene Receptor 1 (CysLT1R)",
+            "type": "GPCR",
+            "action": "Potent Selective Antagonist",
+            "affinity": "IC50 < 5 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（2020 FDA 最高级别精神神经黑框警告！！）\n- **严重神经精神不良事件黑框警告（FDA Boxed Warning）**：孟鲁司特是精神科患者必须高度警惕的“隐形情绪触发器”！FDA 已明确加注最高级别黑框警告——无论既往有无精神病史，服药期间均可诱发**激越、攻击行为、剧烈噩梦/生动异常梦境、失眠、抑郁发作、焦虑、幻觉、注意力障碍甚至自杀意念与自杀行为**（部分儿童青少年及成人极其敏感，停药后通常逐步缓解）。\n- **过敏性鼻炎降级为二线**：因上述精神风险，FDA 明确建议**单纯过敏性鼻炎患者仅在口服二代抗组胺药或鼻用激素无效/不耐受时方可使用孟鲁司特**；正在接受抑郁/焦虑/失眠/双相治疗者启用前须慎重权衡，一旦出现**新发噩梦、莫名焦虑暴躁或情绪骤降应立即停药并告知医生**。\n- **不用于哮喘急性发作急救**：起效慢，哮喘急性喘息仍须使用沙丁胺醇等速效支气管扩张剂。"
+      },
+      "effects": {
+        "markdown": "非激素类哮喘与鼻炎抗炎控制药（晚间顿服），**但携带 FDA 最高级别神经精神不良事件黑框警告**——对噩梦、激越、抑郁与焦虑障碍人群须重点监测！",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "哮喘长期气道抗炎与缓解过敏性鼻塞",
+            "description": "有效减少哮喘夜间憋醒与运动诱发喘息，并协同抗组胺药改善顽固鼻塞。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "部分人群出现极其逼真的生动梦境、噩梦或莫名烦躁低落",
+            "description": "常在晚间服药后数日内即可觉察，是提示神经精神不耐受的典型早期信号。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "头痛、腹痛、口渴、上呼吸道感染感、失眠与多梦",
+            "description": "躯体耐受性好，主要风险集中于中枢神经精神系统。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "严重抑郁、激越攻击、幻觉及自杀意念/行为（FDA 黑框警告）与嗜酸性肉芽肿性多血管炎（罕见）",
+            "description": "有抑郁、焦虑或睡眠障碍病史者在用药期间务必追踪情绪与梦境变化。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C8",
+            "fm": 0.7,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.2,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP2C9",
+            "fm": 0.1,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "evidenceSourceId": "ev-montelukast-fda",
+        "notes": "主要经 CYP2C8 与 CYP3A4 清除，卡马西平等强酶诱导剂可显著降低其血药浓度（约降 40%）；核心精神科风险为 FDA 黑框警示的独立神经精神不良反应（噩梦、激越、抑郁恶化、自杀意念）。"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-montelukast-fda",
+          "section": "TOXICOLOGY",
+          "citation": "FDA Prescribing Information & 2020 Boxed Warning Update: Singulair (montelukast sodium) tablets. Organon / Merck.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=singulair+montelukast",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-montelukast-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Cheng H et al., Pharmacokinetics, bioavailability, and safety of montelukast sodium (MK-0476) in healthy males and females (Pharm Res 1996).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8692739/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-montelukast-oral",
+          "route": "ORAL",
+          "formulation": "口服薄膜衣片（10 mg 晚间顿服参考剂量）",
+          "v1Liters": 9.8,
+          "clLitersPerHour": 1.51,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.65,
+          "bioavailabilityF": 0.64,
+          "lagTimeHours": 0.2,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 4.5,
+            "tmaxHours": 3.1,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 420.0,
+            "referenceAucInf": 4238.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 22.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-montelukast-pk",
+          "notes": "10 mg 薄膜衣片口服 F ≈ 64%，约 3.1 h 达峰 ~420 ng/mL，消除半衰期 ~4.5 h；虽血浆半衰期较短，但 CysLT1 受体抗炎覆盖达 24 h。"
+        }
+      ]
+    }
+  ]
+}
