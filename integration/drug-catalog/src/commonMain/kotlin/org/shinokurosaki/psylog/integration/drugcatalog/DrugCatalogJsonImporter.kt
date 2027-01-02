@@ -9,11 +9,16 @@ import org.shinokurosaki.psylog.core.domain.model.CatalogDrug
 import org.shinokurosaki.psylog.core.domain.model.CatalogEvidenceRef
 import org.shinokurosaki.psylog.core.domain.model.CatalogImportBatch
 import org.shinokurosaki.psylog.core.domain.model.DrugAlias
+import org.shinokurosaki.psylog.core.domain.model.DrugDdiProfile
 import org.shinokurosaki.psylog.core.domain.model.DrugEffectEntry
+import org.shinokurosaki.psylog.core.domain.model.DrugEnzymeModifier
+import org.shinokurosaki.psylog.core.domain.model.DrugEnzymeSubstrate
 import org.shinokurosaki.psylog.core.domain.model.DrugTarget
 import org.shinokurosaki.psylog.core.domain.model.EffectCategory
 import org.shinokurosaki.psylog.core.domain.model.EffectsProfile
+import org.shinokurosaki.psylog.core.domain.model.EnzymeModifierAction
 import org.shinokurosaki.psylog.core.domain.model.EvidenceSection
+import org.shinokurosaki.psylog.core.domain.model.PdRiskTag
 import org.shinokurosaki.psylog.core.domain.model.PharmacologyProfile
 import org.shinokurosaki.psylog.core.domain.model.PkAbsorptionModel
 import org.shinokurosaki.psylog.core.domain.model.PkAbsorptionParams
@@ -24,6 +29,7 @@ import org.shinokurosaki.psylog.core.domain.model.PkNcaParams
 import org.shinokurosaki.psylog.core.domain.model.PkNonlinearParams
 import org.shinokurosaki.psylog.core.domain.model.PkParameterProfile
 import org.shinokurosaki.psylog.core.domain.model.PkParameterSource
+import org.shinokurosaki.psylog.core.domain.model.SubstrateRole
 import org.shinokurosaki.psylog.core.domain.model.ToxicologyProfile
 import org.shinokurosaki.psylog.core.domain.repository.DrugCatalogRepository
 import org.shinokurosaki.psylog.core.domain.repository.PkProfileRepository
@@ -142,6 +148,17 @@ class DrugCatalogJsonImporter(
                             DrugEffectDto(category = "THERAPEUTIC", name = "", description = "")
                         )
                     ),
+                    ddiProfile = DrugDdiProfileDto(
+                        substrates = listOf(
+                            DrugEnzymeSubstrateDto(enzyme = "CYP2D6", fm = 0.65, role = "MAJOR", isProdrugActivation = false)
+                        ),
+                        modifiers = listOf(
+                            DrugEnzymeModifierDto(enzyme = "CYP1A2", action = "STRONG_INHIBITOR", kiMgPerLiter = null, foldEffect = 0.15)
+                        ),
+                        pdRiskTags = listOf("SEROTONERGIC"),
+                        evidenceSourceId = "ev-001",
+                        notes = ""
+                    ),
                     evidenceSources = listOf(
                         EvidenceSourceDto(
                             id = "ev-001",
@@ -254,6 +271,7 @@ class DrugCatalogJsonImporter(
                     }
                 }
             ),
+            ddiProfile = ddiProfile?.toDomain(),
             evidenceSources = evidenceSources.mapNotNull { ev ->
                 val citation = ev.citation.trim()
                 if (citation.isEmpty()) {
@@ -270,6 +288,38 @@ class DrugCatalogJsonImporter(
             },
             updatedAt = now
         )
+    }
+
+    private fun DrugDdiProfileDto.toDomain(): DrugDdiProfile? {
+        val mapped = DrugDdiProfile(
+            substrates = substrates.mapNotNull { s ->
+                val enzyme = s.enzyme.trim()
+                if (enzyme.isEmpty()) null else DrugEnzymeSubstrate(
+                    enzyme = enzyme,
+                    fm = s.fm?.takeIf { it.isFinite() && it > 0.0 }?.coerceAtMost(1.0),
+                    role = enumOrDefault(s.role, SubstrateRole.MAJOR),
+                    isProdrugActivation = s.isProdrugActivation
+                )
+            },
+            modifiers = modifiers.mapNotNull { m ->
+                val enzyme = m.enzyme.trim()
+                val action = runCatching {
+                    EnzymeModifierAction.valueOf(m.action.trim().uppercase())
+                }.getOrNull()
+                if (enzyme.isEmpty() || action == null) null else DrugEnzymeModifier(
+                    enzyme = enzyme,
+                    action = action,
+                    kiMgPerLiter = m.kiMgPerLiter?.takeIf { it.isFinite() && it > 0.0 },
+                    foldEffect = m.foldEffect?.takeIf { it.isFinite() && it > 0.0 }
+                )
+            },
+            pdRiskTags = pdRiskTags.mapNotNull { rawTag ->
+                runCatching { PdRiskTag.valueOf(rawTag.trim().uppercase()) }.getOrNull()
+            }.distinct(),
+            evidenceSourceId = evidenceSourceId?.trim()?.takeIf { it.isNotEmpty() }?.let(::EntityId),
+            notes = notes?.trim()?.ifEmpty { null }
+        )
+        return if (mapped.isEmpty()) null else mapped
     }
 
     private fun PkProfileDto.toDomain(catalogDrugId: EntityId, now: RecordedTime): PkParameterProfile {

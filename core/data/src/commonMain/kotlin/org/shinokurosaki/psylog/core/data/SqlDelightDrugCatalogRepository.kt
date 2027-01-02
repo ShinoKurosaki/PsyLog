@@ -111,6 +111,7 @@ class SqlDelightDrugCatalogRepository(
         val targetId = existingById?.id ?: existingByCas?.id ?: drug.id.value
         val isUpdate = existingById != null || existingByCas != null
 
+        val encodedDdi = DdiProfileStorageCodec.encode(drug.ddiProfile)
         if (isUpdate) {
             queries.updateDrug(
                 generic_name = drug.genericName,
@@ -121,6 +122,7 @@ class SqlDelightDrugCatalogRepository(
                 pharmacology_markdown = drug.pharmacology.markdown,
                 toxicology_markdown = drug.toxicology.markdown,
                 effects_markdown = drug.effects.markdown,
+                ddi_profile_json = encodedDdi,
                 updated_at_millis = drug.updatedAt.epochMillis,
                 updated_at_zone = drug.updatedAt.zoneId,
                 id = targetId
@@ -136,6 +138,7 @@ class SqlDelightDrugCatalogRepository(
                 pharmacology_markdown = drug.pharmacology.markdown,
                 toxicology_markdown = drug.toxicology.markdown,
                 effects_markdown = drug.effects.markdown,
+                ddi_profile_json = encodedDdi,
                 updated_at_millis = drug.updatedAt.epochMillis,
                 updated_at_zone = drug.updatedAt.zoneId
             )
@@ -280,6 +283,7 @@ class SqlDelightDrugCatalogRepository(
                 markdown = row.effects_markdown,
                 entries = effectEntries
             ),
+            ddiProfile = DdiProfileStorageCodec.decode(row.ddi_profile_json),
             evidenceSources = evidence,
             updatedAt = RecordedTime(row.updated_at_millis, row.updated_at_zone)
         )

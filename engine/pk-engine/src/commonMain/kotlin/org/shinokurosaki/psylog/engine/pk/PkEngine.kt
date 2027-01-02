@@ -78,6 +78,8 @@ object PkEngine {
             bodyWeightKg = request.covariates.bodyWeightKg,
             enableEmpiricalIivFallback = request.enableEmpiricalIivFallback,
             isMapCalibrated = request.isMapCalibrated,
+            ddiClMultiplier = request.ddiClMultiplier,
+            isDdiAdjusted = request.isDdiAdjusted,
             warnings = warnings
         ) ?: return PkSimulationResult(
             tier = PkConfidenceTier.HALF_LIFE_APPROX,
@@ -112,7 +114,12 @@ object PkEngine {
             )
         }
 
-        // In relative mode, normalize against a single-dose peak of the first dose so peak == 100%.
+        // In relative mode, normalize against an unmodulated single-dose peak of the first dose so baseline peak == 100%.
+        val safeDdiMult = if (request.isDdiAdjusted && request.ddiClMultiplier.isFinite() && request.ddiClMultiplier > 0.0) {
+            request.ddiClMultiplier.coerceIn(DdiEngine.MIN_CL_MULTIPLIER, DdiEngine.MAX_CL_MULTIPLIER)
+        } else {
+            1.0
+        }
         val relativeScale = if (resolved.isRelativeMode) {
             val refDose = validDoses.first().doseMg
             val refDuration = max(24.0, endH - validDoses.first().timeHours)
@@ -121,7 +128,7 @@ object PkEngine {
                 model = resolved,
                 doses = listOf(PkDoseEvent(0.0, refDose, validDoses.first().route, validDoses.first().infusionDurationHours)),
                 grid = refGrid,
-                clScale = 1.0,
+                clScale = 1.0 / safeDdiMult,
                 v1Scale = 1.0,
                 kaScale = 1.0,
                 q2Scale = 1.0,
@@ -254,6 +261,8 @@ object PkEngine {
             bodyWeightKg = covariates.bodyWeightKg,
             enableEmpiricalIivFallback = false,
             isMapCalibrated = false,
+            ddiClMultiplier = 1.0,
+            isDdiAdjusted = false,
             warnings = warnings
         ) ?: return null
         val validDoses = doses
@@ -295,14 +304,27 @@ object PkEngine {
         bodyWeightKg: Double,
         enableEmpiricalIivFallback: Boolean,
         isMapCalibrated: Boolean,
+        ddiClMultiplier: Double,
+        isDdiAdjusted: Boolean,
         warnings: MutableList<String>
     ): ResolvedOdeModel? {
+        val safeDdiMultiplier = if (isDdiAdjusted && ddiClMultiplier.isFinite() && ddiClMultiplier > 0.0) {
+            ddiClMultiplier.coerceIn(DdiEngine.MIN_CL_MULTIPLIER, DdiEngine.MAX_CL_MULTIPLIER)
+        } else {
+            1.0
+        }
+        val ddiActive = isDdiAdjusted && kotlin.math.abs(safeDdiMultiplier - 1.0) >= 0.01
         val baseProvenance = when {
             isMapCalibrated -> ParameterProvenance.CALIBRATED_FROM_LAB
             profile.source == PkParameterSource.USER_CUSTOM -> ParameterProvenance.USER_ENTERED
             else -> ParameterProvenance.LITERATURE_MEASURED
         }
         val params = mutableListOf<ResolvedParameterEntry>()
+        if (ddiActive) {
+            val rounded = kotlin.math.round(safeDdiMultiplier * 100.0) / 100.0
+            params += ResolvedParameterEntry("DDI CL 系数", rounded, "×", ParameterProvenance.ESTIMATED_EMPIRICAL)
+            warnings += "DDI_ESTIMATED: 清除率 CL 已按合用酶抑/酶诱估算系数 ×$rounded 调制（文献外推，仅供参考，不构成临床剂量建议）。"
+        }
         val safeWeight = if (bodyWeightKg.isFinite() && bodyWeightKg > 0.0) bodyWeightKg else 70.0
         val refWeight = if (profile.referenceWeightKg.isFinite() && profile.referenceWeightKg > 0.0) {
             profile.referenceWeightKg
@@ -357,7 +379,7 @@ object PkEngine {
         // Tier 1 / Tier 2 (Direct physiological compartment parameters)
         if (directV1 != null && directCl != null) {
             val scaledV1 = directV1 * vWeightFactor
-            val scaledCl = directCl * clWeightFactor
+            val scaledCl = directCl * clWeightFactor * safeDdiMultiplier
             val scaledV2 = directV2?.times(vWeightFactor)
             val scaledQ2 = directQ2?.times(clWeightFactor)
             val scaledV3 = directV3?.times(vWeightFactor)
@@ -384,7 +406,22 @@ object PkEngine {
                 params += ResolvedParameterEntry("Q3", scaledQ3, "L/h", baseProvenance)
             }
 
-            val resolvedKa = directKa ?: ncaInversion?.kaPerHour
+            val effectiveAbsModel = resolveAbsorptionModel(
+                requested = profile.absorption.model,
+                ka = directKa ?: ncaInversion?.kaPerHour,
+                infusionDuration = infusionDur,
+                transitCount = transitCount,
+                transitRate = transitRate
+            )
+
+            val resolvedKa = when (effectiveAbsModel) {
+                PkAbsorptionModel.FIRST_ORDER -> directKa ?: ncaInversion?.kaPerHour
+                PkAbsorptionModel.TRANSIT_COMPARTMENTS -> directKa
+                PkAbsorptionModel.ZERO_ORDER, PkAbsorptionModel.INSTANT_BOLUS -> null
+            }
+            if (effectiveAbsModel == PkAbsorptionModel.TRANSIT_COMPARTMENTS && transitRate != null) {
+                params += ResolvedParameterEntry("ktr", transitRate, "1/h", baseProvenance)
+            }
             if (resolvedKa != null) {
                 params += ResolvedParameterEntry(
                     "ka",
@@ -405,19 +442,13 @@ object PkEngine {
                 else -> PkConfidenceTier.DETERMINISTIC_COMPARTMENT
             }
             val badge = when {
+                isMapCalibrated && ddiActive -> "化验校准 + DDI 估算"
                 isMapCalibrated -> "化验校准 (MAP 贝叶斯)"
+                ddiActive -> "DDI 估算（文献外推）"
                 hasLiteratureIiv && profile.source == PkParameterSource.USER_CUSTOM -> "PopPK 自定义"
                 hasLiteratureIiv -> "PopPK 文献级"
                 else -> "确定性房室模型"
             }
-
-            val effectiveAbsModel = resolveAbsorptionModel(
-                requested = profile.absorption.model,
-                ka = resolvedKa,
-                infusionDuration = infusionDur,
-                transitCount = transitCount,
-                transitRate = transitRate
-            )
 
             return ResolvedOdeModel(
                 tier = tier,
@@ -448,7 +479,7 @@ object PkEngine {
         // Tier 2 (NCA inverted absolute concentration)
         if (ncaInversion != null && ncaInversion.vdOverFLiters != null && ncaInversion.clOverFLitersPerHour != null) {
             val scaledV1 = ncaInversion.vdOverFLiters * vWeightFactor
-            val scaledCl = ncaInversion.clOverFLitersPerHour * clWeightFactor
+            val scaledCl = ncaInversion.clOverFLitersPerHour * clWeightFactor * safeDdiMultiplier
             val resolvedKa = directKa ?: ncaInversion.kaPerHour
 
             profile.nca.halfLifeHours?.let {
@@ -479,7 +510,7 @@ object PkEngine {
 
             return ResolvedOdeModel(
                 tier = PkConfidenceTier.NCA_INVERTED,
-                confidenceBadge = "说明书 NCA 反推",
+                confidenceBadge = if (ddiActive) "DDI 估算（文献外推）" else "说明书 NCA 反推",
                 isRelativeMode = false,
                 concentrationUnit = concUnit,
                 v1Liters = scaledV1,
@@ -523,11 +554,11 @@ object PkEngine {
 
             return ResolvedOdeModel(
                 tier = PkConfidenceTier.RELATIVE_TREND,
-                confidenceBadge = "相对趋势估算",
+                confidenceBadge = if (ddiActive) "DDI 估算（相对趋势）" else "相对趋势估算",
                 isRelativeMode = true,
                 concentrationUnit = "% peak",
                 v1Liters = 1.0,
-                clLitersPerHour = ncaInversion.kePerHour,
+                clLitersPerHour = ncaInversion.kePerHour * safeDdiMultiplier,
                 v2Liters = null,
                 q2LitersPerHour = null,
                 v3Liters = null,
@@ -557,11 +588,11 @@ object PkEngine {
 
             return ResolvedOdeModel(
                 tier = PkConfidenceTier.HALF_LIFE_APPROX,
-                confidenceBadge = "半衰期近似",
+                confidenceBadge = if (ddiActive) "DDI 估算（半衰期近似）" else "半衰期近似",
                 isRelativeMode = true,
                 concentrationUnit = "% peak",
                 v1Liters = 1.0,
-                clLitersPerHour = ncaInversion.kePerHour,
+                clLitersPerHour = ncaInversion.kePerHour * safeDdiMultiplier,
                 v2Liters = null,
                 q2LitersPerHour = null,
                 v3Liters = null,
@@ -637,9 +668,10 @@ object PkEngine {
         val useTransit = model.absorptionModel == PkAbsorptionModel.TRANSIT_COMPARTMENTS &&
             model.transitCount > 0 && transitRateVal != null
         val transitN = if (useTransit) model.transitCount else 0
-        val ktr = if (useTransit && transitRateVal != null) transitRateVal * kaScale else 0.0
+        val ktr = if (useTransit) transitRateVal * kaScale else 0.0
 
-        val hasDepot = !useTransit && model.absorptionModel == PkAbsorptionModel.FIRST_ORDER && ka != null
+        // Supports both standard FIRST_ORDER depot and dual-rate Savic TRANSIT -> DEPOT (ktr ramp + slow ka tail)
+        val hasDepot = (model.absorptionModel == PkAbsorptionModel.FIRST_ORDER || useTransit) && ka != null
         val hasPeriph2 = v2 != null && q2 != null
         val hasPeriph3 = v3 != null && q3 != null
         val met = model.metabolite
@@ -675,7 +707,7 @@ object PkEngine {
                 model.absorptionModel == PkAbsorptionModel.INSTANT_BOLUS || (!hasDepot && transitN == 0) -> {
                     impulses += BolusOrDepotImpulse(
                         timeHours = dose.timeHours,
-                        amountMg = dose.doseMg,
+                        amountMg = dose.doseMg * model.effectiveBioavailabilityF,
                         intoCentralDirectly = true
                     )
                 }
@@ -711,13 +743,10 @@ object PkEngine {
         val derivative: (Double, DoubleArray, DoubleArray) -> Unit = { t, y, dydt ->
             for (i in 0 until stateSize) dydt[i] = 0.0
 
-            // Absorption inflow to central
+            // Absorption inflow to central (supports pure FIRST_ORDER, equal-rate TRANSIT, and dual-rate TRANSIT -> DEPOT)
             var inflowToCentral = 0.0
-            if (idxDepot >= 0 && ka != null) {
-                val absRate = ka * y[idxDepot]
-                dydt[idxDepot] = -absRate
-                inflowToCentral += absRate
-            } else if (transitN > 0) {
+            if (transitN > 0) {
+                var transitExit = 0.0
                 for (k in 0 until transitN) {
                     val cur = idxTransitStart + k
                     val outFlow = ktr * y[cur]
@@ -725,9 +754,20 @@ object PkEngine {
                     if (k + 1 < transitN) {
                         dydt[cur + 1] += outFlow
                     } else {
-                        inflowToCentral += outFlow
+                        transitExit = outFlow
                     }
                 }
+                if (idxDepot >= 0 && ka != null) {
+                    val absRate = ka * y[idxDepot]
+                    dydt[idxDepot] = transitExit - absRate
+                    inflowToCentral += absRate
+                } else {
+                    inflowToCentral += transitExit
+                }
+            } else if (idxDepot >= 0 && ka != null) {
+                val absRate = ka * y[idxDepot]
+                dydt[idxDepot] = -absRate
+                inflowToCentral += absRate
             }
 
             // Active zero-order infusions
@@ -777,10 +817,10 @@ object PkEngine {
                 val imp = impulsesByIndex[impulseCursor++]
                 if (imp.intoCentralDirectly) {
                     state[idxCentral] += imp.amountMg
-                } else if (idxDepot >= 0) {
-                    state[idxDepot] += imp.amountMg
                 } else if (idxTransitStart >= 0) {
                     state[idxTransitStart] += imp.amountMg
+                } else if (idxDepot >= 0) {
+                    state[idxDepot] += imp.amountMg
                 } else {
                     state[idxCentral] += imp.amountMg
                 }

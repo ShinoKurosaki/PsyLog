@@ -9,6 +9,10 @@ import org.shinokurosaki.psylog.core.database.JvmDatabaseDriverFactory
 import org.shinokurosaki.psylog.core.domain.model.AdministrationRoute
 import org.shinokurosaki.psylog.core.domain.model.MedicationInstance
 import org.shinokurosaki.psylog.core.domain.model.MedicationStatus
+import org.shinokurosaki.psylog.engine.pk.DdiActiveDrugInput
+import org.shinokurosaki.psylog.engine.pk.DdiEngine
+import org.shinokurosaki.psylog.engine.pk.DdiFindingKind
+import org.shinokurosaki.psylog.engine.pk.DdiSeverity
 import org.shinokurosaki.psylog.engine.pk.PkDoseEvent
 import org.shinokurosaki.psylog.engine.pk.PkEngine
 import org.shinokurosaki.psylog.engine.pk.PkPatientCovariates
@@ -171,6 +175,60 @@ class BundledCatalogValidationTest {
                 "Distinct formulations must produce distinct PK curves",
             )
         }
+    }
+
+    @Test
+    fun bundledCatalogDdiProfilesImportAndTriggerRealWorldInteractions(): Unit = runBlocking {
+        val raw = loadBundledCatalogResource()
+        assertNotNull(raw)
+
+        val container = PsyLogDataContainer(JvmDatabaseDriverFactory.inMemory())
+        val importer = DrugCatalogJsonImporter(container.drugCatalogRepository, container.pkProfileRepository)
+        val report = importer.importJson(raw)
+        assertTrue(report.errors.isEmpty(), "Unexpected import errors: ${report.errors}")
+
+        val allDrugs = container.drugCatalogRepository.getAll()
+        assertTrue(allDrugs.isNotEmpty())
+        allDrugs.forEach { drug ->
+            assertNotNull(drug.ddiProfile, "Expected ddiProfile on bundled drug ${drug.displayName} (${drug.id.value})")
+        }
+
+        val byId = allDrugs.associateBy { it.id.value }
+        fun activeInput(id: String): DdiActiveDrugInput {
+            val drug = byId[id] ?: error("Missing bundled drug $id")
+            return DdiActiveDrugInput(
+                medicationId = drug.id,
+                displayName = drug.displayName,
+                ddiProfile = drug.ddiProfile,
+                isActive = true,
+            )
+        }
+
+        // 1. Fluvoxamine + Clozapine -> strong CYP1A2 inhibition
+        val fluvCloz = DdiEngine.evaluate(listOf(activeInput("catalog-fluvoxamine"), activeInput("catalog-clozapine")))
+        val clozMult = fluvCloz.victimClMultipliers[EntityId("catalog-clozapine")]
+        assertNotNull(clozMult, "Fluvoxamine must reduce Clozapine clearance")
+        assertTrue(clozMult < 0.55, "Expected Clozapine CL multiplier < 0.55, got $clozMult")
+        assertTrue(fluvCloz.findings.any { it.kind == DdiFindingKind.PK_ENZYME_INHIBITION && it.enzyme == "CYP1A2" })
+
+        // 2. Valproate + Lamotrigine -> strong UGT1A4 inhibition (~2x AUC)
+        val valLam = DdiEngine.evaluate(listOf(activeInput("catalog-valproate"), activeInput("catalog-lamotrigine")))
+        val lamMult = valLam.victimClMultipliers[EntityId("catalog-lamotrigine")]
+        assertNotNull(lamMult, "Valproate must reduce Lamotrigine clearance")
+        assertTrue(lamMult in 0.40..0.60, "Expected Lamotrigine CL multiplier ~0.49, got $lamMult")
+
+        // 3. Carbamazepine + Quetiapine -> strong CYP3A4 induction
+        val cbzQuet = DdiEngine.evaluate(listOf(activeInput("catalog-carbamazepine"), activeInput("catalog-quetiapine")))
+        val quetMult = cbzQuet.victimClMultipliers[EntityId("catalog-quetiapine")]
+        assertNotNull(quetMult, "Carbamazepine must induce Quetiapine clearance")
+        assertTrue(quetMult > 2.5, "Expected Quetiapine CL multiplier > 2.5, got $quetMult")
+
+        // 4. Sertraline + Escitalopram -> SEROTONERGIC PD overlap
+        val ssriPair = DdiEngine.evaluate(listOf(activeInput("catalog-sertraline"), activeInput("catalog-escitalopram")))
+        assertTrue(
+            ssriPair.findings.any { it.kind == DdiFindingKind.PD_RISK_OVERLAP && it.severity == DdiSeverity.HIGH },
+            "Expected high-severity serotonergic PD overlap between Sertraline and Escitalopram",
+        )
     }
 
     private suspend fun validateCatalogPackage(rawJson: String, allowEmptyItems: Boolean) {

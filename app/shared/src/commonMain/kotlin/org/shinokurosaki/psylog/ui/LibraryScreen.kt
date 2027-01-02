@@ -570,6 +570,40 @@ fun LibraryScreen(
                                         )
                                     },
                                 )
+
+                                // Collapsible DDI enzyme & PD profile editor
+                                val ddi = drug.ddiProfile
+                                val ddiSummary = if (ddi == null || ddi.isEmpty()) {
+                                    "未配置"
+                                } else {
+                                    listOfNotNull(
+                                        ddi.substrates.size.takeIf { it > 0 }?.let { "底物 $it" },
+                                        ddi.modifiers.size.takeIf { it > 0 }?.let { "抑/诱 $it" },
+                                        ddi.pdRiskTags.size.takeIf { it > 0 }?.let { "PD $it" },
+                                    ).joinToString(" · ").ifEmpty { "已配置" }
+                                }
+                                QuietSegmentedRow(
+                                    index = 0,
+                                    count = 1,
+                                    title = "代谢酶与 DDI 属性（目录）",
+                                    value = ddiSummary,
+                                    valueColor = if (ddi != null && !ddi.isEmpty()) c.inkBlue else c.inkSecondary,
+                                    expandedContent = {
+                                        QuietDdiProfileEditor(
+                                            initial = drug.ddiProfile,
+                                            enabled = enabled,
+                                            onSave = { updatedDdi ->
+                                                val updatedDrug = drug.copy(
+                                                    ddiProfile = updatedDdi,
+                                                    updatedAt = RecordedTime.now(),
+                                                )
+                                                onSaveCatalogDrug(updatedDrug) { saved ->
+                                                    catalogMode = CatalogMode.Detail(saved)
+                                                }
+                                            },
+                                        )
+                                    },
+                                )
                             }
                         }
 
@@ -700,6 +734,7 @@ fun LibraryScreen(
                                                 markdown = effectsMd.trim().ifBlank { null },
                                                 entries = editing?.effects?.entries.orEmpty(),
                                             ),
+                                            ddiProfile = editing?.ddiProfile,
                                             evidenceSources = editing?.evidenceSources.orEmpty(),
                                             updatedAt = RecordedTime.now(),
                                         )

@@ -17,6 +17,7 @@ enum class DoseRecordStatus {
 enum class AdministrationRoute {
     ORAL,
     SUBLINGUAL,
+    INTRANASAL,
     INJECTION,
     TRANSDERMAL,
     INHALATION,

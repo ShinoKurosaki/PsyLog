@@ -2,17 +2,23 @@ package org.shinokurosaki.psylog.ui
 
 import org.shinokurosaki.psylog.core.domain.model.AdministrationRoute
 import org.shinokurosaki.psylog.core.domain.model.DoseRecordStatus
+import org.shinokurosaki.psylog.core.domain.model.EnzymeModifierAction
 import org.shinokurosaki.psylog.core.domain.model.HealthRecordType
 import org.shinokurosaki.psylog.core.domain.model.MedicationStatus
 import org.shinokurosaki.psylog.core.domain.model.ObservedEffectCategory
 import org.shinokurosaki.psylog.core.domain.model.ParameterProvenance
+import org.shinokurosaki.psylog.core.domain.model.PdRiskTag
 import org.shinokurosaki.psylog.core.domain.model.PlanStatus
 import org.shinokurosaki.psylog.core.domain.model.ReportVisibility
+import org.shinokurosaki.psylog.core.domain.model.SubstrateRole
+import org.shinokurosaki.psylog.engine.pk.DdiProvenance
+import org.shinokurosaki.psylog.engine.pk.DdiSeverity
 import kotlin.math.round
 
 internal fun AdministrationRoute.zhLabel(): String = when (this) {
     AdministrationRoute.ORAL -> "口服"
     AdministrationRoute.SUBLINGUAL -> "舌下"
+    AdministrationRoute.INTRANASAL -> "鼻黏膜"
     AdministrationRoute.INJECTION -> "注射"
     AdministrationRoute.TRANSDERMAL -> "透皮"
     AdministrationRoute.INHALATION -> "吸入"
@@ -67,6 +73,45 @@ internal fun ParameterProvenance.zhLabel(): String = when (this) {
     ParameterProvenance.USER_ENTERED -> "自定义"
     ParameterProvenance.DERIVED_FROM_NCA -> "NCA 反推"
     ParameterProvenance.ESTIMATED_EMPIRICAL -> "经验估算"
+}
+
+internal fun SubstrateRole.zhLabel(): String = when (this) {
+    SubstrateRole.MAJOR -> "主要底物"
+    SubstrateRole.MINOR -> "次要底物"
+}
+
+internal fun EnzymeModifierAction.zhLabel(): String = when (this) {
+    EnzymeModifierAction.STRONG_INHIBITOR -> "强抑制"
+    EnzymeModifierAction.MODERATE_INHIBITOR -> "中度抑制"
+    EnzymeModifierAction.WEAK_INHIBITOR -> "弱抑制"
+    EnzymeModifierAction.STRONG_INDUCER -> "强诱导"
+    EnzymeModifierAction.MODERATE_INDUCER -> "中度诱导"
+    EnzymeModifierAction.WEAK_INDUCER -> "弱诱导"
+}
+
+internal fun PdRiskTag.zhLabel(): String = when (this) {
+    PdRiskTag.SEROTONERGIC -> "5-羟色胺能"
+    PdRiskTag.QTC_PROLONGATION -> "QTc 延长"
+    PdRiskTag.CNS_DEPRESSION -> "中枢镇静"
+    PdRiskTag.SEIZURE_THRESHOLD_LOWERING -> "降癫痫阈值"
+    PdRiskTag.ANTICHOLINERGIC -> "抗胆碱能"
+    PdRiskTag.BLEEDING_RISK -> "出血风险"
+    PdRiskTag.HYPONATREMIA -> "低钠血症"
+    PdRiskTag.ORTHOSTATIC_HYPOTENSION -> "体位性低血压"
+    PdRiskTag.OTHER -> "其他叠加"
+}
+
+internal fun DdiSeverity.zhLabel(): String = when (this) {
+    DdiSeverity.HIGH -> "显著参考"
+    DdiSeverity.MODERATE -> "中度参考"
+    DdiSeverity.LOW -> "轻度参考"
+}
+
+internal fun DdiProvenance.zhLabel(): String = when (this) {
+    DdiProvenance.DYNAMIC_KI -> "Ki 动态估算"
+    DdiProvenance.LITERATURE_FOLD -> "文献倍数"
+    DdiProvenance.FDA_CLASS_DEFAULT -> "FDA 分级默认"
+    DdiProvenance.PD_TAG_OVERLAP -> "药效重叠"
 }
 
 internal fun fmtNum(value: Double): String {

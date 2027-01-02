@@ -27,6 +27,8 @@ data class PkSimulationRequest(
     val monteCarloSamples: Int = 150,
     val enableEmpiricalIivFallback: Boolean = false,
     val isMapCalibrated: Boolean = false,
+    val ddiClMultiplier: Double = 1.0,
+    val isDdiAdjusted: Boolean = false,
     val randomSeed: Long = 42L
 )
 

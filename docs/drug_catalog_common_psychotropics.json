@@ -1,6 +1,6 @@
 {
   "sourceName": "psylog-common-psychotropics-catalog",
-  "sourceVersion": "1.0.0",
+  "sourceVersion": "1.1.0",
   "items": [
     {
       "id": "catalog-sertraline",
@@ -107,6 +107,48 @@
             "description": "骤停可致头晕、电击感（brain zaps）及焦虑反跳；合用升 5-HT 药物可致危及生命的 5-羟色胺毒性。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2B6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.35
+          },
+          {
+            "enzyme": "CYP2C19",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.3
+          },
+          {
+            "enzyme": "CYP2C9",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.72
+          }
+        ],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "BLEEDING_RISK",
+          "HYPONATREMIA"
+        ],
+        "notes": "多酶平行代谢，对单一 CYP 抑制剂相对稳健；高剂量（≥150 mg/d）下 CYP2D6 抑制强度可升至中度。禁与 MAOI 合用。",
+        "evidenceSourceId": "ev-sertraline-fda"
       },
       "evidenceSources": [
         {
@@ -262,6 +304,43 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C19",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.3
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.8
+          }
+        ],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "QTC_PROLONGATION",
+          "BLEEDING_RISK",
+          "HYPONATREMIA"
+        ],
+        "notes": "CYP2C19 强抑制剂或慢代谢型可显著抬高血药浓度并增加 QTc 延长风险；禁与 MAOI 或高风险 QTc 延长药联用。",
+        "evidenceSourceId": "ev-escitalopram-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-escitalopram-fda",
@@ -408,6 +487,57 @@
             "description": "停药数周内仍具 CYP2D6 抑制与 5-HT 活性，换药时易发生延迟性相互作用。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          },
+          {
+            "enzyme": "CYP2C9",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.35
+          },
+          {
+            "enzyme": "CYP2C19",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "STRONG_INHIBITOR",
+            "foldEffect": 0.15
+          },
+          {
+            "enzyme": "CYP2C19",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.45
+          },
+          {
+            "enzyme": "CYP2C9",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.75
+          },
+          {
+            "enzyme": "CYP3A4",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.8
+          }
+        ],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "BLEEDING_RISK",
+          "HYPONATREMIA"
+        ],
+        "notes": "强效 CYP2D6 抑制剂，且活性代谢物去甲氟西汀半衰期长达 4–16 天，停药后数周内仍具显著酶抑制与 5-HT 叠加效应。",
+        "evidenceSourceId": "ev-fluoxetine-fda"
       },
       "evidenceSources": [
         {
@@ -562,6 +692,31 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.7
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "STRONG_INHIBITOR",
+            "foldEffect": 0.12
+          }
+        ],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "ANTICHOLINERGIC",
+          "BLEEDING_RISK",
+          "HYPONATREMIA"
+        ],
+        "notes": "强效机制性 CYP2D6 抑制剂（伴非线性自抑制），可显著升高经 CYP2D6 清除药物（如三环类、托莫西汀、阿立哌唑、利培酮）暴露量。",
+        "evidenceSourceId": "ev-paroxetine-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-paroxetine-fda",
@@ -704,6 +859,56 @@
             "description": "极易诱发合用药物（氯氮平、茶碱、华法林、苯二氮䓬类）蓄积中毒。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.35
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP1A2",
+            "action": "STRONG_INHIBITOR",
+            "foldEffect": 0.12
+          },
+          {
+            "enzyme": "CYP2C19",
+            "action": "STRONG_INHIBITOR",
+            "foldEffect": 0.15
+          },
+          {
+            "enzyme": "CYP3A4",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.45
+          },
+          {
+            "enzyme": "CYP2C9",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.72
+          },
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.78
+          }
+        ],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "BLEEDING_RISK",
+          "HYPONATREMIA"
+        ],
+        "notes": "极强 CYP1A2 与 CYP2C19 抑制剂；与氯氮平、奥氮平、阿戈美拉汀、雷美替胺、咖啡因或度洛西汀合用可致血药浓度数倍至十倍级飙升。",
+        "evidenceSourceId": "ev-fluvoxamine-fda"
       },
       "evidenceSources": [
         {
@@ -851,6 +1056,36 @@
             "description": "漏服易致电击感与眩晕；大剂量过量可诱发癫痫、心动过速及传导阻滞。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.65
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.82
+          }
+        ],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "BLEEDING_RISK",
+          "HYPONATREMIA"
+        ],
+        "notes": "CYP2D6 负责生成主要活性代谢物 O-去甲基文拉法辛（ODV）；CYP2D6 抑制会显著抬高母药浓度、降低 ODV 比例并增加心血管/不良反应负荷。",
+        "evidenceSourceId": "ev-venlafaxine-fda"
       },
       "evidenceSources": [
         {
@@ -1045,6 +1280,37 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.65
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.4
+          }
+        ],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "BLEEDING_RISK",
+          "HYPONATREMIA",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "主要经 CYP1A2 清除（禁与氟伏沙明等强 CYP1A2 抑制剂联用）；同时为中度 CYP2D6 抑制剂。",
+        "evidenceSourceId": "ev-duloxetine-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-duloxetine-fda",
@@ -1198,6 +1464,37 @@
             "description": "罕见严重骨髓抑制（发热/口腔溃疡预警）；合并镇静剂可加重呼吸/意识抑制。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          },
+          {
+            "enzyme": "CYP1A2",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.2
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "CNS_DEPRESSION",
+          "HYPONATREMIA",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "对主要 CYP 酶几无临床抑制/诱导作用；卡马西平等强 CYP3A4/1A2 诱导剂可使其暴露量下降约 60%。与镇静药合用增强嗜睡。",
+        "evidenceSourceId": "ev-mirtazapine-fda"
       },
       "evidenceSources": [
         {
@@ -1355,6 +1652,28 @@
             "description": "与血药峰浓度密切相关，超剂量、压碎缓释片或合并降阈值药物时风险陡增。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2B6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.8
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "STRONG_INHIBITOR",
+            "foldEffect": 0.18
+          }
+        ],
+        "pdRiskTags": [
+          "SEIZURE_THRESHOLD_LOWERING"
+        ],
+        "notes": "主要经 CYP2B6 转化为羟安非他酮；本身及代谢物为强效 CYP2D6 抑制剂（可使 CYP2D6 底物 AUC 升高 2–5 倍）。注意与其他降癫痫阈值药物叠加。",
+        "evidenceSourceId": "ev-bupropion-fda"
       },
       "evidenceSources": [
         {
@@ -1555,6 +1874,31 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.8
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "高度依赖 CYP3A4 清除；强 CYP3A4 诱导剂（如卡马西平）大幅降低暴露，强 CYP3A4 抑制剂增加镇静、直立性低血压与 QTc 风险。",
+        "evidenceSourceId": "ev-trazodone-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-trazodone-fda",
@@ -1713,6 +2057,36 @@
             "description": "联用升 5-HT 药物或强效 CYP2D6 抑制剂时不良反应与毒性风险上升。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.65
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          },
+          {
+            "enzyme": "CYP2C9",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "BLEEDING_RISK",
+          "HYPONATREMIA"
+        ],
+        "notes": "主要经 CYP2D6 清除（与安非他酮/氟西汀/帕罗西汀等强 CYP2D6 抑制剂合用 AUC 约翻倍，FDA 建议减半参考）；强诱导剂显著降浓度。",
+        "evidenceSourceId": "ev-vortioxetine-fda"
       },
       "evidenceSources": [
         {
@@ -1880,6 +2254,46 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C19",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.4
+          },
+          {
+            "enzyme": "CYP1A2",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2C19",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.8
+          }
+        ],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "SEIZURE_THRESHOLD_LOWERING",
+          "ANTICHOLINERGIC",
+          "HYPONATREMIA",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "治疗窗较窄的三环类：CYP2C19 脱甲基生成去甲替林，CYP2D6 羟基化灭活；与强 CYP2D6/2C19 抑制剂合用有显著心脏传导与抗胆碱毒性风险。",
+        "evidenceSourceId": "ev-amitriptyline-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-amitriptyline-fda",
@@ -2014,6 +2428,22 @@
             "description": "与酒精/阿片合用可致命；骤停长期高剂量用药可诱发严重戒断综合征。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.85
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "高度依赖 CYP3A4 代谢；氟伏沙明等中/强 CYP3A4 抑制剂可使浓度翻倍，卡马西平等强诱导剂可致疗效大幅下降。与阿片/酒精合用有呼吸抑制风险。",
+        "evidenceSourceId": "ev-alprazolam-fda"
       },
       "evidenceSources": [
         {
@@ -2151,6 +2581,22 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT2B7",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.7
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "不经 CYP 氧化，直接经 UGT 葡萄糖醛酸化清除，避开大多数 CYP 相互作用；但丙戊酸可抑制 UGT 使其清除率下降约 20–40%。",
+        "evidenceSourceId": "ev-lorazepam-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-lorazepam-fda",
@@ -2206,6 +2652,45 @@
           "referenceWeightKg": 70.0,
           "evidenceSourceId": "ev-lorazepam-pk",
           "notes": "2 mg 口服典型参数（FDA 说明书 Cmax ≈ 20 ng/mL，Tmax ≈ 2 h，t1/2 ≈ 12 h）；联用丙戊酸时 CL/F 下降约 40%。"
+        },
+        {
+          "id": "pk-lorazepam-sublingual",
+          "route": "SUBLINGUAL",
+          "formulation": "舌下片（Ativan SL / Temesta Expidet，急性惊恐/激越/紧张症速效含化）",
+          "v1Liters": 85.0,
+          "clLitersPerHour": 5.2,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 3.8,
+          "bioavailabilityF": 0.94,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 11.3,
+            "tmaxHours": 1.0,
+            "referenceDoseMg": 2.0,
+            "referenceCmax": 22.0,
+            "referenceAucInf": 385.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 22.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-lorazepam-pk",
+          "notes": "舌下含化起效显著快于普通口服（Tmax 由 ~2 h 缩短至 ~1 h，F ≈ 94%，2 mg Cmax ≈ 22 ng/mL），广泛用于急性惊恐发作、急诊激越与吞咽配合困难者。"
         }
       ]
     },
@@ -2286,6 +2771,22 @@
             "description": "高龄或合并中枢抑制剂时易致昏迷和呼吸抑制。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.8
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "主要经 CYP3A4 硝基还原代谢；强 CYP3A4 诱导剂（卡马西平）显著降低血药浓度，强抑制剂延长镇静。",
+        "evidenceSourceId": "ev-clonazepam-fda"
       },
       "evidenceSources": [
         {
@@ -2417,6 +2918,28 @@
             "description": "肝功不全、老年或合并阿片/酒精者可出现严重昏迷和呼吸抑制。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C19",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.4
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "经 CYP2C19 与 CYP3A4 代谢并生成长半衰期活性代谢物去甲地西泮；氟伏沙明、CBD 等强 CYP2C19 抑制剂显著延长清除与镇静。",
+        "evidenceSourceId": "ev-diazepam-fda"
       },
       "evidenceSources": [
         {
@@ -2559,6 +3082,23 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.88
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "CNS_DEPRESSION"
+        ],
+        "notes": "首过效应极高，几乎完全依赖 CYP3A4 清除；CYP3A4 强抑制剂可使暴露量升高数倍，强诱导剂使其几乎失效。与 SSRI/MAOI 合用注意 5-HT 叠加。",
+        "evidenceSourceId": "ev-buspirone-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-buspirone-fda",
@@ -2700,6 +3240,23 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.8
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "CNS_DEPRESSION"
+        ],
+        "notes": "结构与代谢路径类似丁螺环酮，主要经 CYP3A4 清除；注意 CYP3A4 强抑/强诱剂及 5-羟色胺能合用。",
+        "evidenceSourceId": "ev-tandospirone-pmda"
+      },
       "evidenceSources": [
         {
           "id": "ev-tandospirone-pmda",
@@ -2840,6 +3397,17 @@
             "description": "脱水、高热、腹泻或合用 NSAIDs/利尿剂时极易触发急性或慢性锂中毒。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "QTC_PROLONGATION",
+          "SEIZURE_THRESHOLD_LOWERING"
+        ],
+        "notes": "不经肝酶代谢，完全经肾脏排泄；治疗窗窄。NSAID、噻嗪类利尿剂、ACEI/ARB 及脱水/低钠会显著减少锂肾清除并诱发中毒（非 CYP 机制）。",
+        "evidenceSourceId": "ev-lithium-fda"
       },
       "evidenceSources": [
         {
@@ -3043,6 +3611,51 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT1A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          },
+          {
+            "enzyme": "UGT2B7",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          },
+          {
+            "enzyme": "CYP2C9",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "UGT1A4",
+            "action": "STRONG_INHIBITOR",
+            "foldEffect": 0.4
+          },
+          {
+            "enzyme": "UGT2B7",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.55
+          },
+          {
+            "enzyme": "CYP2C9",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.45
+          }
+        ],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "BLEEDING_RISK"
+        ],
+        "notes": "广泛抑制 UGT（尤其 UGT1A4，使拉莫三嗪半衰期翻倍、AUC 升高约 2 倍，增加严重皮疹风险）与 CYP2C9；碳青霉烯类抗生素可致丙戊酸骤降。",
+        "evidenceSourceId": "ev-valproate-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-valproate-fda",
@@ -3223,6 +3836,22 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT1A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.85
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "高度依赖 UGT1A4 葡萄糖醛酸化：丙戊酸可使暴露翻倍（需显著减量慢滴定），卡马西平/奥卡西平/含雌激素避孕药则诱导 UGT1A4 使浓度减半。",
+        "evidenceSourceId": "ev-lamotrigine-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-lamotrigine-fda",
@@ -3363,6 +3992,65 @@
             "description": "过量可致小脑共济失调、昏迷、癫痫反常加重及心律失常。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.75
+          },
+          {
+            "enzyme": "CYP2C8",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP3A4",
+            "action": "STRONG_INDUCER",
+            "foldEffect": 3.5
+          },
+          {
+            "enzyme": "UGT1A4",
+            "action": "STRONG_INDUCER",
+            "foldEffect": 2.5
+          },
+          {
+            "enzyme": "CYP1A2",
+            "action": "MODERATE_INDUCER",
+            "foldEffect": 2.0
+          },
+          {
+            "enzyme": "CYP2B6",
+            "action": "MODERATE_INDUCER",
+            "foldEffect": 2.0
+          },
+          {
+            "enzyme": "CYP2C9",
+            "action": "MODERATE_INDUCER",
+            "foldEffect": 1.8
+          },
+          {
+            "enzyme": "CYP2C19",
+            "action": "MODERATE_INDUCER",
+            "foldEffect": 1.8
+          },
+          {
+            "enzyme": "P-gp",
+            "action": "MODERATE_INDUCER",
+            "foldEffect": 1.8
+          }
+        ],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "HYPONATREMIA"
+        ],
+        "notes": "广谱强效肝酶诱导剂（伴自身诱导），可大幅降低喹硫平、阿立哌唑、利培酮、氯氮平、拉莫三嗪、苯二氮䓬等绝大多数精神科药物浓度。",
+        "evidenceSourceId": "ev-carbamazepine-fda"
       },
       "evidenceSources": [
         {
@@ -3573,6 +4261,26 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.85
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "SEIZURE_THRESHOLD_LOWERING",
+          "ANTICHOLINERGIC",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "几乎完全经 CYP3A4 清除；卡马西平等强诱导剂可使其暴露下降 80% 以上，强 CYP3A4 抑制剂使其暴露升高数倍。",
+        "evidenceSourceId": "ev-quetiapine-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-quetiapine-fda",
@@ -3777,6 +4485,37 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.6
+          },
+          {
+            "enzyme": "UGT1A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "SEIZURE_THRESHOLD_LOWERING",
+          "ANTICHOLINERGIC",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "主要经 CYP1A2 与 UGT1A4 代谢：氟伏沙明等强 CYP1A2 抑制剂显著升高血药浓度；吸烟烟草焦油（非尼古丁本身）或卡马西平会诱导 CYP1A2 显著降浓度。",
+        "evidenceSourceId": "ev-olanzapine-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-olanzapine-fda",
@@ -3934,6 +4673,36 @@
             "description": "长期用药需定期筛查不自主口舌面运动（AIMS 评估）及恶性综合征征象。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.7
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.2
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.82
+          }
+        ],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "CYP2D6 转化为活性 9-羟利培酮（帕利哌酮）；强 CYP2D6 抑制剂（氟西汀/帕罗西汀/安非他酮）会抬高总活性部分，卡马西平使其浓度大幅下降。",
+        "evidenceSourceId": "ev-risperidone-fda"
       },
       "evidenceSources": [
         {
@@ -4094,6 +4863,28 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "双途径经 CYP2D6 与 CYP3A4 清除；FDA 说明书明确单用强 2D6 或强 3A4 抑制剂时暴露约翻倍，双抑制时升至 4 倍，强 3A4 诱导剂使暴露降约 70%。",
+        "evidenceSourceId": "ev-aripiprazole-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-aripiprazole-fda",
@@ -4253,6 +5044,44 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.55
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.2
+          },
+          {
+            "enzyme": "CYP2C19",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.05
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "SEIZURE_THRESHOLD_LOWERING",
+          "ANTICHOLINERGIC",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "高风险窄治疗窗底物：氟伏沙明（强 CYP1A2 抑制）可致氯氮平血药浓度暴涨 5–10 倍；突然戒烟/吸烟改变 CYP1A2 活性也会剧烈波动血药浓度。",
+        "evidenceSourceId": "ev-clozapine-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-clozapine-fda",
@@ -4400,6 +5229,16 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "几乎不经肝 CYP 代谢，主要以原形经肾排泄，PK 酶学相互作用极少；但具有明确剂量依赖性 QTc 延长风险，避免与其他 QTc 延长药联用。",
+        "evidenceSourceId": "ev-amisulpride-ema"
+      },
       "evidenceSources": [
         {
           "id": "ev-amisulpride-ema",
@@ -4464,7 +5303,7 @@
       "genericName": "haloperidol",
       "systematicName": "4-[4-(4-chlorophenyl)-4-hydroxypiperidin-1-yl]-1-(4-fluorophenyl)butan-1-one",
       "casNumber": "52-86-8",
-      "dosageForm": "口服片剂 / 短期肌注液 / 癸酸氟哌啶醇长效油剂（IM LAI）",
+      "dosageForm": "口服片剂 / 短效肌注液（长效癸酸氟哌啶醇油剂请参见独立条目）",
       "aliases": [
         {
           "alias": "Haldol",
@@ -4542,6 +5381,43 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.35
+          },
+          {
+            "enzyme": "UGT1A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.75
+          }
+        ],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "HYPONATREMIA",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "经 CYP3A4、CYP2D6 与 UGT 代谢；强 CYP2D6/3A4 抑制剂增加锥体外系反应与 QTc 延长风险，卡马西平等强诱导剂显著降低血药浓度。",
+        "evidenceSourceId": "ev-haloperidol-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-haloperidol-fda",
@@ -4597,45 +5473,6 @@
           "referenceWeightKg": 70.0,
           "evidenceSourceId": "ev-haloperidol-poppk",
           "notes": "5 mg 单次口服典型参数（Cmax ≈ 2–4 ng/mL，t1/2 ≈ 20 h，TDM 参考窗 1–10 ng/mL）。"
-        },
-        {
-          "id": "pk-haloperidol-im-decanoate",
-          "route": "INJECTION",
-          "formulation": "癸酸氟哌啶醇长效肌注油剂（LAI，按氟哌啶醇等效 mg 计）",
-          "v1Liters": 900.0,
-          "clLitersPerHour": 32.0,
-          "v2Liters": null,
-          "q2LitersPerHour": null,
-          "v3Liters": null,
-          "q3LitersPerHour": null,
-          "isApparentOverF": false,
-          "absorptionModel": "FIRST_ORDER",
-          "kaPerHour": 0.00138,
-          "bioavailabilityF": 1.0,
-          "lagTimeHours": null,
-          "infusionDurationHours": null,
-          "transitCount": null,
-          "transitRatePerHour": null,
-          "metabolite": null,
-          "nonlinear": null,
-          "nca": {
-            "halfLifeHours": 502.0,
-            "tmaxHours": 95.0,
-            "referenceDoseMg": 100.0,
-            "referenceCmax": null,
-            "referenceAucInf": null,
-            "concentrationUnit": "ng/mL"
-          },
-          "iiv": {
-            "clCvPercent": 38.0,
-            "v1CvPercent": 30.0,
-            "kaCvPercent": 35.0,
-            "q2CvPercent": null,
-            "v2CvPercent": null
-          },
-          "referenceWeightKg": 70.0,
-          "evidenceSourceId": "ev-haloperidol-poppk",
-          "notes": "长效油剂呈平滑翻转动力学（约 4 天达峰，表观消除半衰期约 3 周 ≈ 504 h），通常每 4 周深部肌注 1 次。"
         }
       ]
     },
@@ -4709,6 +5546,15 @@
             "description": "肾衰未减量时可致深度昏睡和呼吸抑制；偶见罕见严重皮疹（SJS/TEN）。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "主要经非 CYP 酶水解及肾脏原形排泄，基本无 CYP/UGT 药动学相互作用。",
+        "evidenceSourceId": "ev-levetiracetam-fda"
       },
       "evidenceSources": [
         {
@@ -4850,6 +5696,39 @@
             "description": "出现皮疹、黏膜溃烂或重度低钠神经症状须立即就医。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT1A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP3A4",
+            "action": "MODERATE_INDUCER",
+            "foldEffect": 1.8
+          },
+          {
+            "enzyme": "UGT1A4",
+            "action": "WEAK_INDUCER",
+            "foldEffect": 1.35
+          },
+          {
+            "enzyme": "CYP2C19",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.75
+          }
+        ],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "HYPONATREMIA"
+        ],
+        "notes": "经胞质还原酶生成活性 MHD 并经 UGT 结合排泄；对 CYP3A4 具中度诱导（较卡马西平温和）且弱抑制 CYP2C19，低钠血症风险高于卡马西平。",
+        "evidenceSourceId": "ev-oxcarbazepine-fda"
       },
       "evidenceSources": [
         {
@@ -5003,6 +5882,26 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [
+          {
+            "enzyme": "CYP3A4",
+            "action": "WEAK_INDUCER",
+            "foldEffect": 1.3
+          },
+          {
+            "enzyme": "CYP2C19",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.78
+          }
+        ],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "主要经肾脏原形排泄；日剂量 ≥200 mg 时弱诱导 CYP3A4（可降低含雌激素避孕药效价）并弱抑制 CYP2C19。卡马西平可降低托吡酯浓度约 40%。",
+        "evidenceSourceId": "ev-topiramate-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-topiramate-fda",
@@ -5136,6 +6035,34 @@
             "description": "心脏传导系统基础病变者须严密心电监测。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C19",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.3
+          },
+          {
+            "enzyme": "CYP2C9",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "部分经肾排泄、部分经 CYP2C19/2C9/3A4 代谢；强酶诱导剂（如卡马西平）仅轻度降低暴露（约 15–25%），但需留意 PR 间期延长叠加。",
+        "evidenceSourceId": "ev-lacosamide-fda"
       },
       "evidenceSources": [
         {
@@ -5285,6 +6212,15 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "几乎 100% 经肾原形排泄，无 CYP 酶学相互作用；但与阿片类、苯二氮䓬或酒精合用存在明显中枢/呼吸抑制叠加风险。",
+        "evidenceSourceId": "ev-pregabalin-fda"
+      },
       "evidenceSources": [
         {
           "id": "ev-pregabalin-fda",
@@ -5426,6 +6362,15 @@
             "description": "肾功不全者未按肌酐清除率调整剂量可迅速蓄积致昏迷和肌阵挛。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "完全经肾原形排泄，无肝酶相互作用；含铝/镁抗酸剂可降低肠道吸收，与阿片类/镇静药合用增加中枢及呼吸抑制风险。",
+        "evidenceSourceId": "ev-gabapentin-fda"
       },
       "evidenceSources": [
         {
@@ -5591,6 +6536,28 @@
             "description": "过量或 CYP2D6 慢代谢未减量时具高心脏与中枢毒性。"
           }
         ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.8
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "SEIZURE_THRESHOLD_LOWERING",
+          "ANTICHOLINERGIC",
+          "HYPONATREMIA",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "高度依赖 CYP2D6 羟基化清除（治疗窗 50–150 ng/mL）；与氟西汀、帕罗西汀、安非他酮或度洛西汀合用极易致血药浓度中毒性升高。",
+        "evidenceSourceId": "ev-nortriptyline-fda"
       },
       "evidenceSources": [
         {

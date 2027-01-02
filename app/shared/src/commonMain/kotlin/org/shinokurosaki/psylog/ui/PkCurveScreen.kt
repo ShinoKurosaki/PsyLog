@@ -55,6 +55,7 @@ import org.shinokurosaki.psylog.core.common.RecordedTime
 import org.shinokurosaki.psylog.core.common.localPartsToRecordedTime
 import org.shinokurosaki.psylog.core.common.toLocalParts
 import org.shinokurosaki.psylog.core.domain.model.AdministrationRoute
+import org.shinokurosaki.psylog.core.domain.model.CatalogDrug
 import org.shinokurosaki.psylog.core.domain.model.DoseRecord
 import org.shinokurosaki.psylog.core.domain.model.DoseRecordStatus
 import org.shinokurosaki.psylog.core.domain.model.EffectRecord
@@ -63,6 +64,10 @@ import org.shinokurosaki.psylog.core.domain.model.PkCurveSnapshot
 import org.shinokurosaki.psylog.core.domain.model.PkObservation
 import org.shinokurosaki.psylog.core.domain.model.PkParameterProfile
 import org.shinokurosaki.psylog.core.domain.model.PkParameterSource
+import org.shinokurosaki.psylog.engine.pk.DdiActiveDrugInput
+import org.shinokurosaki.psylog.engine.pk.DdiEngine
+import org.shinokurosaki.psylog.engine.pk.DdiEvaluationResult
+import org.shinokurosaki.psylog.engine.pk.DdiSeverity
 import org.shinokurosaki.psylog.engine.pk.MapBayesianCalibrator
 import org.shinokurosaki.psylog.engine.pk.PkCalibrationRequest
 import org.shinokurosaki.psylog.engine.pk.PkCalibrationResult
@@ -117,6 +122,8 @@ private data class ActiveDrugCurveSeries(
     val color: Color,
     val doseEvents: List<PkDoseEvent>,
     val result: PkSimulationResult,
+    val baselineResult: PkSimulationResult? = null,
+    val ddiClMultiplier: Double? = null,
     val currentConcentration: Double,
     val peakInWindow: Double,
 )
@@ -124,6 +131,7 @@ private data class ActiveDrugCurveSeries(
 @Composable
 fun PkCurveScreen(
     medications: List<MedicationInstance>,
+    catalogDrugs: List<CatalogDrug>,
     doseRecords: List<DoseRecord>,
     pkObservations: List<PkObservation>,
     effectRecords: List<EffectRecord>,
@@ -168,6 +176,10 @@ fun PkCurveScreen(
     }
     var focusedMedId by remember { mutableStateOf<EntityId?>(null) }
     var activeSeries by remember { mutableStateOf<List<ActiveDrugCurveSeries>>(emptyList()) }
+    var ddiEvaluation by remember {
+        mutableStateOf(DdiEvaluationResult(emptyList(), emptyMap(), emptyMap()))
+    }
+    var enableDdiPkModulation by remember { mutableStateOf(false) }
     var nowAnchor by remember { mutableStateOf(RecordedTime.now()) }
     var probedTimeHours by remember { mutableStateOf<Double?>(null) }
     var refreshNonce by remember { mutableIntStateOf(0) }
@@ -186,7 +198,16 @@ fun PkCurveScreen(
     val scope = rememberCoroutineScope()
 
     // Automatically evaluate ALL medications that have doses + PK profiles on a shared timeline centered on t=0 (now).
-    LaunchedEffect(medications, doseRecords, windowPreset, bodyWeightText, refreshNonce, seriesColors) {
+    LaunchedEffect(
+        medications,
+        catalogDrugs,
+        doseRecords,
+        windowPreset,
+        bodyWeightText,
+        enableDdiPkModulation,
+        refreshNonce,
+        seriesColors,
+    ) {
         val now = RecordedTime.now()
         val nowMillis = now.epochMillis
         nowAnchor = now
@@ -195,7 +216,20 @@ fun PkCurveScreen(
         val endH = windowPreset.hours * 0.75
         val lookbackMillis = nowMillis - 30L * 24L * 3_600_000L
 
-        val built = mutableListOf<ActiveDrugCurveSeries>()
+        val catalogById = catalogDrugs.associateBy { it.id }
+        fun resolveCatalogDrug(med: MedicationInstance): CatalogDrug? {
+            med.catalogDrugId?.let { catalogById[it] }?.let { return it }
+            val ing = med.ingredientSnapshot?.trim()?.lowercase()
+            if (!ing.isNullOrEmpty()) {
+                catalogDrugs.firstOrNull { it.genericName.trim().lowercase() == ing }?.let { return it }
+            }
+            val name = med.displayName.trim().lowercase()
+            return catalogDrugs.firstOrNull {
+                it.displayName.trim().lowercase() == name || it.genericName.trim().lowercase() == name
+            }
+        }
+
+        val baselineBuilt = mutableListOf<ActiveDrugCurveSeries>()
         var colorIdx = 0
 
         for (med in medications) {
@@ -241,7 +275,7 @@ fun PkCurveScreen(
             // Include any drug that currently has active concentration (>0) or meaningful activity in the visible window.
             val activeThreshold = if (sim.isRelativeMode) 0.5 else 1e-3
             if (currentConc > activeThreshold || peakWin > activeThreshold) {
-                built += ActiveDrugCurveSeries(
+                baselineBuilt += ActiveDrugCurveSeries(
                     medication = med,
                     profile = profile,
                     route = profile.route,
@@ -255,7 +289,63 @@ fun PkCurveScreen(
             }
         }
 
-        val sorted = built.sortedByDescending { it.currentConcentration }
+        // Evaluate Layer A + Layer B DDI across all currently active drugs
+        val ddiInputs = baselineBuilt.map { series ->
+            val ddiProfile = resolveCatalogDrug(series.medication)?.ddiProfile
+            val concMgL = if (series.result.isRelativeMode) {
+                null
+            } else {
+                PkUnitConverter.toMgPerLiter(series.currentConcentration, series.result.concentrationUnit)
+            }
+            DdiActiveDrugInput(
+                medicationId = series.medication.id,
+                displayName = series.medication.displayName,
+                ddiProfile = ddiProfile,
+                currentConcentrationMgPerLiter = concMgL,
+                isActive = true,
+            )
+        }
+        val ddiRes = DdiEngine.evaluate(ddiInputs)
+        ddiEvaluation = ddiRes
+
+        // Layer B (optional, default OFF): re-simulate affected victim drugs with DDI clearance multiplier
+        val finalBuilt = if (enableDdiPkModulation && ddiRes.hasPkModulation) {
+            baselineBuilt.map { series ->
+                val mult = ddiRes.victimClMultipliers[series.medication.id]
+                if (mult == null) {
+                    series
+                } else {
+                    val ddiSim = PkEngine.simulate(
+                        PkSimulationRequest(
+                            profile = series.profile,
+                            doses = series.doseEvents,
+                            covariates = PkPatientCovariates(bodyWeightKg = weight),
+                            startHours = startH,
+                            endHours = endH,
+                            sampleCount = 160,
+                            monteCarloSamples = 60,
+                            ddiClMultiplier = mult,
+                            isDdiAdjusted = true,
+                        )
+                    )
+                    if (ddiSim.points.isEmpty()) {
+                        series
+                    } else {
+                        series.copy(
+                            result = ddiSim,
+                            baselineResult = series.result,
+                            ddiClMultiplier = mult,
+                            currentConcentration = interpolateAtTime(ddiSim.points, 0.0),
+                            peakInWindow = ddiSim.points.maxOfOrNull { it.median } ?: 0.0,
+                        )
+                    }
+                }
+            }
+        } else {
+            baselineBuilt
+        }
+
+        val sorted = finalBuilt.sortedByDescending { it.currentConcentration }
         activeSeries = sorted
         if (focusedMedId != null && sorted.none { it.medication.id == focusedMedId }) {
             focusedMedId = null
@@ -433,11 +523,15 @@ fun PkCurveScreen(
                         } else if (displayedFocusSim != null) {
                             QuietPill(
                                 text = displayedFocusSim.confidenceBadge,
-                                highlighted = !displayedFocusSim.isRelativeMode,
-                                rose = displayedFocusSim.isRelativeMode,
+                                highlighted = !displayedFocusSim.isRelativeMode && activeFocus?.ddiClMultiplier == null,
+                                rose = displayedFocusSim.isRelativeMode || activeFocus?.ddiClMultiplier != null,
                             )
                         } else {
-                            QuietPill("同步时间轴", highlighted = true)
+                            QuietPill(
+                                text = if (enableDdiPkModulation && ddiEvaluation.hasPkModulation) "DDI 模拟中" else "同步时间轴",
+                                highlighted = !(enableDdiPkModulation && ddiEvaluation.hasPkModulation),
+                                rose = enableDdiPkModulation && ddiEvaluation.hasPkModulation,
+                            )
                         }
                     }
                 }
@@ -492,9 +586,11 @@ fun PkCurveScreen(
                 val yTopLabel = remember(activeFocus, displayedFocusSim, obsPlotForFocused) {
                     if (activeFocus != null && displayedFocusSim != null) {
                         val maxMain = displayedFocusSim.points.maxOfOrNull { max(it.p95 ?: it.median, it.metaboliteMedian ?: 0.0) } ?: 0.0
+                        val maxBaseline = activeFocus.baselineResult?.points?.maxOfOrNull { it.median } ?: 0.0
                         val maxObs = obsPlotForFocused.maxOfOrNull { it.second } ?: 0.0
-                        val ceil = max(maxMain, maxObs).coerceAtLeast(1e-6) * 1.08
-                        "纵轴上限 ${fmtNum(ceil)} ${displayedFocusSim.concentrationUnit}"
+                        val ceil = max(max(maxMain, maxBaseline), maxObs).coerceAtLeast(1e-6) * 1.08
+                        val suffix = if (activeFocus.baselineResult != null && calibratedSim == null) " · 虚线为无合用基线" else ""
+                        "纵轴上限 ${fmtNum(ceil)} ${displayedFocusSim.concentrationUnit}$suffix"
                     } else {
                         "纵轴：各药峰值归一化 0–100%"
                     }
@@ -633,6 +729,7 @@ fun PkCurveScreen(
                                     )
                                     val subParts = listOfNotNull(
                                         series.profile.formulation?.takeIf { !series.medication.displayName.contains(it) },
+                                        series.ddiClMultiplier?.let { "DDI CL ×${fmtNum(it)}" },
                                         "峰值 ${fmtNum(series.peakInWindow)} $displayUnit",
                                         displayBadge,
                                     ).joinToString(" · ")
@@ -655,6 +752,94 @@ fun PkCurveScreen(
                         }
                     }
                 }
+            }
+        }
+
+        // Layer A + Layer B: Quiet DDI Reference & Optional PK Clearance Modulation
+        if (ddiEvaluation.findings.isNotEmpty()) {
+            item {
+                val hasHigh = ddiEvaluation.findings.any { it.severity == DdiSeverity.HIGH }
+                val ddiSubtitle = if (enableDdiPkModulation && ddiEvaluation.hasPkModulation) {
+                    "已开启合用 CL 估算叠加 · 虚线对比基线"
+                } else {
+                    "合用酶学与药效参考 · 点击展开"
+                }
+                QuietSegmentedRow(
+                    index = 0,
+                    count = 1,
+                    title = "合用相互作用参考（DDI）",
+                    subtitle = ddiSubtitle,
+                    value = "${ddiEvaluation.findings.size} 项提示",
+                    valueColor = if (hasHigh || enableDdiPkModulation) c.rose else c.inkBlue,
+                    expandedContent = {
+                        if (ddiEvaluation.hasPkModulation) {
+                            Row(
+                                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                QuietPill(
+                                    text = if (enableDdiPkModulation) {
+                                        "模拟合用酶抑/酶诱影响（估算）：开"
+                                    } else {
+                                        "模拟合用酶抑/酶诱影响（估算）：关"
+                                    },
+                                    rose = enableDdiPkModulation,
+                                    onClick = {
+                                        enableDdiPkModulation = !enableDdiPkModulation
+                                        calibratedResult = null
+                                        calibratedSim = null
+                                    },
+                                )
+                            }
+                        }
+
+                        ddiEvaluation.findings.forEach { finding ->
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 4.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        text = finding.summary,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = c.ink,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                }
+                                Row(
+                                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    QuietPill(
+                                        text = finding.severity.zhLabel(),
+                                        rose = finding.severity == DdiSeverity.HIGH,
+                                        highlighted = finding.severity == DdiSeverity.MODERATE,
+                                    )
+                                    QuietPill(text = finding.provenance.zhLabel())
+                                    finding.enzyme?.let { QuietPill(text = it) }
+                                }
+                                Text(
+                                    text = finding.detail,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = c.inkSecondary,
+                                )
+                            }
+                        }
+
+                        Text(
+                            text = "仅供参考与药理观察，基于文献与简化模型外推，不构成临床诊断或剂量调整建议。",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = c.inkTertiary,
+                        )
+                    },
+                )
             }
         }
 
@@ -1072,7 +1257,11 @@ private fun QuietMultiDrugChart(
         if (focusedSeries != null) {
             val mainSim = calibratedSim ?: focusedSeries.result
             val pts = mainSim.points
-            val priorPts = if (calibratedSim != null && !focusedSeries.result.isRelativeMode) focusedSeries.result.points else null
+            val priorPts = when {
+                calibratedSim != null && !focusedSeries.result.isRelativeMode -> focusedSeries.result.points
+                calibratedSim == null && focusedSeries.baselineResult != null -> focusedSeries.baselineResult.points
+                else -> null
+            }
             val maxPrior = priorPts?.maxOfOrNull { it.median } ?: 0.0
             val maxMain = pts.maxOf { max(it.p95 ?: it.median, it.metaboliteMedian ?: 0.0) }
             val maxObs = obsPoints.maxOfOrNull { it.second } ?: 0.0

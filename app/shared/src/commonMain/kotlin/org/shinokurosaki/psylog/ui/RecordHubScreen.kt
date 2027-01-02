@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.shinokurosaki.psylog.core.common.DecimalAmount
 import org.shinokurosaki.psylog.core.common.EntityId
 import org.shinokurosaki.psylog.core.common.RecordedTime
 import org.shinokurosaki.psylog.core.common.toLocalParts
@@ -69,6 +70,7 @@ private enum class RecordSubTab(val label: String) {
 private enum class RecordComposerMode {
     NONE,
     DOSE,
+    DOSE_BATCH,
     PLAN,
     EFFECT,
     HEALTH,
@@ -127,6 +129,7 @@ fun RecordHubScreen(
         status: DoseRecordStatus,
         notes: String,
     ) -> Unit,
+    onAddDoseBatch: (List<BatchDoseDraft>) -> Unit,
     onCorrectDose: (DoseRecord, String, String, String, () -> Unit) -> Unit,
     onDeleteDose: (EntityId) -> Unit,
     onCreatePlan: (MedicationInstance, String, String, AdministrationRoute, String, String) -> Unit,
@@ -275,7 +278,10 @@ fun RecordHubScreen(
                     QuietPill("观察 ${effectRecords.size + healthRecords.size}")
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     QuietPrimaryButton(
                         text = if (composer == RecordComposerMode.DOSE) "收起" else "记一次用药",
                         onClick = {
@@ -283,6 +289,17 @@ fun RecordHubScreen(
                                 onNavigateToLibrary()
                             } else {
                                 composer = if (composer == RecordComposerMode.DOSE) RecordComposerMode.NONE else RecordComposerMode.DOSE
+                            }
+                        },
+                        enabled = enabled,
+                    )
+                    QuietTonalButton(
+                        text = if (composer == RecordComposerMode.DOSE_BATCH) "收起" else "批量记录",
+                        onClick = {
+                            if (medications.isEmpty() && catalogDrugs.isEmpty()) {
+                                onNavigateToLibrary()
+                            } else {
+                                composer = if (composer == RecordComposerMode.DOSE_BATCH) RecordComposerMode.NONE else RecordComposerMode.DOSE_BATCH
                             }
                         },
                         enabled = enabled,
@@ -309,10 +326,14 @@ fun RecordHubScreen(
         item {
             AnimatedVisibility(visible = composer != RecordComposerMode.NONE) {
                 when (composer) {
-                    RecordComposerMode.DOSE -> DoseComposerPlate(
+                    RecordComposerMode.DOSE, RecordComposerMode.DOSE_BATCH -> DoseComposerPlate(
                         medications = medications,
                         catalogDrugs = catalogDrugs,
                         plans = plans,
+                        initialBatchMode = composer == RecordComposerMode.DOSE_BATCH,
+                        onModeSwitch = { isBatch ->
+                            composer = if (isBatch) RecordComposerMode.DOSE_BATCH else RecordComposerMode.DOSE
+                        },
                         onLoadCatalogPkProfiles = onLoadCatalogPkProfiles,
                         onSubmitPersonal = { med, planId, amount, unit, route, takenAt, status, notes ->
                             onAddDose(med, planId, amount, unit, route, takenAt, status, notes)
@@ -320,6 +341,10 @@ fun RecordHubScreen(
                         },
                         onSubmitCatalog = { drug, formulation, amount, unit, route, takenAt, status, notes ->
                             onAddDoseFromCatalog(drug, formulation, amount, unit, route, takenAt, status, notes)
+                            composer = RecordComposerMode.NONE
+                        },
+                        onSubmitBatch = { drafts ->
+                            onAddDoseBatch(drafts)
                             composer = RecordComposerMode.NONE
                         },
                     )
@@ -725,16 +750,25 @@ private fun extractFormulationChoices(
     return result
 }
 
+private enum class DoseComposeStyle(val label: String) {
+    SINGLE("单次记录"),
+    BATCH("批量记录"),
+}
+
 @Composable
 private fun DoseComposerPlate(
     medications: List<MedicationInstance>,
     catalogDrugs: List<CatalogDrug>,
     plans: List<MedicationPlan>,
+    initialBatchMode: Boolean,
+    onModeSwitch: (Boolean) -> Unit,
     onLoadCatalogPkProfiles: suspend (EntityId) -> List<PkParameterProfile>,
     onSubmitPersonal: (MedicationInstance, EntityId?, String, String, AdministrationRoute, RecordedTime, DoseRecordStatus, String) -> Unit,
     onSubmitCatalog: (CatalogDrug, String?, String, String, AdministrationRoute, RecordedTime, DoseRecordStatus, String) -> Unit,
+    onSubmitBatch: (List<BatchDoseDraft>) -> Unit,
 ) {
     val c = QLColors
+    val composeStyle = if (initialBatchMode) DoseComposeStyle.BATCH else DoseComposeStyle.SINGLE
     var drugSource by remember(medications.isEmpty(), catalogDrugs.isEmpty()) {
         mutableStateOf(
             if (medications.isEmpty() && catalogDrugs.isNotEmpty()) DoseDrugSource.CATALOG else DoseDrugSource.PERSONAL
@@ -755,6 +789,15 @@ private fun DoseComposerPlate(
     var status by remember { mutableStateOf(DoseRecordStatus.TAKEN) }
     var notes by remember { mutableStateOf("") }
 
+    // Batch-mode queue & repeat backfill controls
+    var queuedItems by remember { mutableStateOf<List<BatchDoseDraft>>(emptyList()) }
+    var repeatCount by remember { mutableStateOf(1) }
+    var repeatIntervalHours by remember { mutableStateOf(24) }
+    var repeatBackwards by remember { mutableStateOf(true) }
+    var batchNotice by remember { mutableStateOf<String?>(null) }
+
+    val medById = remember(medications) { medications.associateBy { it.id } }
+    val allActivePlans = remember(plans) { plans.filter { it.status == PlanStatus.ACTIVE && it.currentRevision != null } }
     val selectedMed = medications.firstOrNull { it.id == selectedMedId } ?: medications.firstOrNull()
     val filteredCatalog = remember(catalogDrugs, catalogQuery) {
         val q = catalogQuery.trim().lowercase()
@@ -793,7 +836,53 @@ private fun DoseComposerPlate(
     }
 
     QuietPlate {
-        Text("记录用药", style = MaterialTheme.typography.titleLarge, color = c.ink)
+        Text(
+            text = if (composeStyle == DoseComposeStyle.BATCH) "批量记录用药" else "记录用药",
+            style = MaterialTheme.typography.titleLarge,
+            color = c.ink,
+        )
+
+        QuietConnectedButtonGroup(
+            options = DoseComposeStyle.entries,
+            selected = composeStyle,
+            labelOf = { it.label },
+            onSelect = { onModeSwitch(it == DoseComposeStyle.BATCH) },
+            inPlate = true,
+        )
+
+        if (composeStyle == DoseComposeStyle.BATCH && allActivePlans.isNotEmpty()) {
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                QuietPill(
+                    text = "+ 填入进行中计划 (${allActivePlans.size})",
+                    highlighted = true,
+                    onClick = {
+                        val anchor = resolvedTakenAt ?: RecordedTime.now()
+                        val added = allActivePlans.mapNotNull { plan ->
+                            val rev = plan.currentRevision ?: return@mapNotNull null
+                            val med = medById[plan.medicationInstanceId] ?: return@mapNotNull null
+                            BatchDoseDraft(
+                                localKey = EntityId.random().value,
+                                target = BatchDoseTarget.Personal(med, plan.id),
+                                displayTitle = formatMedicationTitle(med),
+                                amountRaw = rev.plannedDose.value.raw,
+                                unit = rev.plannedDose.unit,
+                                route = rev.route,
+                                takenAt = anchor,
+                                status = DoseRecordStatus.TAKEN,
+                                notes = rev.notes.orEmpty(),
+                            )
+                        }
+                        if (added.isNotEmpty()) {
+                            queuedItems = queuedItems + added
+                            batchNotice = "已从进行中计划填入 ${added.size} 条"
+                        }
+                    },
+                )
+            }
+        }
 
         if (catalogDrugs.isNotEmpty()) {
             QuietConnectedButtonGroup(
@@ -914,14 +1003,65 @@ private fun DoseComposerPlate(
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            QuietTextField(amount, { amount = it }, "实际剂量", Modifier.weight(1f))
+            QuietTextField(amount, { amount = it; batchNotice = null }, "实际剂量", Modifier.weight(1f))
             QuietTextField(unit, { unit = it }, "单位", Modifier.weight(0.75f))
         }
 
         QuietDateTimePicker(
-            title = "服药时间",
+            title = if (composeStyle == DoseComposeStyle.BATCH) "基准服药时间" else "服药时间",
             onTimeChange = { resolvedTakenAt = it },
         )
+
+        if (composeStyle == DoseComposeStyle.BATCH) {
+            Text("连续补录 / 重复次数", style = MaterialTheme.typography.labelMedium, color = c.inkSecondary)
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                listOf(1, 2, 3, 5, 7).forEach { cnt ->
+                    QuietPill(
+                        text = if (cnt == 1) "单条" else "×$cnt 次",
+                        highlighted = repeatCount == cnt,
+                        onClick = { repeatCount = cnt },
+                    )
+                }
+            }
+            if (repeatCount > 1) {
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    listOf(6, 8, 12, 24).forEach { hrs ->
+                        QuietPill(
+                            text = "每 ${hrs}h",
+                            highlighted = repeatIntervalHours == hrs,
+                            onClick = { repeatIntervalHours = hrs },
+                        )
+                    }
+                    QuietPill(
+                        text = if (repeatBackwards) "向过去补录" else "向后排入",
+                        rose = !repeatBackwards,
+                        highlighted = repeatBackwards,
+                        onClick = { repeatBackwards = !repeatBackwards },
+                    )
+                }
+                resolvedTakenAt?.let { base ->
+                    val stepMs = repeatIntervalHours * 3_600_000L
+                    val edgeMillis = if (repeatBackwards) {
+                        base.epochMillis - (repeatCount - 1) * stepMs
+                    } else {
+                        base.epochMillis + (repeatCount - 1) * stepMs
+                    }
+                    val startLabel = RecordedTime(minOf(base.epochMillis, edgeMillis), base.zoneId).toLocalParts().formatShortDateTime()
+                    val endLabel = RecordedTime(maxOf(base.epochMillis, edgeMillis), base.zoneId).toLocalParts().formatShortDateTime()
+                    Text(
+                        text = "将展开为 $repeatCount 条：$startLabel → $endLabel（每 ${repeatIntervalHours}h）",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = c.inkSecondary,
+                    )
+                }
+            }
+        }
 
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -939,25 +1079,133 @@ private fun DoseComposerPlate(
             inPlate = true,
         )
         QuietTextField(notes, { notes = it }, "备注（可选）")
-        val canSubmit = amount.isNotBlank() && unit.isNotBlank() && resolvedTakenAt != null &&
+
+        val canPrepareItem = amount.isNotBlank() && unit.isNotBlank() && resolvedTakenAt != null &&
             ((drugSource == DoseDrugSource.PERSONAL && selectedMed != null) ||
                 (drugSource == DoseDrugSource.CATALOG && selectedCatalog != null))
-        QuietPrimaryButton(
-            text = "保存记录",
-            onClick = {
-                val takenAt = resolvedTakenAt ?: return@QuietPrimaryButton
-                if (drugSource == DoseDrugSource.PERSONAL) {
-                    val med = selectedMed ?: return@QuietPrimaryButton
-                    onSubmitPersonal(med, selectedPlanId, amount, unit, route, takenAt, status, notes)
-                } else {
-                    val drug = selectedCatalog ?: return@QuietPrimaryButton
-                    val form = formulationText.trim().ifBlank { null }
-                    onSubmitCatalog(drug, form, amount, unit, route, takenAt, status, notes)
+
+        if (composeStyle == DoseComposeStyle.SINGLE) {
+            QuietPrimaryButton(
+                text = "保存记录",
+                onClick = {
+                    val takenAt = resolvedTakenAt ?: return@QuietPrimaryButton
+                    if (drugSource == DoseDrugSource.PERSONAL) {
+                        val med = selectedMed ?: return@QuietPrimaryButton
+                        onSubmitPersonal(med, selectedPlanId, amount, unit, route, takenAt, status, notes)
+                    } else {
+                        val drug = selectedCatalog ?: return@QuietPrimaryButton
+                        val form = formulationText.trim().ifBlank { null }
+                        onSubmitCatalog(drug, form, amount, unit, route, takenAt, status, notes)
+                    }
+                },
+                enabled = canPrepareItem,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else {
+            QuietTonalButton(
+                text = if (repeatCount > 1) "+ 展开加入清单（$repeatCount 条）" else "+ 加入待保存清单",
+                onClick = {
+                    val takenAt = resolvedTakenAt ?: return@QuietTonalButton
+                    val validAmount = runCatching { DecimalAmount(amount.trim()) }.getOrElse {
+                        batchNotice = "剂量格式无效，请输入有效数字"
+                        return@QuietTonalButton
+                    }
+                    val (target, title) = if (drugSource == DoseDrugSource.PERSONAL) {
+                        val med = selectedMed ?: return@QuietTonalButton
+                        BatchDoseTarget.Personal(med, selectedPlanId) to formatMedicationTitle(med)
+                    } else {
+                        val drug = selectedCatalog ?: return@QuietTonalButton
+                        val form = formulationText.trim().ifBlank { null }
+                        val label = if (form != null && !drug.displayName.contains(form, ignoreCase = true)) {
+                            "${drug.displayName}（$form）"
+                        } else {
+                            drug.displayName
+                        }
+                        BatchDoseTarget.Catalog(drug, form) to label
+                    }
+
+                    val generated = expandBatchDoseDrafts(
+                        target = target,
+                        displayTitle = title,
+                        amount = validAmount,
+                        unit = unit,
+                        route = route,
+                        anchorTakenAt = takenAt,
+                        status = status,
+                        notes = notes,
+                        repeatCount = repeatCount,
+                        intervalHours = repeatIntervalHours,
+                        backwards = repeatBackwards,
+                    )
+
+                    queuedItems = queuedItems + generated
+                    batchNotice = "已加入 ${generated.size} 条，共待保存 ${queuedItems.size} 条"
+                },
+                enabled = canPrepareItem,
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            batchNotice?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = c.inkBlue)
+            }
+
+            if (queuedItems.isNotEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "待保存清单（${queuedItems.size} 条）",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = c.inkSecondary,
+                    )
+                    QuietDeleteButton(
+                        text = "清空清单",
+                        onClick = {
+                            queuedItems = emptyList()
+                            batchNotice = null
+                        },
+                    )
                 }
-            },
-            enabled = canSubmit,
-            modifier = Modifier.fillMaxWidth(),
-        )
+
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    queuedItems.forEach { item ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "${item.displayTitle} · ${item.amountRaw} ${item.unit}",
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = c.ink,
+                                )
+                                Text(
+                                    text = "${item.takenAt.toLocalParts().formatShortDateTime()} · ${item.route.zhLabel()} · ${item.status.zhLabel()}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = c.inkTertiary,
+                                )
+                            }
+                            QuietDeleteButton(
+                                text = "移除",
+                                onClick = {
+                                    queuedItems = queuedItems.filterNot { it.localKey == item.localKey }
+                                },
+                            )
+                        }
+                    }
+                }
+
+                QuietPrimaryButton(
+                    text = "批量保存（${queuedItems.size} 条）",
+                    onClick = { onSubmitBatch(queuedItems) },
+                    enabled = queuedItems.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
     }
 }
 

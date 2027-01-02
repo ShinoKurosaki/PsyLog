@@ -1,0 +1,4763 @@
+{
+  "sourceName": "psylog-psychiatric-nasal-injectables-catalog",
+  "sourceVersion": "1.1.0",
+  "items": [
+    {
+      "id": "catalog-esketamine-nasal",
+      "displayName": "艾司氯胺酮（鼻喷雾剂）",
+      "genericName": "esketamine",
+      "systematicName": "(2S)-2-(2-chlorophenyl)-2-(methylamino)cyclohexan-1-one",
+      "casNumber": "33643-46-8",
+      "dosageForm": "鼻喷雾剂（28 mg/支，常用单次疗程 56 mg 或 84 mg；盐酸盐 CAS 33795-24-3）",
+      "aliases": [
+        {
+          "alias": "速开朗",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Spravato",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "S-氯胺酮",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Esketamine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "ESK",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "抗抑郁药",
+        "精神科鼻喷剂",
+        "NMDA受体拮抗剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n艾司氯胺酮是氯胺酮的 **S-(+)-对映异构体**，对 **NMDA 谷氨酸受体** 的亲和力约为 R-氯胺酮的 3–4 倍（Ki ≈ 0.3–0.6 μM）。通过非竞争性阻滞中间神经元 NMDA 受体，瞬时促进前额叶谷氨酸爆发释放、激活 **AMPA 受体 → BDNF → mTORC1** 突触新生信号通路，在 **数小时至 24 小时内** 发挥快速抗抑郁与快速缓解急性自杀意念作用，彻底打破传统单胺类抗抑郁药需数周起效的局限。\n\n## 药代动力学与代谢\n- **经鼻黏膜快速吸收**：绝对生物利用度约 **48%**，末次喷雾后 **20–40 分钟** 达峰（Tmax ≈ 0.5 h）；呈双相消除（早期快速分布半衰期约 2–4 h，终末消除半衰期 **7–12 h**）。\n- **代谢**：主要经肝脏 **CYP2B6** 与 **CYP3A4** 代谢为弱活性代谢物去甲艾司氯胺酮（Noresketamine）；血浆蛋白结合率约 43%–45%。",
+        "targets": [
+          {
+            "name": "NMDA Glutamate Receptor (GRIN)",
+            "type": "Ion Channel",
+            "action": "Non-competitive Open-channel Blocker",
+            "affinity": "Ki = 300–600 nM"
+          },
+          {
+            "name": "AMPA / BDNF / mTORC1 Synaptogenesis Pathway",
+            "type": "Pathway",
+            "action": "Indirect Rapid Activator",
+            "affinity": "Downstream signaling"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（FDA REMS / 国家严格精麻管控，必须在医疗机构监护下给药！）\n- **镇静、解离与呼吸抑制黑框警告**：给药后 40 分钟达解离与镇静高峰（通常 90 分钟内消退），**必须在认证医疗机构内给药并现场留观至少 2 小时**；当日严禁驾车或操作危险机械直至次日充足睡眠后。\n- **一过性血压骤升**：约 40 分钟左右收缩压平均升高 7–9 mmHg、舒张压升高 4–6 mmHg；**动脉瘤血管病、动静脉畸形及脑出血病史患者绝对禁用**，给药前血压 > 140/90 mmHg 须先控压。\n- **滥用依赖与泌尿系毒性**：属管制麻醉/精神药品，严禁带离医疗机构自行使用；长期高剂量滥用氯胺酮类物质可致严重溃疡性膀胱炎（间质性膀胱炎）。"
+      },
+      "effects": {
+        "markdown": "革命性的快速起效抗抑郁鼻喷制剂，获批用于成人难治性抑郁障碍（TRD）及伴急性自杀意念或行为的重性抑郁障碍（MDSI），须按标准诱导与维持频率在医护监护下规范使用。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "数小时至 24 小时快速抗抑郁与降自杀风险",
+            "description": "对多种传统口服抗抑郁药无效的 TRD 及急性自杀危机患者可迅速缓解绝望感与抑郁核心症状。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "一过性解离感、空间漂浮感与时间扭曲",
+            "description": "给药后 15–60 分钟常见轻中度抽离感、视听感知变化或梦境般体验，留观 1.5–2 小时内基本恢复。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "头晕、恶心呕吐、镇静、血压升高、鼻腔/咽部麻木感与味觉苦",
+            "description": "给药前至少 2 小时禁食、30 分钟禁水可显著减少恶心呕吐。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "严重高血压危象、深度镇静呼吸抑制与滥用依赖",
+            "description": "合并中枢抑制剂（苯二氮䓬、阿片类、酒精）显著增加过度镇静风险；合并中枢兴奋剂/MAOI 增加血压骤升风险。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2B6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.35
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "经鼻给药绕过首过，系统清除主要依赖 CYP2B6 与 CYP3A4；与苯二氮䓬/阿片/酒精合用加重镇静与解离，与中枢兴奋药或 MAOI 合用需密切监测血压飙升。",
+        "evidenceSourceId": "ev-esketamine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-esketamine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Spravato (esketamine) nasal spray, CIII. Janssen Pharmaceuticals.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=spravato+esketamine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-esketamine-poppk",
+          "section": "PHARMACOLOGY",
+          "citation": "Perez-Ruixo C et al., Population Pharmacokinetics of Esketamine Nasal Spray and Its Metabolite Noresketamine (Clin Pharmacokinet 2021).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33128207/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-esketamine-intranasal",
+          "route": "INTRANASAL",
+          "formulation": "鼻喷雾剂（经鼻黏膜给药，56 / 84 mg 疗程，二室模型）",
+          "v1Liters": 230.0,
+          "clLitersPerHour": 95.0,
+          "v2Liters": 520.0,
+          "q2LitersPerHour": 85.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 4.2,
+          "bioavailabilityF": 0.48,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 8.0,
+            "tmaxHours": 0.5,
+            "referenceDoseMg": 84.0,
+            "referenceCmax": 105.0,
+            "referenceAucInf": 424.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": 30.0,
+            "v2CvPercent": 35.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-esketamine-poppk",
+          "notes": "二室模型反映 84 mg 鼻喷后约 30 min 达峰（~95–115 ng/mL）、早期快速分布消退及约 7–10 h 终末消除。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-midazolam",
+      "displayName": "咪达唑仑（鼻喷雾剂 / 注射液）",
+      "genericName": "midazolam",
+      "systematicName": "8-chloro-6-(2-fluorophenyl)-1-methyl-4H-imidazo[1,5-a][1,4]benzodiazepine",
+      "casNumber": "59467-70-8",
+      "dosageForm": "鼻喷雾剂（Nayzilam 5 mg/喷）/ 肌注与静注注射液（盐酸盐 CAS 59467-96-8）",
+      "aliases": [
+        {
+          "alias": "力月西",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Nayzilam",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Versed",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "咪唑安定",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Midazolam",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "MDZ",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科鼻喷剂",
+        "精神科注射剂",
+        "苯二氮䓬类",
+        "抗癫痫药",
+        "急性激越急救药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n咪达唑仑是水溶性超短效咪唑并苯二氮䓬类 **GABAA 受体正向变构调节剂**（进入生理 pH 血液后分子环闭合成高脂溶性构象，**数分钟内迅猛穿透血脑屏障**），兼具极速抗惊厥、强效急性镇静、抗严重激越及显著顺行性遗忘作用。\n\n## 药代动力学与代谢\n- **鼻喷（Nayzilam）**：用于癫痫集群发作院前急救，相对生物利用度约 **83%**，中位 Tmax 仅 **15–17 分钟**（5 mg 鼻喷 Cmax ≈ 55–71 ng/mL）。\n- **肌注（IM）**：广泛用于精神科急诊极度激越/暴力冲动快速镇静（起效快于肌注劳拉西泮！），生物利用度 >90%，Tmax 约 20–30 min。\n- **代谢与消除**：几乎完全经 **CYP3A4** 羟化为活性代谢物 α-羟咪达唑仑，消除半衰期成人约 **2.5–4.0 h**（肥胖、老年及肝硬化患者延长）。",
+        "targets": [
+          {
+            "name": "GABAA Receptor (BZD Site)",
+            "type": "Ion Channel",
+            "action": "Potent Positive Allosteric Modulator",
+            "affinity": "Ki = 1.5–6.0 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（严格精麻药品管制，呼吸抑制黑框警告）\n- **呼吸暂停与低氧血症**：所有苯二氮䓬中起效最快、呼吸抑制风险最高之一！注射或鼻喷后必须监测血氧饱和度（SpO2）、呼吸频率与气道通畅，备妥复苏与氟马西尼解救设备；与阿片类、酒精或氯氮平/奥氮平肌注叠加极易致呼吸骤停。\n- **强效 CYP3A4 抑制剂禁忌**：酮康唑、伊曲康唑、利托那韦等可大幅延长镇静与呼吸抑制持续时间。\n- **闭角型青光眼禁用**：急性闭角型青光眼禁忌；避免频繁重复给药以防蓄积。"
+      },
+      "effects": {
+        "markdown": "神经精神急诊两大核心利器：鼻喷剂用于急性癫痫集群/持续状态院前急救，肌注剂用于精神科重度激越的快速化学约束（常单用或与氟哌啶醇/氟哌利多联用）。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "极速中止癫痫集群发作与控制重度激越",
+            "description": "鼻喷或肌注 5–10 分钟内即可起效，是无静脉通路时抗惊厥与急性镇静的首选急救方案。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "瞬间镇静入睡与明显记忆空白",
+            "description": "强烈顺行性遗忘使患者事后常不记得急救处置过程。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、构音含糊、鼻腔刺痛流涕（鼻喷）、低血压与共济失调",
+            "description": "鼻喷剂偶引起短暂鼻部灼热或咽部刺激。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "呼吸抑制/呼吸暂停、深昏迷与反常激越",
+            "description": "高龄、慢阻肺或合并酒精/阿片者呼吸抑制风险极高。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.92
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "经典高敏感 CYP3A4 探针底物（~92%）；即使经鼻或肌注绕过首过，强 CYP3A4 抑制剂仍可显著延长清除半衰期与呼吸抑制风险。",
+        "evidenceSourceId": "ev-midazolam-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-midazolam-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Nayzilam (midazolam) nasal spray, CIV; Midazolam HCl Injection.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=nayzilam+midazolam",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-midazolam-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Wermeling DP, Intranasal Midazolam Pharmacokinetics (Epilepsy Behav); Dundee JW et al. IM Midazolam PK.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Nayzilam+intranasal+midazolam+pharmacokinetics+Cmax+Tmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-midazolam-intranasal",
+          "route": "INTRANASAL",
+          "formulation": "鼻喷雾剂（Nayzilam 5 mg 经鼻黏膜给药）",
+          "v1Liters": 65.0,
+          "clLitersPerHour": 15.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 8.0,
+          "bioavailabilityF": 0.83,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 3.0,
+            "tmaxHours": 0.35,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 58.0,
+            "referenceAucInf": 277.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 28.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-midazolam-pk",
+          "notes": "5 mg 鼻喷约 15–25 min 达峰（Cmax ≈ 55–70 ng/mL），消除半衰期约 3 h。"
+        },
+        {
+          "id": "pk-midazolam-im",
+          "route": "INJECTION",
+          "formulation": "肌内注射液（IM，5 mg 急诊镇静/抗惊厥）",
+          "v1Liters": 75.0,
+          "clLitersPerHour": 20.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 5.5,
+          "bioavailabilityF": 0.92,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.6,
+            "tmaxHours": 0.5,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 54.0,
+            "referenceAucInf": 230.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-midazolam-pk",
+          "notes": "5 mg 肌注生物利用度 >90%，约 25–35 min 达峰，起效明显快于肌注劳拉西泮或氟哌啶醇。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-naloxone",
+      "displayName": "纳洛酮（鼻喷雾剂 / 注射液）",
+      "genericName": "naloxone",
+      "systematicName": "(4R,4aS,7aR,12bS)-4a,9-dihydroxy-3-prop-2-enyl-2,4,5,6,7a,13-hexahydro-1H-4,12-methanobenzofuro[3,2-e]isoquinolin-7-one",
+      "casNumber": "465-65-6",
+      "dosageForm": "鼻喷雾剂（Narcan 4 mg/喷）/ 肌注·静注·皮下注射液（0.4 mg/mL；盐酸盐 CAS 357-08-4）",
+      "aliases": [
+        {
+          "alias": "Narcan",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Kloxxado",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸纳洛酮",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Naloxone",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "NLX",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科鼻喷剂",
+        "精神科注射剂",
+        "成瘾急救/阿片受体拮抗剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n纳洛酮是纯竞争性 **阿片受体拮抗剂**，对 **μ-阿片受体（Ki ≈ 1.0 nM）** 亲和力最高，亦拮抗 κ 与 δ 受体。在阿片类药物（海洛因、芬太尼、吗啡、美沙酮、羟考酮等）过量导致致命呼吸抑制时，迅速置换阿片激动剂，**2–5 分钟内恢复自主呼吸与意识**；对未摄入阿片者几乎无任何药理活性。\n\n## 药代动力学与代谢\n- **鼻喷与注射对比**：因口服首过代谢高达 98% 而无效，临床必须经鼻喷、肌注或静注给药。4 mg 鼻喷相对生物利用度约 **45%–50%**，中位 Tmax **15–30 min**（Cmax ≈ 4.8 ng/mL，早期浓度高于 0.4 mg IM）。\n- **短半衰期核心警示**：经肝脏 UGT2B7 迅速葡萄糖醛酸化失活，消除半衰期仅 **1.2–2.0 h**——**显著短于美沙酮、缓释羟考酮等长效阿片类药物**，因此苏醒后极易发生“再麻醉/二次呼吸抑制（Renarcotization）”，必须持续急救监护并按需每隔 2–3 分钟重复给药！",
+        "targets": [
+          {
+            "name": "Mu-Opioid Receptor (OPRM1)",
+            "type": "Receptor",
+            "action": "Potent Competitive Antagonist",
+            "affinity": "Ki = 1.0 nM"
+          },
+          {
+            "name": "Kappa-Opioid Receptor (OPRK1)",
+            "type": "Receptor",
+            "action": "Competitive Antagonist",
+            "affinity": "Ki = 2.3 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **急性催瘾戒断反应**：对阿片生理依赖者可瞬间诱发剧烈戒断反应（烦躁攻击、大汗、剧烈呕吐腹泻、心动过速、血压飙升、极少数并发急性肺水肿或心律失常）；但抢救生命恢复呼吸始终优先！\n- **二次呼吸抑制风险**：纳洛酮作用仅维持 30–90 分钟，急救恢复后**必须立即呼叫急救车并留院观察**，防止长效阿片重新占领受体致再次呼吸停止。\n- **对非阿片过量无效**：对苯二氮䓬、酒精、巴比妥类过量无逆转作用，但疑似混合过量时使用极其安全。"
+      },
+      "effects": {
+        "markdown": "成瘾精神医学与院前急救挽救生命的金标准非处方/处方急救鼻喷与注射药物，操作简便且对无阿片暴露者极度安全。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "紧急逆转阿片过量呼吸抑制与昏迷",
+            "description": "2–5 分钟内恢复自主呼吸驱动、纠正发绀并唤醒意识。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "阿片依赖者苏醒后剧烈戒断不适",
+            "description": "表现为全身疼痛、发冷、恶心、极度焦躁与出汗。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "鼻腔干燥/充血（鼻喷）、头痛、恶心与血压升高",
+            "description": "无阿片暴露者几乎无不适。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "急性催瘾交感风暴与罕见非心源性肺水肿",
+            "description": "需严防苏醒后 1–2 小时内再次陷入呼吸抑制。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT2B7",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.75
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "主要经 UGT2B7 葡萄糖醛酸化迅速清除，CYP 相互作用极小；在阿片依赖者（含丁丙诺啡合用）中可诱发急性阿片戒断反应。",
+        "evidenceSourceId": "ev-naloxone-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-naloxone-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Narcan (naloxone hydrochloride) 4 mg nasal spray.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=narcan+naloxone",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-naloxone-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Krieter P et al., Pharmacokinetic Properties and Human Use Characteristics of an FDA-Approved Intranasal Naloxone Product (J Clin Pharmacol 2016).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27145977/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-naloxone-intranasal-4mg",
+          "route": "INTRANASAL",
+          "formulation": "鼻喷雾剂（Narcan 4 mg 经鼻黏膜急救）",
+          "v1Liters": 320.0,
+          "clLitersPerHour": 140.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 5.5,
+          "bioavailabilityF": 0.46,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1.6,
+            "tmaxHours": 0.45,
+            "referenceDoseMg": 4.0,
+            "referenceCmax": 4.8,
+            "referenceAucInf": 13.1,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-naloxone-pk",
+          "notes": "4 mg 单喷约 20–30 min 达峰（Cmax ≈ 4.8 ng/mL，t1/2 ≈ 1.6–2.0 h），若 2–3 分钟无呼吸恢复需在另一侧鼻孔追加 1 喷。"
+        },
+        {
+          "id": "pk-naloxone-im-04mg",
+          "route": "INJECTION",
+          "formulation": "肌内注射液（IM，0.4 mg 标准急救剂）",
+          "v1Liters": 320.0,
+          "clLitersPerHour": 140.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 6.5,
+          "bioavailabilityF": 0.95,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1.6,
+            "tmaxHours": 0.35,
+            "referenceDoseMg": 0.4,
+            "referenceCmax": 1.0,
+            "referenceAucInf": 2.7,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-naloxone-pk",
+          "notes": "0.4 mg 肌注经典参数（Cmax ≈ 0.9–1.2 ng/mL，t1/2 ≈ 1.5 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-nalmefene",
+      "displayName": "纳美芬（鼻喷雾剂 / 注射液）",
+      "genericName": "nalmefene",
+      "systematicName": "(4R,4aS,7aR,12bS)-3-(cyclopropylmethyl)-7-methylidene-1,2,4,5,6,7a-hexahydro-4,12-methanobenzofuro[3,2-e]isoquinoline-4a,9-diol",
+      "casNumber": "55096-26-9",
+      "dosageForm": "鼻喷雾剂（Opvee 2.7 mg/喷）/ 静脉·肌注注射液（盐酸盐 CAS 58895-64-0）",
+      "aliases": [
+        {
+          "alias": "Opvee",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Selincro",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸纳美芬",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Nalmefene",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科鼻喷剂",
+        "精神科注射剂",
+        "成瘾急救/阿片受体拮抗剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n纳美芬是纳曲酮的 6-亚甲基衍生物，对 **μ-阿片受体** 具有极高竞争性拮抗亲和力（**Ki ≈ 0.24 nM**，约为纳洛酮的 4–5 倍）及部分 κ 受体调节活性。2023 年 FDA 批准其鼻喷雾剂（Opvee，含渗透促进剂十二烷基麦芽糖苷）专门应对**芬太尼及其强效长效合成阿片类似物**过量，兼具快速起效与超长保护期。\n\n## 药代动力学与代谢\n- **高鼻腔生物利用度与长半衰期**：2.7 mg 鼻喷相对肌注生物利用度高达 **~81%**，起效仅需 2.5–5 分钟，中位 Tmax 约 **15 分钟**（Cmax ≈ 11–13 ng/mL）。\n- **消除半衰期长达 10–11 h**：经肝脏 UGT2B7 葡萄糖醛酸化代谢，消除半衰期约 **10.8 h**（约为纳洛酮的 5–7 倍！），极大降低长效阿片过量后的二次呼吸抑制风险。",
+        "targets": [
+          {
+            "name": "Mu-Opioid Receptor (OPRM1)",
+            "type": "Receptor",
+            "action": "Ultra-potent Competitive Antagonist",
+            "affinity": "Ki = 0.24 nM"
+          },
+          {
+            "name": "Kappa-Opioid Receptor (OPRK1)",
+            "type": "Receptor",
+            "action": "Partial Agonist / Antagonist",
+            "affinity": "Ki = 0.08–0.3 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **更持久的急性催瘾戒断**：由于半衰期长达 10–11 小时且 μ 亲和力极强，在阿片依赖者中诱发的急性戒断症状（呕吐、腹痛、激越、高血压、心动过速）**持续时间显著长于纳洛酮**，需做好临床对症支持准备。\n- **医疗观察**：即使半衰期更长，仍须呼叫急救并观察是否需要进一步心肺支持。"
+      },
+      "effects": {
+        "markdown": "面向强效合成阿片（芬太尼类）和长效阿片过量的新一代长效急救鼻喷剂（欧洲另有口服制剂 Selincro 用于减少酒精依赖饮酒量）。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效且持久逆转阿片/芬太尼过量呼吸抑制",
+            "description": "高 μ 亲和力与 10–11 h 长半衰期显著降低反复追加给药及二次呼吸抑制概率。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "阿片依赖者持久戒断不适",
+            "description": "戒断期焦躁与躯体痛感持续时间长于纳洛酮。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "鼻腔不适、头痛、恶心、头晕、潮热与呕吐",
+            "description": "鼻喷局部偶见短暂鼻塞或刺痛。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "持久急性阿片戒断交感风暴与心律失常风险",
+            "description": "有基础冠心病者须严密监护心率与血压。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT2B7",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.75
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "主要经 UGT2B7 结合排泄，半衰期长于纳洛酮；对阿片受体激动剂具持久药效拮抗作用。",
+        "evidenceSourceId": "ev-nalmefene-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-nalmefene-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Opvee (nalmefene) 2.7 mg nasal spray. Indivior / Opiant.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=opvee+nalmefene",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-nalmefene-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Crystal R et al., Pharmacokinetics and Pharmacodynamics of Intranasal Nalmefene (J Clin Pharmacol 2022 / FDA NDA Review).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Opvee+intranasal+nalmefene+pharmacokinetics+2.7+mg",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-nalmefene-intranasal-27mg",
+          "route": "INTRANASAL",
+          "formulation": "鼻喷雾剂（Opvee 2.7 mg 经鼻黏膜急救，二室模型）",
+          "v1Liters": 160.0,
+          "clLitersPerHour": 65.0,
+          "v2Liters": 550.0,
+          "q2LitersPerHour": 85.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 9.0,
+          "bioavailabilityF": 0.81,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 10.8,
+            "tmaxHours": 0.28,
+            "referenceDoseMg": 2.7,
+            "referenceCmax": 11.5,
+            "referenceAucInf": 33.6,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": 30.0,
+            "v2CvPercent": 35.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-nalmefene-pk",
+          "notes": "2.7 mg 含促渗剂鼻喷约 15 min 快速达峰（~11.5 ng/mL），经二室分布后终末消除半衰期约 10–11 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-oxytocin-nasal",
+      "displayName": "缩宫素（催产素鼻喷雾剂）",
+      "genericName": "oxytocin",
+      "systematicName": "1-({(4R,7S,10S,13S,16S,19R)-19-amino-7-(2-amino-2-oxoethyl)-10-(3-amino-3-oxopropyl)-16-(4-hydroxybenzyl)-13-[(1S)-1-methylpropyl]-6,9,12,15,18-pentaoxo-1,2-dithia-5,8,11,14,17-pentaazacycloicosan-4-yl}carbonyl)-L-prolyl-L-leucylglycinamide",
+      "casNumber": "50-56-6",
+      "dosageForm": "鼻喷雾剂（Syntocinon，通常 4 IU/喷，研究常用 24 IU ≈ 0.04 mg；1 IU ≈ 1.67 mcg）",
+      "aliases": [
+        {
+          "alias": "催产素",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Syntocinon",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Oxytocin",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "OXT",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科鼻喷剂",
+        "神经肽激素"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n缩宫素是由下丘脑室旁核与视上核合成的九肽神经激素，高亲和力激动 **缩宫素受体（OXTR，Ki ≈ 1–2 nM）** 并弱激动加压素 V1A 受体。在神经精神科临床研究（超说明书/科研探索领域）中，经鼻喷雾给药被广泛研究用于探索**经嗅球/三叉神经旁路入脑**调节杏仁核情绪加工、社交显著性、孤独症谱系障碍（ASD）社交认知、焦虑依恋及应激皮质醇反应（但大型随机对照临床试验疗效尚存争议，目前尚未获 FDA/NMPA 批准用于精神科适应症）。\n\n## 药代动力学与代谢\n- **极低体循环生物利用度与极短半衰期**：经鼻给药后血液吸收极低（外周 F ≈ 0.5%–1.5%），约 **15–30 分钟** 达血浆峰浓度，随即被血浆与组织氨基肽酶（催产素酶）迅速降解，血浆消除半衰期仅 **5–20 分钟**（约 0.25 h）；部分研究推测其脑脊液或受体下游效应持续 1–2 小时。",
+        "targets": [
+          {
+            "name": "Oxytocin Receptor (OXTR)",
+            "type": "Receptor",
+            "action": "Potent Endogenous Agonist",
+            "affinity": "Ki = 1–2 nM"
+          },
+          {
+            "name": "Vasopressin V1A Receptor (AVPR1A)",
+            "type": "Receptor",
+            "action": "Weak Agonist",
+            "affinity": "Ki ≈ 50–120 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **妊娠期绝对禁忌（用于非产科目的）**：缩宫素强效收缩妊娠子宫平滑肌，**孕妇严禁自行使用任何缩宫素鼻喷雾剂**（可诱发早产、强直性宫缩与胎儿窘迫）！\n- **抗利尿与低钠风险**：因与加压素结构同源，极高剂量或频繁使用具轻度抗利尿活性，偶可致水潴留与低钠血症。\n- **适应症局限**：精神科临床尚处于研究阶段，切勿替代规范的孤独症行为干预或抗焦虑药物治疗。"
+      },
+      "effects": {
+        "markdown": "神经精神科最受关注的鼻喷神经肽研究制剂（常用单次 24 IU ≈ 0.04 mg），外周血浆半衰期极短，主观感受高度依赖个体背景与社交情境。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "社交显著性与应激调节（临床研究探索）",
+            "description": "部分小型研究提示可降低杏仁核威胁反应、调节社交情绪识别，但大型 ASD RCT 尚未证实普适临床获益。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "轻微放松或无明显主观体感",
+            "description": "大多数人在 24 IU 单次喷雾下无显著镇静或欣快感。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "鼻腔刺激、轻度头痛、头晕、面部潮红与轻度恶心",
+            "description": "短期单次使用总体耐受性较好。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "妊娠子宫强直收缩（孕妇禁忌）与极高剂量低钠血症",
+            "description": "育龄女性使用前必须排除妊娠。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "神经肽激素，经肽酶快速降解，无 CYP 药动学相互作用。",
+        "evidenceSourceId": "ev-oxytocin-pk"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-oxytocin-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Quintana DS et al., Advances in the Field of Intranasal Oxytocin Research: Lessons Learned and Future Directions (Mol Psychiatry 2021).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32807845/",
+          "license": "CC BY 4.0"
+        },
+        {
+          "id": "ev-oxytocin-clin",
+          "section": "EFFECTS",
+          "citation": "Sikich L et al., Intranasal Oxytocin in Children and Adolescents with Autism Spectrum Disorder (N Engl J Med 2021).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34644471/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-oxytocin-intranasal-24iu",
+          "route": "INTRANASAL",
+          "formulation": "鼻喷雾剂（经鼻给药，剂量按 mg 计：24 IU = 0.04 mg）",
+          "v1Liters": 12.0,
+          "clLitersPerHour": 33.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 4.5,
+          "bioavailabilityF": 0.01,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 0.25,
+            "tmaxHours": 0.3,
+            "referenceDoseMg": 0.04,
+            "referenceCmax": 16.0,
+            "referenceAucInf": 12.1,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 45.0,
+            "v1CvPercent": 35.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-oxytocin-pk",
+          "notes": "24 IU（0.04 mg = 40 mcg）外周血浆增量极低（F ≈ 1%，峰值增量约 15–20 pg/mL，血浆 t1/2 ≈ 15 min）；注意此处仅模拟外周血浆动力学，不含直接鼻-脑旁路转运。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-loxapine-inhaled",
+      "displayName": "洛沙平（吸入粉雾剂）",
+      "genericName": "loxapine",
+      "systematicName": "2-chloro-11-(4-methylpiperazin-1-yl)dibenzo[b,f][1,4]oxazepine",
+      "casNumber": "1977-10-2",
+      "dosageForm": "肺部热气溶胶吸入粉雾剂（Adasuve 10 mg 单次吸入装置）",
+      "aliases": [
+        {
+          "alias": "Adasuve",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "琥珀酸洛沙平",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Loxapine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科吸入制剂",
+        "抗精神病药",
+        "急性激越急救药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n洛沙平是二苯并氧氮䓬类抗精神病药（结构近似氯氮平但具强 D2 拮抗），高亲和力拮抗 **5-HT2A（Ki ≈ 4 nM）** 与 **多巴胺 D2（Ki ≈ 10 nM）**，并拮抗 H1 与 α1 受体。其专用肺部吸入装置（Adasuve）通过瞬间热汽化形成深肺气溶胶，实现**媲美静脉注射的极速起效（10 分钟内迅速平息精神分裂症或双相 I 型急性激越）**，避免了非自愿肌注创伤。\n\n## 药代动力学与代谢\n- **类静脉极速达峰**：单次吸入 10 mg 后中位 Tmax 仅 **2 分钟（0.03 h）**，平均 Cmax 高达 **257 ng/mL**！随即快速向组织分布，终末消除半衰期约 **6–8 h**。\n- **代谢**：经肝脏 CYP1A2、CYP2D6 和 CYP3A4 转化为活性代谢物 8-羟洛沙平与阿莫沙平（去甲洛沙平）。",
+        "targets": [
+          {
+            "name": "5-HT2A Receptor",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 4 nM"
+          },
+          {
+            "name": "Histamine H1 Receptor",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 5 nM"
+          },
+          {
+            "name": "Dopamine D2 Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 10 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（FDA REMS 黑框警告：支气管痉挛！）\n- **支气管痉挛黑框警告**：吸入可诱发严重支气管痉挛、喘息与呼吸窘迫！**哮喘、COPD 或任何气道高反应病史患者绝对禁用**；必须在配备短效 β2 激动剂（沙丁胺醇雾化）和抢救设备的医疗机构内使用，给药后监测肺部听诊至少 1 小时，24 小时内仅限吸入 1 剂（10 mg）。\n- **老年痴呆相关性精神病黑框警告**：增加全因死亡率；亦具 EPS、低血压与 QTc 监测要求。"
+      },
+      "effects": {
+        "markdown": "无需打针即可在 10 分钟内平复急性精神科激越的创新吸入急救药，起效速度与静脉推注相当，但严格受限于无气道疾病患者且须在院内监护使用。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "10 分钟极速平息急性精神科激越",
+            "description": "获批用于精神分裂症与双相 I 型障碍成人急性激越的无创速效控制。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "迅速镇静平静、口腔苦味",
+            "description": "吸入后数分钟内激越冲动显著退潮，常伴短暂味觉异常。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "味觉障碍（口苦）、镇静、咽喉刺激与轻度头晕",
+            "description": "单次 10 mg 用量下急性 EPS 总体发生率较低。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "急性支气管痉挛/呼吸窘迫与低血压",
+            "description": "严禁用于哮喘/COPD 患者。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "SEIZURE_THRESHOLD_LOWERING",
+          "ANTICHOLINERGIC",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "吸入给药起效极快，清除主要经 CYP1A2/2D6/3A4；与苯二氮䓬合用有过度镇静及呼吸抑制警示，注意强 CYP1A2 抑制剂影响。",
+        "evidenceSourceId": "ev-loxapine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-loxapine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Adasuve (loxapine) inhalation powder 10 mg.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=adasuve+loxapine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-loxapine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Spyker DA et al., Pharmacokinetics of Inhaled Loxapine (Adasuve) in Healthy Volunteers (J Clin Pharmacol 2010).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=inhaled+loxapine+Adasuve+pharmacokinetics+Spyker",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-loxapine-inhaled-10mg",
+          "route": "INHALATION",
+          "formulation": "肺部热气溶胶吸入粉雾剂（Adasuve 10 mg，二室极速模型）",
+          "v1Liters": 32.0,
+          "clLitersPerHour": 55.0,
+          "v2Liters": 360.0,
+          "q2LitersPerHour": 140.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 45.0,
+          "bioavailabilityF": 0.9,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 7.6,
+            "tmaxHours": 0.04,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 230.0,
+            "referenceAucInf": 164.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": 30.0,
+            "v2CvPercent": 35.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-loxapine-pk",
+          "notes": "肺部深吸入 10 mg 约 2 分钟即达 ~230–257 ng/mL 高峰，随后经二室快速组织分布，终末半衰期约 7–8 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-paliperidone-palmitate",
+      "displayName": "棕榈酸帕利哌酮（善思达 / 善妥达）",
+      "genericName": "paliperidone palmitate",
+      "systematicName": "[3-[2-[4-(6-fluoro-1,2-benzoxazol-3-yl)piperidin-1-yl]ethyl]-2-methyl-4-oxo-6,7,8,9-tetrahydropyrido[1,2-a]pyrimidin-9-yl] hexadecanoate",
+      "casNumber": "199739-10-1",
+      "dosageForm": "纳米晶体长效肌注悬液：1个月剂型（善思达 PP1M 75/100/150 mg eq.）/ 3个月剂型（善妥达 PP3M 175–525 mg eq.）/ 6个月剂型（PP6M）",
+      "aliases": [
+        {
+          "alias": "善思达",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "善妥达",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Invega Sustenna",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Invega Trinza",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Invega Hafyera",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Paliperidone Palmitate",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "PP1M / PP3M",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "长效抗精神病注射剂 (LAI)",
+        "抗精神病药",
+        "非典型抗精神病药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n棕榈酸帕利哌酮是 **帕利哌酮（9-羟利培酮，利培酮的主要活性代谢物）** 的极微溶棕榈酸酯纳米晶体水悬液。深部肌注后在局部缓慢溶出并被组织酯酶水解为活性帕利哌酮，高亲和力拮抗 **5-HT2A（Ki ≈ 1.2 nM）** 与 **多巴胺 D2（Ki ≈ 4.0 nM）** 及 α1/α2 受体，极低胆碱能 M1 亲和力，是目前全球临床循证最丰富、可从 **1 月剂 → 3 月剂 → 6 月剂** 无缝升级的第二代长效抗精神病针剂。\n\n## 药代动力学与代谢（典型翻转动力学 Flip-flop Kinetics）\n- **PP1M（善思达 1 月剂）**：无需起始口服桥接！通过第 1 天三角肌 150 mg（234 mg 棕榈酸盐）+ 第 8 天三角肌 100 mg（156 mg 棕榈酸盐）两针负荷迅速达治疗窗，随后每月 1 针；中位 **Tmax 约 13 天**，表观消除半衰期 **25–49 天**（三角肌吸收较臀肌快，峰浓度高 11%–28%）。\n- **PP3M（善妥达 3 月剂）**：经 PP1M 稳定 ≥4 个月后转换，每 3 个月仅需 1 针！中位 **Tmax 约 30–33 天**，表观半衰期长达 **84–139 天**。\n- **肾脏排泄为主**：帕利哌酮约 59% 以原形经肾排泄，几乎不经 CYP 代谢（CYP 相互作用极少），但中重度肾损（CrCL < 50 mL/min）不建议使用。",
+        "targets": [
+          {
+            "name": "5-HT2A Receptor (via Paliperidone)",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 1.2 nM"
+          },
+          {
+            "name": "Dopamine D2 Receptor (via Paliperidone)",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 4.0 nM"
+          },
+          {
+            "name": "Alpha-1A Adrenoceptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 2.5–10 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **高泌乳素血症与 EPS**：与利培酮类似，催乳素升高明显（闭经、溢乳、性功能障碍、长期骨密度下降）且高剂量可致静坐不能或帕金森样 EPS。\n- **不可逆长效滞留**：由于药物在肌肉储库持续释放数周至数月，首次启用前必须先口服帕利哌酮或利培酮验证耐受性无过敏/严重不良反应。\n- **肾功能要求**：轻度肾损（CrCL 50–80 mL/min）PP1M 负荷剂量需下调（100 mg + 75 mg），CrCL < 50 mL/min 避免使用；亦有轻度 QTc 延长与代谢体重增加监测要求。"
+      },
+      "effects": {
+        "markdown": "大幅提升精神分裂症与分裂情感障碍长期依从性、显著降低复发住院率的标杆型第二代 LAI，支持 1 个月、3 个月乃至 6 个月超长给药间隔。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "长期平稳预防精神分裂症复发",
+            "description": "消除每日漏服隐患，血药波动远小于口服制剂，大幅降低再住院率。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "注射局部轻微酸胀、症状长周期稳定",
+            "description": "无须每日服药提醒，生活回归度高。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "注射部位疼痛硬结、高泌乳素、体重增加、静坐不能与轻度嗜睡",
+            "description": "高剂量组 EPS 与催乳素相关闭经/溢乳更常见。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "NMS、迟发性运动障碍、QTc 延长与肾损蓄积",
+            "description": "若发生严重不良反应，血药需数周至数月才缓慢回落，需持续支持处理。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "P-gp",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.4
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "帕利哌酮肝 CYP 代谢极少（主要经肾排泄及 P-gp 转运），不受多数 CYP 抑制剂干扰；但卡马西平等强 P-gp/酶诱导剂可使暴露量下降约 37%。",
+        "evidenceSourceId": "ev-pp-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-pp-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Invega Sustenna (1-month) & Invega Trinza (3-month) paliperidone palmitate.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=paliperidone+palmitate",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-pp-poppk",
+          "section": "PHARMACOLOGY",
+          "citation": "Samtani MN et al., Population Pharmacokinetics of Intramuscular Paliperidone Palmitate (Clin Pharmacokinet 2009); Magnusson et al. PP3M PopPK (2017).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19725593/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-paliperidone-palmitate-1m",
+          "route": "INJECTION",
+          "formulation": "1个月长效肌注悬液（善思达 PP1M，按帕利哌酮等效 mg 计，如 75/100/150 mg）",
+          "v1Liters": 390.0,
+          "clLitersPerHour": 5.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.000877,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": 2,
+          "transitRatePerHour": 0.02948,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 790.0,
+            "tmaxHours": 312.0,
+            "referenceDoseMg": 100.0,
+            "referenceCmax": 14.15,
+            "referenceAucInf": 20000.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 28.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-pp-poppk",
+          "notes": "按中国说明书标注的帕利哌酮等效剂量（75/100/150 mg，对应美国标示棕榈酸盐 117/156/234 mg）参数化。翻转动力学平滑释药（中位 Tmax ≈ 13 天 ≈ 312 h，表观 t1/2 ≈ 33 天，治疗参考窗 20–60 ng/mL）。（采用双速率渡越→慢释储库模型：ktr=0.02948/h 控制平滑达峰，ka=0.000877/h 精确锁定终末半衰期 ≈ 32.9 天。）"
+        },
+        {
+          "id": "pk-paliperidone-palmitate-3m",
+          "route": "INJECTION",
+          "formulation": "3个月长效肌注悬液（善妥达 PP3M，按帕利哌酮等效 mg 计，如 350/525 mg）",
+          "v1Liters": 390.0,
+          "clLitersPerHour": 5.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.000321,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": 2,
+          "transitRatePerHour": 0.007,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2160.0,
+            "tmaxHours": 790.0,
+            "referenceDoseMg": 350.0,
+            "referenceCmax": 18.54,
+            "referenceAucInf": 70000.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-pp-poppk",
+          "notes": "PP3M 3 个月超长效肌注（Tmax ≈ 30–33 天 ≈ 750–800 h，表观消除半衰期约 90 天）；必须先经 PP1M 稳定 ≥4 个月方可转换。（采用双速率渡越→慢释储库模型：ktr=0.007/h 控制平滑达峰，ka=0.000321/h 精确锁定终末半衰期 ≈ 90.0 天。）"
+        }
+      ]
+    },
+    {
+      "id": "catalog-aripiprazole-monohydrate-lai",
+      "displayName": "阿立哌唑一水合物长效肌注（安律凡长效针）",
+      "genericName": "aripiprazole monohydrate",
+      "systematicName": "7-[4-[4-(2,3-dichlorophenyl)piperazin-1-yl]butoxy]-3,4-dihydro-1H-quinolin-2-one hydrate",
+      "casNumber": "851220-85-4",
+      "dosageForm": "冻干微晶长效肌注悬液：1个月剂型（Abilify Maintena 300/400 mg）/ 2个月剂型（Abilify Asimtufii 720/960 mg）",
+      "aliases": [
+        {
+          "alias": "Abilify Maintena",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Abilify Asimtufii",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "阿立哌唑长效针",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Aripiprazole Monohydrate LAI",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "长效抗精神病注射剂 (LAI)",
+        "抗精神病药",
+        "非典型抗精神病药",
+        "心境稳定剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n阿立哌唑一水合物微晶水悬液深部肌注后缓慢溶解释放出活性阿立哌唑（**D2/D3 部分激动剂 + 5-HT1A 部分激动 + 5-HT2A 拮抗**），获批用于**精神分裂症维持治疗与双相 I 型障碍单药维持治疗**，是代谢负担最低、几乎不升高催乳素且支持双相 I 型维持的王牌第二代 LAI。\n\n## 药代动力学与代谢\n- **起始方案**：单针 400 mg 起始需配合 **14 天口服阿立哌唑桥接**（现亦获批“两针起始方案”：第 1 天在不同部位各打 1 针 400 mg + 仅单次口服 20 mg，无需连服 14 天！）。\n- **翻转动力学**：中位 **Tmax 约 5–7 天**（三角肌约 4 天，臀肌约 6–7 天），表观终末消除半衰期约 **30–46 天**（400 mg 达稳态约需 4 次月针）；经 CYP2D6 与 CYP3A4 清除，CYP2D6 慢代谢者常规减量为 300 mg/月。",
+        "targets": [
+          {
+            "name": "Dopamine D2 Receptor",
+            "type": "Receptor",
+            "action": "Partial Agonist",
+            "affinity": "Ki = 0.34–1.6 nM"
+          },
+          {
+            "name": "5-HT1A Receptor",
+            "type": "Receptor",
+            "action": "Partial Agonist",
+            "affinity": "Ki = 1.7–5.6 nM"
+          },
+          {
+            "name": "5-HT2A Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 3.4–8.7 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **静坐不能与冲动控制障碍**：同口服阿立哌唑，须随访静坐不能、轻度失眠及罕见病理性赌博/冲动行为。\n- **CYP2D6 / CYP3A4 剂量调整**：CYP2D6 慢代谢者或联用强效 CYP2D6/CYP3A4 抑制剂超过 14 天时，月剂量由 400 mg 下调至 300 mg（双重抑制/PM+抑制剂降至 200 mg）；联用强效 CYP3A4 诱导剂（卡马西平）超过 14 天禁用该长效剂型。"
+      },
+      "effects": {
+        "markdown": "代谢友好、低镇静、不升催乳素且兼治精神分裂症与双相 I 型维持的月剂/双月剂长效针，适合重视体重管理与日间清醒度的中青年患者。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "精神分裂症与双相 I 型障碍长效维持预防",
+            "description": "每月或每两月 1 针平稳防复发，同时保持良好认知与社交功能。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "无明显日间困倦、偶伴轻度焦躁感",
+            "description": "注射局部轻微酸痛，全身镇静负担远低于奥氮平或第一代油剂。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "静坐不能、注射部位疼痛、轻度体重变化与失眠",
+            "description": "代谢与高泌乳素不良反应显著低于帕利哌酮与奥氮平 LAI。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "冲动控制障碍、TD 与 NMS",
+            "description": "首次打针前须经口服阿立哌唑确认耐受。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "长效微晶混悬肌注，系统清除同口服阿立哌唑（CYP2D6 + CYP3A4）；若合用强 2D6/3A4 抑制剂超过 14 天，说明书要求按阶梯下调维持针剂量，避免联用强诱导剂。",
+        "evidenceSourceId": "ev-ari-lai-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-ari-lai-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Abilify Maintena (aripiprazole) extended-release injectable suspension.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=abilify+maintena",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-ari-lai-poppk",
+          "section": "PHARMACOLOGY",
+          "citation": "Mallikaarjun S et al., Pharmacokinetics, Tolerability and Safety of Aripiprazole Once-Monthly (Schizophr Res 2013).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23850076/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-aripiprazole-monohydrate-1m",
+          "route": "INJECTION",
+          "formulation": "1个月长效肌注悬液（Abilify Maintena 400 mg，CYP2D6 正常代谢）",
+          "v1Liters": 350.0,
+          "clLitersPerHour": 3.5,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.0011,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 720.0,
+            "tmaxHours": 240.0,
+            "referenceDoseMg": 400.0,
+            "referenceCmax": 95.0,
+            "referenceAucInf": 114286.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 28.0,
+            "kaCvPercent": 42.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-ari-lai-poppk",
+          "notes": "400 mg 月剂肌注翻转动力学近似模型（单针约 7–14 天达峰，表观终末半衰期约 30–40 天；连续 4 个月达稳态后谷浓度维持在 150–250 ng/mL）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-aripiprazole-lauroxil",
+      "displayName": "阿立哌唑月桂酰基（Aristada）",
+      "genericName": "aripiprazole lauroxil",
+      "systematicName": "[7-[4-[4-(2,3-dichlorophenyl)piperazin-1-yl]butoxy]-2-oxo-3,4-dihydroquinolin-1-yl]methyl dodecanoate",
+      "casNumber": "1259305-29-7",
+      "dosageForm": "长效前药肌注悬液（441 / 662 / 882 / 1064 mg，覆盖 4 周 / 6 周 / 8 周间隔；配套 Aristada Initio 675 mg 单日启动针）",
+      "aliases": [
+        {
+          "alias": "Aristada",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Aristada Initio",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "月桂酰阿立哌唑",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Aripiprazole Lauroxil",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "长效抗精神病注射剂 (LAI)",
+        "抗精神病药",
+        "非典型抗精神病药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n阿立哌唑月桂酰基是阿立哌唑的 **N-羟甲基月桂酸酯前药**，肌注后在组织内缓慢溶出，经两步水解（酯酶裂解生成 N-羟甲基阿立哌唑 → 迅速自发水解）持续稳定释放活性阿立哌唑，提供极灵活的 **4 周、6 周或 8 周（1064 mg）** 长效给药周期。\n\n## 药代动力学与代谢\n- **延迟缓慢释放**：单针常规 Aristada 需约 5–6 天才开始在血浆中明显上升，中位 **Tmax 约 41 天**（因此常规起始需配 21 天口服桥接，或采用纳米晶启动针 **Aristada Initio 675 mg** + 单次 30 mg 口服实现当日快速起效！）。\n- **长表观半衰期**：表观消除半衰期高达 **53.9–57.2 天**（多剂稳态），漏针宽容窗口极宽。",
+        "targets": [
+          {
+            "name": "Dopamine D2 Receptor (via Aripiprazole)",
+            "type": "Receptor",
+            "action": "Partial Agonist",
+            "affinity": "Ki = 0.34–1.6 nM"
+          },
+          {
+            "name": "5-HT1A / 5-HT2A Receptors (via Aripiprazole)",
+            "type": "Receptor",
+            "action": "Partial Agonist / Antagonist",
+            "affinity": "Ki = 1.7–8.7 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **与阿立哌唑同类安全谱**：监测静坐不能、冲动控制障碍及 CYP2D6/3A4 药物相互作用；CYP2D6 慢代谢者建议选用较低剂型（如 441 mg/月），并避免联用强效 CYP3A4 诱导剂。\n- **禁止混淆 Initio 与常规剂型**：Aristada Initio 仅限单次启动/重启使用，不可用于常规维持注射。"
+      },
+      "effects": {
+        "markdown": "灵活覆盖 1 个月、1.5 个月及 2 个月给药周期的前药型阿立哌唑 LAI，血药曲线极为平滑且漏针补打窗口宽松。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "精神分裂症超平稳长效维持",
+            "description": "882 mg 每 6 周或 1064 mg 每 2 个月给药显著减轻复诊注射负担。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "代谢友好、无明显镇静",
+            "description": "延续阿立哌唑低嗜睡与低催乳素优势。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "静坐不能、注射部位酸痛与轻度失眠",
+            "description": "最常见不良反应为静坐不能。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "冲动控制障碍、TD 与 NMS",
+            "description": "首次给药前必须验证口服阿立哌唑耐受性。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "前药经酯酶水解为阿立哌唑后，系统清除完全依赖 CYP2D6 与 CYP3A4；长期合用强 CYP2D6/3A4 抑制剂或强诱导剂需按说明书调整剂量档位。",
+        "evidenceSourceId": "ev-ari-lauroxil-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-ari-lauroxil-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Aristada (aripiprazole lauroxil) extended-release injectable suspension. Alkermes.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=aristada+aripiprazole+lauroxil",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-ari-lauroxil-poppk",
+          "section": "PHARMACOLOGY",
+          "citation": "Hard ML et al., Population Pharmacokinetics of Aripiprazole Lauroxil in Patients with Schizophrenia (Clin Pharmacokinet 2017).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28210975/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-aripiprazole-lauroxil-im",
+          "route": "INJECTION",
+          "formulation": "长效前药肌注悬液（Aristada 882 mg 每 6 周，按标示前药 mg 计，输出活性阿立哌唑浓度）",
+          "v1Liters": 520.0,
+          "clLitersPerHour": 5.2,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.000533,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": 72.0,
+          "infusionDurationHours": null,
+          "transitCount": 3,
+          "transitRatePerHour": 0.0072,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1300.0,
+            "tmaxHours": 984.0,
+            "referenceDoseMg": 882.0,
+            "referenceCmax": 65.93,
+            "referenceAucInf": 169615.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 36.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 42.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-ari-lauroxil-poppk",
+          "notes": "按前药标示 mg（882 mg 约含 600 mg 阿立哌唑等效物）输出活性阿立哌唑浓度；3 级转运室 + 3 天滞后体现其延迟起释、约 41 天达峰（~984 h）及超长消除特征。（采用双速率渡越→慢释储库模型：ktr=0.0072/h 控制平滑达峰，ka=0.000533/h 精确锁定终末半衰期 ≈ 54.2 天。）"
+        }
+      ]
+    },
+    {
+      "id": "catalog-olanzapine-pamoate",
+      "displayName": "双羟萘酸奥氮平长效肌注（Zyprexa Relprevv）",
+      "genericName": "olanzapine pamoate",
+      "systematicName": "4,4'-methylenebis(3-hydroxy-2-naphthoic acid); 2-methyl-4-(4-methylpiperazin-1-yl)-10H-thieno[2,3-b][1,5]benzodiazepine",
+      "casNumber": "221373-18-8",
+      "dosageForm": "长效深部臀肌注射微晶悬液（210 / 300 / 405 mg 奥氮平等效剂量，每 2 周或 4 周 1 针）",
+      "aliases": [
+        {
+          "alias": "Zyprexa Relprevv",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "ZypAdhera",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "奥氮平长效针",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Olanzapine Pamoate",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "长效抗精神病注射剂 (LAI)",
+        "抗精神病药",
+        "非典型抗精神病药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n双羟萘酸奥氮平是奥氮平与双羟萘酸形成的水难溶盐晶体悬液，深部臀肌注射后缓慢解离释放游离 **奥氮平**（强效 5-HT2A/D2/H1/M1/5-HT2C 拮抗剂），无需口服桥接即可维持强大抗精神病疗效。\n\n## 药代动力学与代谢\n- **缓慢肌肉溶出 vs 遇血极速溶解（PDSS 机制）**：正常深部肌肉注射后中位 **Tmax 约 2–7 天**，表观消除半衰期长达 **约 30 天**（远长于口服的 ~30 h），约 3 个月达稳态。但双羟萘酸盐**在血液中的溶解度远高于肌肉组织液**——一旦注射过程意外刺破血管或药物渗入血管，大量奥氮平会瞬间溶解释放引发急性过量样 **注射后谵妄/镇静综合征（PDSS）**！",
+        "targets": [
+          {
+            "name": "Histamine H1 / Muscarinic M1 Receptors",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 0.11 / 2.5 nM"
+          },
+          {
+            "name": "5-HT2A / Dopamine D2 Receptors",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 3.7 / 34 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（极严格黑框警告：PDSS 注射后强制 3 小时留观！）\n- **注射后谵妄/镇静综合征（PDSS，发生率约 0.07%/针，约 1.4%/患者）**：表现为注射后（多数在 1 小时内，少数达 3 小时）突发严重镇静昏迷、意识混乱、构音障碍、共济失调、谵妄或癫痫，近似急性大剂量奥氮平过量！**每打完一针必须在具备急救条件的认证机构连续留观至少 3 小时，离开时须有专人陪同且当日禁驾车**。\n- **重度代谢风险与吸烟 CYP1A2 效应**：同口服奥氮平，密切监测体重、空腹血糖与血脂；戒烟可显著升高奥氮平血药浓度。"
+      },
+      "effects": {
+        "markdown": "疗效极强（保留奥氮平强效抗精神病优势）且无需口服桥接的长效肌注剂，但因 PDSS 每次注射后强制 3 小时留观及显著代谢增重风险，多保留用于对其他 LAI 疗效欠佳者。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效精神分裂症长效防复发控制",
+            "description": "每 2–4 周深部臀肌注射 1 次即可提供高强度、无漏服的抗精神病覆盖。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "镇静感与食欲上升",
+            "description": "延续奥氮平的代谢与镇静体感。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "体重显著增加、高血糖/血脂异常、嗜睡、口干与注射痛",
+            "description": "长期需配合代谢监测甚至联用二甲双胍保护。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "PDSS（注射后谵妄/深镇静综合征）与 DKA",
+            "description": "每次注射后 3 小时现场监护不可省略。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.6
+          },
+          {
+            "enzyme": "UGT1A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "SEIZURE_THRESHOLD_LOWERING",
+          "ANTICHOLINERGIC",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "长效肌注释药后的系统清除路径同口服奥氮平（主要经 CYP1A2）：氟伏沙明、吸烟状态改变或卡马西平会显著影响稳态浓度；注射后需观察注射后谵妄/镇静综合征（PDSS）。",
+        "evidenceSourceId": "ev-olz-lai-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-olz-lai-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Zyprexa Relprevv (olanzapine) extended-release injectable suspension.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=zyprexa+relprevv",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-olz-lai-poppk",
+          "section": "PHARMACOLOGY",
+          "citation": "Lobo ED et al., Population Pharmacokinetics of Olanzapine Long-Acting Injection (Clin Pharmacokinet 2010).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=olanzapine+pamoate+population+pharmacokinetics+PDSS",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-olanzapine-pamoate-im",
+          "route": "INJECTION",
+          "formulation": "长效深部臀肌注射悬液（Zyprexa Relprevv 300/405 mg，非吸烟成人）",
+          "v1Liters": 800.0,
+          "clLitersPerHour": 17.5,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.001,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 720.0,
+            "tmaxHours": 144.0,
+            "referenceDoseMg": 405.0,
+            "referenceCmax": 20.0,
+            "referenceAucInf": 23143.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 42.0,
+            "v1CvPercent": 32.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-olz-lai-poppk",
+          "notes": "405 mg 每 4 周深部臀肌注射正常溶出翻转模型（表观半衰期约 30 天，稳态目标治疗窗 20–80 ng/mL）；异常血管内渗漏所致 PDSS 属于突发急性过量事件，不在常规溶出曲线内。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-haloperidol-decanoate",
+      "displayName": "癸酸氟哌啶醇（长效油剂注射液）",
+      "genericName": "haloperidol decanoate",
+      "systematicName": "[4-(4-chlorophenyl)-1-[4-(4-fluorophenyl)-4-oxobutyl]piperidin-4-yl] decanoate",
+      "casNumber": "74050-97-8",
+      "dosageForm": "芝麻油深部肌注长效注射液（50 mg/mL 或 100 mg/mL 氟哌啶醇等效剂量，每 4 周 1 针）",
+      "aliases": [
+        {
+          "alias": "安度利可",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Haldol Decanoate",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "长效氟哌啶醇",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Haloperidol Decanoate",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "长效抗精神病注射剂 (LAI)",
+        "抗精神病药",
+        "典型抗精神病药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n癸酸氟哌啶醇是高效价第一代抗精神病药 **氟哌啶醇** 与癸酸形成的极高亲脂性酯类，溶解于芝麻油中。采用 Z-轨迹法深部臀肌注射后缓慢向水相扩散并被血浆/组织酯酶水解为活性氟哌啶醇（强效 **D2 受体拮抗剂，Ki = 0.7 nM**），是全球循证最充分、成本最低廉的第一代长效抗精神病针剂（通常按口服日剂量的 10–20 倍作为 4 周 1 针的维持剂量）。\n\n## 药代动力学与代谢\n- **典型油剂翻转动力学**：深部肌注后约 **3–9 天（中位 6 天）** 达峰，表观消除半衰期长达 **约 3 周（~21 天 = 504 h）**，每 4 周给药约需 3–4 个月达稳态（TDM 目标 1–10 ng/mL）。绝对禁止静脉注射！",
+        "targets": [
+          {
+            "name": "Dopamine D2 Receptor (via Haloperidol)",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 0.7 nM"
+          },
+          {
+            "name": "Alpha-1A Adrenoceptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 6.9 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **高发 EPS 与迟发性运动障碍（TD）**：锥体外系反应（肌强直、震颤、静坐不能）及长期 TD 风险显著高于第二代 LAI，须定期 AIMS 评估并尽量维持最低有效剂量。\n- **严禁静脉注射**：油性载体误入静脉可致致命肺油栓塞及严重心律失常（QTc 延长/TdP）。\n- **恶性综合征（NMS）与帕金森病禁忌**：高热肌强直 CK 暴升立即急诊；帕金森病与路易体痴呆禁用。"
+      },
+      "effects": {
+        "markdown": "经典经济、疗效强劲的第一代 4 周长效针，几乎不致体重代谢紊乱，但 EPS、高泌乳素及长期迟发性运动障碍风险需严密监控。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "精神分裂症低成本长效防复发",
+            "description": "每月 1 针强效控制阳性症状，代谢增重极少。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "少镇静但易感肢体僵硬或情绪发木",
+            "description": "注射后第 1 周血药峰期 EPS 体感最易显现。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "震颤僵直、静坐不能、高泌乳素与注射油剂硬结",
+            "description": "常需低剂量口服苯海索或普萘洛尔按需对症处理。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "迟发性运动障碍（TD）、NMS 与误静注油栓/QTc 延长",
+            "description": "不可逆长效滞留，启用前务必先口服氟哌啶醇测试耐受性。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.35
+          },
+          {
+            "enzyme": "UGT1A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.75
+          }
+        ],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "HYPONATREMIA",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "油剂水解生成氟哌啶醇后经 CYP3A4/2D6/UGT 清除；长期合用强 2D6/3A4 抑制剂或强诱导剂会改变稳态暴露，注意 QTc 延长叠加。",
+        "evidenceSourceId": "ev-hal-dec-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-hal-dec-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Haldol Decanoate (haloperidol decanoate) injection.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=haloperidol+decanoate",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-hal-dec-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Beresford R & Ward A, Haloperidol Decanoate: A Preliminary Review of Its Pharmacodynamic and Pharmacokinetic Properties (Drugs 1987).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3297614/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-haloperidol-decanoate-im-4w",
+          "route": "INJECTION",
+          "formulation": "芝麻油深部肌注长效注射液（按氟哌啶醇等效 mg 计，每 4 周 1 针）",
+          "v1Liters": 900.0,
+          "clLitersPerHour": 32.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.001375,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": 2,
+          "transitRatePerHour": 0.0579,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 504.0,
+            "tmaxHours": 144.0,
+            "referenceDoseMg": 100.0,
+            "referenceCmax": 3.69,
+            "referenceAucInf": 3125.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-hal-dec-pk",
+          "notes": "100 mg 氟哌啶醇等效油剂每 4 周肌注翻转动力学模型（约 6–8 天达峰，峰浓度 ~4–6 ng/mL，表观消除半衰期约 3 周）。（采用双速率渡越→慢释储库模型：ktr=0.0579/h 控制平滑达峰，ka=0.001375/h 精确锁定终末半衰期 ≈ 21.0 天。）"
+        }
+      ]
+    },
+    {
+      "id": "catalog-fluphenazine-decanoate",
+      "displayName": "癸酸氟奋乃静（长效油剂注射液）",
+      "genericName": "fluphenazine decanoate",
+      "systematicName": "2-[4-[3-[2-(trifluoromethyl)phenothiazin-10-yl]propyl]piperazin-1-yl]ethyl decanoate",
+      "casNumber": "5002-47-1",
+      "dosageForm": "芝麻油深部肌注/皮下长效注射液（25 mg/mL，每 2–4 周 1 针）",
+      "aliases": [
+        {
+          "alias": "Prolixin Decanoate",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Modecate",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "长效氟奋乃静",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Fluphenazine Decanoate",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "长效抗精神病注射剂 (LAI)",
+        "抗精神病药",
+        "典型抗精神病药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n癸酸氟奋乃静是哌嗪类高效价第一代吩噻嗪抗精神病药 **氟奋乃静** 的癸酸酯油剂，极强效拮抗 **多巴胺 D2 受体（Ki ≈ 0.3–0.8 nM）**，并具中等 α1 与 H1 阻滞。相比癸酸氟哌啶醇起效更快，但半衰期较短、每 2–3 周常需注射 1 次。\n\n## 药代动力学与代谢\n- **早期初始峰 + 持续释放**：深部肌注后 24 小时内即可出现初始血药峰（早期游离药释放，易在注射后 1–3 天触发急性 EPS！），随后进入油剂缓释平台，单剂表观半衰期约 **7–10 天**（多剂稳态延至约 14 天）。经肝脏 CYP2D6 等代谢。",
+        "targets": [
+          {
+            "name": "Dopamine D2 Receptor (via Fluphenazine)",
+            "type": "Receptor",
+            "action": "Ultra-potent Antagonist",
+            "affinity": "Ki = 0.5 nM"
+          },
+          {
+            "name": "5-HT2A / Alpha-1A Receptors",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 3.5–9 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **极高 EPS 与 TD 风险**：所有抗精神病药中急性肌张力障碍、静坐不能及药物性帕金森症发生率最高之一，尤其在注射后 24–72 小时峰期最突出。\n- **严禁静注**：芝麻油载体严禁静脉给药；需防范 NMS、直立性低血压、白细胞减少及吩噻嗪类光敏/色素沉着。"
+      },
+      "effects": {
+        "markdown": "起效较快且价格低廉的经典高效价第一代 2–3 周长效油剂，但早期峰期 EPS 发生率高，现代临床在条件允许时常优先选择第二代 LAI。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "精神分裂症强效长效维持",
+            "description": "每 2–4 周注射 1 次，24–72 小时内迅速发挥抗精神病作用。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "注射后数日易感肌肉僵硬或焦躁",
+            "description": "镇静感较氯丙嗪轻，但锥体外系体感明显。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "高频 EPS（肌强直/静坐不能/震颤）、高泌乳素与口干低血压",
+            "description": "常需谨慎剂量滴定与抗 EPS 预案。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "迟发性运动障碍（TD）、NMS 与胆汁淤积/血液学异常",
+            "description": "长期用药须定期监测 AIMS 与血常规。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.7
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.45
+          }
+        ],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ANTICHOLINERGIC",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "吩噻嗪类长效油剂，释放的氟奋乃静高度依赖 CYP2D6 清除且具中度 CYP2D6 抑制作用；与强 2D6 抑制剂合用显著增加锥体外系与 QTc 风险。",
+        "evidenceSourceId": "ev-flu-dec-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-flu-dec-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Fluphenazine Decanoate Injection, USP (25 mg/mL).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=fluphenazine+decanoate",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-flu-dec-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Jann MW et al., Clinical Pharmacokinetics of Depot Antipsychotics (Clin Pharmacokinet 1985); Midha et al.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=fluphenazine+decanoate+pharmacokinetics+half-life+Tmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-fluphenazine-decanoate-im",
+          "route": "INJECTION",
+          "formulation": "芝麻油深部肌注长效注射液（25 mg 每 2–3 周）",
+          "v1Liters": 1200.0,
+          "clLitersPerHour": 85.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.0034,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 204.0,
+            "tmaxHours": 42.0,
+            "referenceDoseMg": 25.0,
+            "referenceCmax": 1.0,
+            "referenceAucInf": 294.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 45.0,
+            "v1CvPercent": 35.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-flu-dec-pk",
+          "notes": "25 mg 油剂翻转动力学模型（一室慢吸收 ka = 0.0034 h^-1 对应表观半衰期约 8.5 天，约 1.5–2 天达峰 ~0.9–1.2 ng/mL，稳态治疗窗约 0.5–2.0 ng/mL）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-flupentixol-decanoate",
+      "displayName": "癸酸氟哌噻吨（复康素长效油剂）",
+      "genericName": "flupentixol decanoate",
+      "systematicName": "2-[4-[(3Z)-3-[2-(trifluoromethyl)thioxanthen-9-ylidene]propyl]piperazin-1-yl]ethyl decanoate",
+      "casNumber": "30909-51-4",
+      "dosageForm": "植物油深部肌注长效注射液（20 mg/mL，每 2–4 周 1 针）",
+      "aliases": [
+        {
+          "alias": "复康素",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Depixol",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Fluanxol Depot",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "长效氟哌噻吨",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Flupentixol Decanoate",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "长效抗精神病注射剂 (LAI)",
+        "抗精神病药",
+        "典型抗精神病药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n癸酸氟哌噻吨是噻吨类经典第一代抗精神病药 **顺式-氟哌噻吨（cis-Flupentixol）** 的长效癸酸酯油剂（中国临床常用名“复康素”）。同时强效拮抗 **多巴胺 D1 与 D2 受体（Ki ≈ 1–4 nM）** 以及 **5-HT2A 受体（Ki ≈ 2 nM）**，相比纯镇静型第一代药物具有一定**轻度激活、改善淡漠退缩与情绪低落**的临床特征（低剂量口服剂型在欧洲亦用于轻中度抑郁）。\n\n## 药代动力学与代谢\n- **油剂翻转释放**：肌注后缓慢水解为活性氟哌噻吨，中位 **Tmax 约 4–10 天（平均 ~7 天）**，表观消除半衰期约 **17–21 天**，通常每 2–4 周深部臀肌注射 20–40 mg（TDM 目标约 1–10 ng/mL）。",
+        "targets": [
+          {
+            "name": "Dopamine D2 Receptor (via cis-Flupentixol)",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 1–4 nM"
+          },
+          {
+            "name": "Dopamine D1 Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 3.5 nM"
+          },
+          {
+            "name": "5-HT2A Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 2–5 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **不适用于极度激越/躁狂患者**：因具一定中枢激活特性，极度兴奋激越或躁狂期患者使用可能加重躁动与失眠。\n- **EPS / TD / NMS 与心脏**：同高效价第一代长效针，需监测锥体外系反应、迟发性运动障碍、高泌乳素及 QTc 间期；油剂严禁静注。"
+      },
+      "effects": {
+        "markdown": "欧亚及中国临床经典第一代长效油剂，相对偏激活而不易引发过度嗜睡，常用于伴情感淡漠退缩的慢性精神分裂症维持治疗。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "慢性精神分裂症维持与改善淡漠退缩",
+            "description": "每 2–4 周注射 1 次平稳控制幻觉妄想且不过度镇静。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "清醒度保持较好、偶感轻度焦躁或入睡偏难",
+            "description": "较氯丙嗪或珠氯噻醇镇静感明显更轻。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "静坐不能、肌强直震颤、失眠、口干与高泌乳素",
+            "description": "高剂量 EPS 显著增加。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "迟发性运动障碍（TD）、NMS 与 QTc 延长",
+            "description": "严禁用于重度躁狂激越或误行静脉注射。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.6
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.78
+          }
+        ],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "硫杂蒽类长效油剂，系统清除主要涉及 CYP2D6；注意与 QTc 延长药及中枢抑制剂叠加。",
+        "evidenceSourceId": "ev-flupentixol-emc"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-flupentixol-emc",
+          "section": "GENERAL",
+          "citation": "UK MHRA / EMA SmPC: Depixol (flupentixol decanoate) 20 mg/mL solution for injection.",
+          "url": "https://www.medicines.org.uk/emc/search?q=flupentixol+decanoate",
+          "license": "Official Regulatory Label"
+        },
+        {
+          "id": "ev-flupentixol-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Jørgensen A, Pharmacokinetic Studies in Volunteers of Intravenous and Oral cis(Z)-Flupentixol and Intramuscular cis(Z)-Flupentixol Decanoate (Eur J Clin Pharmacol 1980).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7439258/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-flupentixol-decanoate-im",
+          "route": "INJECTION",
+          "formulation": "植物油深部肌注长效注射液（复康素 40 mg 每 2–3 周）",
+          "v1Liters": 950.0,
+          "clLitersPerHour": 28.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.00152,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": 2,
+          "transitRatePerHour": 0.04556,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 456.0,
+            "tmaxHours": 168.0,
+            "referenceDoseMg": 40.0,
+            "referenceCmax": 1.79,
+            "referenceAucInf": 1428.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 42.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-flupentixol-pk",
+          "notes": "40 mg 油剂翻转动力学模型（中位 Tmax ≈ 7 天 ≈ 168 h，表观消除半衰期约 19 天，TDM 参考窗 1–10 ng/mL）。（采用双速率渡越→慢释储库模型：ktr=0.04556/h 控制平滑达峰，ka=0.00152/h 精确锁定终末半衰期 ≈ 19.0 天。）"
+        }
+      ]
+    },
+    {
+      "id": "catalog-zuclopenthixol-decanoate",
+      "displayName": "癸酸珠氯噻醇（氯哌噻吨长效针）",
+      "genericName": "zuclopenthixol decanoate",
+      "systematicName": "2-[4-[(3Z)-3-(2-chlorothioxanthen-9-ylidene)propyl]piperazin-1-yl]ethyl decanoate",
+      "casNumber": "64053-00-5",
+      "dosageForm": "植物油深部肌注长效注射液（Clopixol Depot 200 mg/mL，每 2–4 周 1 针；另有 72h 急性镇静乙酸盐 Acuphase 50 mg/mL）",
+      "aliases": [
+        {
+          "alias": "康哌醇",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Clopixol Depot",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "氯哌噻吨癸酸酯",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Zuclopenthixol Decanoate",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "长效抗精神病注射剂 (LAI)",
+        "抗精神病药",
+        "典型抗精神病药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n癸酸珠氯噻醇是噻吨类高效价但具**明显镇静特性**的第一代抗精神病药长效油剂（与偏激活的氟哌噻吨恰好互补）。强效拮抗 **D2（Ki ≈ 0.4 nM）、D1（Ki ≈ 12 nM）、5-HT2A 与 α1 受体**，在欧洲、英联邦及亚太地区广泛用于**伴显著激越、攻击行为或顽固阳性症状**的慢性精神分裂症维持治疗。\n\n## 药代动力学与代谢\n- **油剂翻转释放**：深部肌注后中位 **Tmax 约 3–7 天（平均 ~5 天）**，表观消除半衰期约 **19 天（~456 h）**，通常每 2–4 周注射 200–400 mg；经肝脏 **CYP2D6** 代谢（TDM 参考窗 4–50 ng/mL）。（注：其短效脂溶酯乙酸珠氯噻醇 Acuphase 可提供 2–3 天中效强镇静，常用于急性精神病激越病房管理）。",
+        "targets": [
+          {
+            "name": "Dopamine D2 Receptor (via Zuclopenthixol)",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 0.4 nM"
+          },
+          {
+            "name": "5-HT2A / Alpha-1A Receptors",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 10–15 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **较强镇静、直立性低血压与 EPS**：兼具典型抗精神病药的高 EPS/TD 风险与中重度嗜睡镇静。\n- **CYP2D6 慢代谢与 QTc**：CYP2D6 慢代谢者血药浓度显著升高；高剂量可延长 QTc 间期；油剂严禁静注；合并帕金森病或严重中枢抑制状态禁用。"
+      },
+      "effects": {
+        "markdown": "偏镇静、控激越能力突出的经典第一代 2–4 周长效油剂，适合伴明显冲动敌意或严重失眠的精神分裂症维持患者。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效控制阳性症状与持续激越攻击行为",
+            "description": "在伴显著敌意冲动的难治/复发精神分裂症维持期应用广泛。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "明显镇静感与冲动平复",
+            "description": "注射后数日镇静及发困感较为显著。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、EPS（肌强直/静坐不能）、口干、便秘、高泌乳素与低血压",
+            "description": "须监测锥体外系反应及体位性头晕。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "TD、NMS、QTc 延长与过量昏迷",
+            "description": "需定期进行 AIMS 不自主运动评估。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.75
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.78
+          }
+        ],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ANTICHOLINERGIC",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "主要经 CYP2D6 代谢，CYP2D6 慢代谢型或合用强 2D6 抑制剂（氟西汀/帕罗西汀/安非他酮）可显著提高稳态血药浓度。",
+        "evidenceSourceId": "ev-zuclo-emc"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-zuclo-emc",
+          "section": "GENERAL",
+          "citation": "UK MHRA / EMA SmPC: Clopixol (zuclopenthixol decanoate) 200 mg/mL solution for injection.",
+          "url": "https://www.medicines.org.uk/emc/search?q=zuclopenthixol+decanoate",
+          "license": "Official Regulatory Label"
+        },
+        {
+          "id": "ev-zuclo-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Aaes-Jørgensen T, Pharmacokinetics of Three Different Injectable Zuclopenthixol Preparations (Prog Neuropsychopharmacol Biol Psychiatry 1989).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2748863/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-zuclopenthixol-decanoate-im",
+          "route": "INJECTION",
+          "formulation": "植物油深部肌注长效注射液（Clopixol Depot 200 mg 每 2–3 周）",
+          "v1Liters": 1100.0,
+          "clLitersPerHour": 38.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.00152,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": 2,
+          "transitRatePerHour": 0.05712,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 456.0,
+            "tmaxHours": 144.0,
+            "referenceDoseMg": 200.0,
+            "referenceCmax": 6.77,
+            "referenceAucInf": 5263.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 40.0,
+            "v1CvPercent": 32.0,
+            "kaCvPercent": 42.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-zuclo-pk",
+          "notes": "200 mg 油剂翻转动力学模型（约 5–7 天达峰，表观消除半衰期约 19 天，TDM 参考窗 4–50 ng/mL）。（采用双速率渡越→慢释储库模型：ktr=0.05712/h 控制平滑达峰，ka=0.00152/h 精确锁定终末半衰期 ≈ 19.0 天。）"
+        }
+      ]
+    },
+    {
+      "id": "catalog-pipotiazine-palmitate",
+      "displayName": "棕榈酸哌泊噻嗪（长效油剂注射液）",
+      "genericName": "pipotiazine palmitate",
+      "systematicName": "2-[1-[3-[2-(dimethylsulfamoyl)phenothiazin-10-yl]propyl]piperidin-4-yl]ethyl hexadecanoate",
+      "casNumber": "37517-26-3",
+      "dosageForm": "芝麻油深部肌注长效注射液（25 mg/mL 或 50 mg/mL，每 4 周 1 针）",
+      "aliases": [
+        {
+          "alias": "Piportil L4",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "哌泊噻嗪棕榈酸酯",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "长效哌泊噻嗪",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Pipotiazine Palmitate",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "长效抗精神病注射剂 (LAI)",
+        "抗精神病药",
+        "典型抗精神病药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n棕榈酸哌泊噻嗪是哌啶类吩噻嗪抗精神病药 **哌泊噻嗪** 的长链棕榈酸酯油剂，长期应用于中国、法国及英联邦精神科的慢性精神分裂症月剂维持治疗。其机制为强效拮抗 **多巴胺 D2 受体** 及中等阻滞 **5-HT2A、α1 肾上腺素和 M1 受体**，在第一代长效油剂中锥体外系反应相对略温和于氟奋乃静。\n\n## 药代动力学与代谢\n- **4 周超平滑油剂缓释**：深部臀肌注射后缓慢酯酶水解，中位 **Tmax 约 7–14 天（平均 ~10 天）**，表观消除半衰期约 **14–21 天（~380–480 h）**，经典给药周期为每 4 周 1 针（常规 50–100 mg/4周）。",
+        "targets": [
+          {
+            "name": "Dopamine D2 Receptor (via Pipotiazine)",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki ≈ 1–5 nM"
+          },
+          {
+            "name": "Alpha-1A / Muscarinic M1 Receptors",
+            "type": "Receptor",
+            "action": "Moderate Antagonist",
+            "affinity": "Moderate nM range"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **典型吩噻嗪类安全谱**：需关注直立性低血压、EPS、迟发性运动障碍（TD）、高泌乳素、抗胆碱口干便秘、QTc 延长及光敏性皮炎；油性制剂严禁静脉注射。\n- **试验性小剂量起始**：因作用维持 4 周，首次注射建议先予 25 mg 试验剂量评估 1 周耐受性后再定维持量。"
+      },
+      "effects": {
+        "markdown": "中国与欧洲临床使用历史悠久的 4 周第一代长效油剂，释放曲线平滑、适合慢性期精神分裂症社区稳定维持。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "慢性精神分裂症 4 周长效维持",
+            "description": "每月 1 针控制幻觉妄想并预防复发。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "中等程度镇静与情绪平缓",
+            "description": "注射后第 1–2 周可能感轻微困倦或口干。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、直立性头晕、口干便秘、EPS 与高泌乳素",
+            "description": "较氟奋乃静 EPS 略轻但镇静与低血压相对略多。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "TD、NMS、QTc 延长与胆汁淤积/白细胞减少",
+            "description": "长期需定期监测心电图、血常规与不自主运动。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.55
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ANTICHOLINERGIC",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "吩噻嗪类长效油剂，经 CYP2D6/3A4 清除；合用强酶抑制剂或 QTc 延长药须留意心电与锥体外系不良反应。",
+        "evidenceSourceId": "ev-pipo-emc"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-pipo-emc",
+          "section": "GENERAL",
+          "citation": "French ANSM / UK MHRA Historical SmPC & Chinese Pharmacopoeia Monograph: Pipotiazine Palmitate Injection (Piportil L4).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=pipotiazine+palmitate+pharmacokinetics+schizophrenia",
+          "license": "Official / Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-pipotiazine-palmitate-im",
+          "route": "INJECTION",
+          "formulation": "芝麻油深部肌注长效注射液（50–100 mg 每 4 周）",
+          "v1Liters": 900.0,
+          "clLitersPerHour": 30.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.001605,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": 2,
+          "transitRatePerHour": 0.02552,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 432.0,
+            "tmaxHours": 216.0,
+            "referenceDoseMg": 100.0,
+            "referenceCmax": 4.15,
+            "referenceAucInf": 3333.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 40.0,
+            "v1CvPercent": 32.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-pipo-emc",
+          "notes": "100 mg 每 4 周肌注翻转动力学模型（中位 Tmax ≈ 9–10 天 ≈ 216 h，表观消除半衰期约 18 天）。（采用双速率渡越→慢释储库模型：ktr=0.02552/h 控制平滑达峰，ka=0.001605/h 精确锁定终末半衰期 ≈ 18.0 天。）"
+        }
+      ]
+    },
+    {
+      "id": "catalog-ketamine-iv",
+      "displayName": "氯胺酮（静脉快速抗抑郁输注）",
+      "genericName": "ketamine",
+      "systematicName": "2-(2-chlorophenyl)-2-(methylamino)cyclohexan-1-one",
+      "casNumber": "6740-88-1",
+      "dosageForm": "静脉注射液（消旋体；精神科亚麻醉抗抑郁标准方案 0.5 mg/kg 恒速静滴 40 分钟；盐酸盐 CAS 1867-66-9）",
+      "aliases": [
+        {
+          "alias": "Ketalar",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "消旋氯胺酮",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Ketamine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "KET",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "抗抑郁药",
+        "NMDA受体拮抗剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n消旋氯胺酮（R-/S- 1:1 混合物）原为分离麻醉药，在亚麻醉剂量（**0.5 mg/kg 静脉输注 40 分钟**）下是最具代表性的超说明书**快速抗难治性抑郁（TRD）与快速降自杀危机**静脉疗法。通过阻滞 NMDA 受体及由其活性代谢物 **(2R,6R)-羟去甲氯胺酮（HNK）** 协同激活 **AMPA 受体与 BDNF–mTORC1 突触重塑通路**，在 2–24 小时内迅速改善重度绝望与快感缺失（临床常以每周 2 次、共 6 次作为急性诱导疗程）。\n\n## 药代动力学与代谢\n- **40 分钟恒速滴注二室特征**：静滴结束时（0.67 h）达峰（70 kg 成人 35 mg 静滴 Cmax ≈ 160–220 ng/mL），随后经历极快的分布相（α t1/2 ≈ 10–15 min，解离症状在停滴后 30–60 分钟迅速消退），终末消除半衰期约 **2.5–3.0 h**；高肝清除率（CL ≈ 70–85 L/h），经 **CYP2B6 / CYP3A4** 代谢为去甲氯胺酮和 HNK。",
+        "targets": [
+          {
+            "name": "NMDA Glutamate Receptor (GRIN)",
+            "type": "Ion Channel",
+            "action": "Non-competitive Open-channel Blocker",
+            "affinity": "Ki = 500–1000 nM"
+          },
+          {
+            "name": "AMPA Receptor / BDNF-mTORC1 (incl. via 2R,6R-HNK)",
+            "type": "Pathway",
+            "action": "Rapid Synaptogenic Activator",
+            "affinity": "Sub-anesthetic cascade"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（第一类精神药品严格管制，严禁院外自行使用！）\n- **严密心电与血压监护**：静滴期间交感兴奋可致血压、心率显著升高，须持续监测 ECG、无创血压与 SpO2；严重未控高血压、颅内压增高、主动脉/脑动脉瘤禁用。\n- **解离与精神病性诱发**：活动期精神分裂症或严重精神病性发作患者慎用/避免；给药后须留观至意识与步态完全恢复，当日严禁驾车。\n- **成瘾与膀胱毒性**：具有明确心理成瘾潜力；高频非医疗滥用可致毁灭性氯胺酮相关性溃疡性膀胱炎（血尿、膀胱挛缩）与胆道扩张。"
+      },
+      "effects": {
+        "markdown": "开启精神科“谷氨酸能快速抗抑郁时代”的里程碑静脉疗法（超说明书循证极充分），40 分钟滴注常在数小时内带来显著情绪松动，但需在专业医疗中心监护执行。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "数小时内快速缓解难治性抑郁与急性自杀意念",
+            "description": "多项 RCT 与真实世界研究证实对 TRD 与双相抑郁急性期有效率达 50%–70%。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "滴注期间明显解离感、感官悬浮与强烈内省体验",
+            "description": "停滴后 30–60 分钟内解离迅速消退，随后常觉心理压迫感减轻。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "一过性血压/心率上升、头晕、视物模糊、恶心与轻度焦虑",
+            "description": "必要时可预用昂丹司琼防吐。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "高血压危象、喉痉挛（高麻醉量）、心理依赖与长期膀胱损伤",
+            "description": "必须严守亚麻醉剂量与医疗机构监护规范。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2B6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.35
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "静脉输注清除依赖 CYP2B6 与 CYP3A4；高剂量苯二氮䓬可能减弱快速抗抑郁效应并加重镇静，与交感兴奋药或 MAOI 合用注意血压升高。",
+        "evidenceSourceId": "ev-ketamine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-ketamine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Ketalar (ketamine HCl) Injection; APA Consensus Statement on Ketamine for Mood Disorders (JAMA Psychiatry 2017).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ketamine+hydrochloride+injection",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-ketamine-poppk",
+          "section": "PHARMACOLOGY",
+          "citation": "Domino EF et al. / Clements JA et al., Clinical Pharmacokinetics of Ketamine (Br J Anaesth 1982); Zarate et al. (Biol Psychiatry).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=ketamine+0.5+mg/kg+40+min+infusion+pharmacokinetics+Cmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-ketamine-iv-40min",
+          "route": "INJECTION",
+          "formulation": "静脉 40 分钟恒速滴注（抗抑郁标准 0.5 mg/kg ≈ 35 mg，二室零级输注模型）",
+          "v1Liters": 65.0,
+          "clLitersPerHour": 72.0,
+          "v2Liters": 165.0,
+          "q2LitersPerHour": 115.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "ZERO_ORDER",
+          "kaPerHour": null,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": 0.67,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.7,
+            "tmaxHours": 0.67,
+            "referenceDoseMg": 35.0,
+            "referenceCmax": 195.0,
+            "referenceAucInf": 486.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": null,
+            "q2CvPercent": 25.0,
+            "v2CvPercent": 30.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-ketamine-poppk",
+          "notes": "标准精神科抗抑郁 0.5 mg/kg（70 kg = 35 mg）40 分钟（0.67 h）零级静脉滴注二室模型：滴注结束时达峰 ~195 ng/mL，随即迅速分布消退，终末半衰期约 2.7 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-ziprasidone-im",
+      "displayName": "齐拉西酮（肌内注射剂）",
+      "genericName": "ziprasidone",
+      "systematicName": "5-[2-[4-(1,2-benzothiazol-3-yl)piperazin-1-yl]ethyl]-6-chloro-1,3-dihydroindol-2-one",
+      "casNumber": "146939-27-7",
+      "dosageForm": "短效肌注冻干粉针（甲磺酸齐拉西酮 20 mg/瓶，CAS 199191-69-0；另有口服胶囊）",
+      "aliases": [
+        {
+          "alias": "卓乐定",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Geodon IM",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "力复君安",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "甲磺酸齐拉西酮",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Ziprasidone",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "抗精神病药",
+        "非典型抗精神病药",
+        "急性激越急救药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n齐拉西酮是非典型抗精神病药，极强效拮抗 **5-HT2A（Ki = 0.4 nM）** 与 **多巴胺 D2（Ki = 4.8 nM）**，同时激动 **5-HT1A**、拮抗 **5-HT2C** 并轻度抑制 SERT/NET，几乎无 M1 抗胆碱亲和力、代谢体重负担在非典型药物中极低。其短效肌注剂（Geodon IM / 卓乐定）是 FDA 获批用于**精神分裂症急性激越**的一线快速镇静抗精神病肌注药（10–20 mg/次，每日最高 40 mg，连续最多 3 天）。\n\n## 药代动力学与代谢\n- **肌注 100% 吸收且不受进食限制**：与口服胶囊必须随 ≥500 kcal 餐食同服不同，肌注生物利用度 **100%**，**30–60 分钟** 即达峰（20 mg IM Cmax ≈ 100–140 ng/mL），Vd ≈ 1.5 L/kg（~105 L），CL ≈ 31 L/h，肌注消除半衰期约 **2.5–4.0 h**；主要经醛氧化酶（~2/3）与 CYP3A4（~1/3）代谢。",
+        "targets": [
+          {
+            "name": "5-HT2A Receptor",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 0.4 nM"
+          },
+          {
+            "name": "Dopamine D2 Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 4.8 nM"
+          },
+          {
+            "name": "5-HT1A Receptor",
+            "type": "Receptor",
+            "action": "Partial Agonist",
+            "affinity": "Ki = 3.4 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（核心警示：QTc 间期延长！）\n- **显著 QTc 延长禁忌**：齐拉西酮延长 QTc 的幅度在第二代抗精神病药中居前列！**已知 QTc 延长（>500 ms）、先天性长 QT、近期急性心梗、失代偿心衰、未纠正低钾/低镁血症及联用其他延长 QT 药物（胺碘酮、索他洛尔、莫西沙星、氟哌啶醇、氯丙嗪等）绝对禁用**！\n- **其他警示**：罕见 DRESS 重症药疹、直立性低血压、EPS 及老年痴呆相关性精神病死亡风险；冻干粉辅料含环糊精，重度肾损肌注须谨慎。"
+      },
+      "effects": {
+        "markdown": "急诊精神科控制急性精神病性激越的一线非典型肌注药，镇静效果良好且比氟哌啶醇 EPS 少得多，但务必先排除 QTc 延长与低钾风险。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "快速控制精神分裂症急性激越（30 分钟内起效）",
+            "description": "10–20 mg 肌注可在 15–30 分钟内显著降低激越评分，EPS 显著低于氟哌啶醇。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "迅速平静与中等困倦",
+            "description": "通常不致过度深度昏睡，便于后续精神检查沟通。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、头痛、恶心、注射痛、头晕与轻度静坐不能",
+            "description": "24 小时总剂量不得超过 40 mg。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "QTc 显著延长 / TdP 室速、DRESS 药疹与 NMS",
+            "description": "给药前建议评估心电图基线 QTc 及血钾/血镁。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "AO",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.65
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.3
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "约 2/3 经醛氧化酶还原、1/3 经 CYP3A4 清除，对单一 CYP 抑制剂敏感度较中等；但具有显著 QTc 延长风险，禁与其他 QTc 延长药联用。",
+        "evidenceSourceId": "ev-ziprasidone-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-ziprasidone-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Geodon (ziprasidone mesylate) for injection.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ziprasidone+mesylate+injection",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-ziprasidone-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Miceli JJ et al., Single- and Multiple-Dose Pharmacokinetics of Intramuscular Ziprasidone (J Clin Psychopharmacol 2005).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=intramuscular+ziprasidone+pharmacokinetics+Miceli+20+mg",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-ziprasidone-im-20mg",
+          "route": "INJECTION",
+          "formulation": "短效肌内注射液（甲磺酸齐拉西酮 20 mg IM）",
+          "v1Liters": 115.0,
+          "clLitersPerHour": 28.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 3.5,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.85,
+            "tmaxHours": 0.75,
+            "referenceDoseMg": 20.0,
+            "referenceCmax": 140.0,
+            "referenceAucInf": 714.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-ziprasidone-pk",
+          "notes": "20 mg 肌注成人典型参数（F = 100%，Tmax ≈ 45 min，Cmax ≈ 120–150 ng/mL，t1/2 ≈ 2.8–3.5 h）；与 20 mg 联用须间隔至少 4 小时。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-chlorpromazine-im",
+      "displayName": "氯丙嗪（肌内注射液）",
+      "genericName": "chlorpromazine",
+      "systematicName": "3-(2-chlorophenothiazin-10-yl)-N,N-dimethylpropan-1-amine",
+      "casNumber": "50-53-3",
+      "dosageForm": "深部肌注注射液（25 mg/mL 或 50 mg/2mL，盐酸盐 CAS 69-09-0；传统冬眠合剂组分）",
+      "aliases": [
+        {
+          "alias": "冬眠灵",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Thorazine",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Largactil",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸氯丙嗪",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Chlorpromazine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "CPZ",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "抗精神病药",
+        "典型抗精神病药",
+        "急性激越急救药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n氯丙嗪是人类历史上第一个抗精神病药（脂肪族低效价吩噻嗪类），广泛强效拮抗 **α1-肾上腺素（Ki ≈ 0.3 nM）、组胺 H1（Ki ≈ 3 nM）、5-HT2A（Ki ≈ 4 nM）、多巴胺 D2（Ki ≈ 2–10 nM）及毒蕈碱 M1 受体**。因其极强的 α1 与 H1 阻滞，肌注给药产生强力深度镇静、降温（抑制体温调节中枢）与止吐作用，长期用于严重躁狂/精神病性极端激越及顽固性呃逆。\n\n## 药代动力学与代谢\n- **肌注绕过首过效应（效价远高于口服！）**：口服生物利用度仅 20%–30%，而**肌注可使血药浓度高达等剂量口服的 4–10 倍**！肌注 Tmax 仅 **15–30 分钟**，分布容积极大（~15–20 L/kg），经 CYP2D6 等肝脏多途径代谢，终末消除半衰期长达 **20–30 h**。",
+        "targets": [
+          {
+            "name": "Alpha-1A Adrenoceptor",
+            "type": "Receptor",
+            "action": "Ultra-potent Antagonist",
+            "affinity": "Ki = 0.3–2.6 nM"
+          },
+          {
+            "name": "Histamine H1 Receptor",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 3–6 nM"
+          },
+          {
+            "name": "Dopamine D2 Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 2–10 nM"
+          },
+          {
+            "name": "Muscarinic M1 Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 25–47 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（严重直立性低血压与休克警示！）\n- **极强体位性低血压（注射后必须平卧！）**：肌注后 30 分钟内血压可剧烈骤降导致晕厥甚至休克——**注射后务必让患者平卧至少 30–60 分钟并密切监测血压**；若发生低血压**严禁使用肾上腺素升压**（α 受体被阻滞后肾上腺素激动 β2 会引发致命性“血压翻转”进一步暴跌，应选去甲肾上腺素！）。\n- **显著降低癫痫阈值、QTc 延长与组织刺激**：强力降低惊厥阈值；肌注局部疼痛硬结明显（须深部臀肌缓慢注射）；具 NMS、胆汁淤积性黄疸、粒细胞减少及强烈光敏皮炎风险。"
+      },
+      "effects": {
+        "markdown": "强力深度镇静型老牌肌注抗精神病药（常在资源受限急诊或顽固性激越/顽固呃逆中使用），因剧烈体位性低血压及强抗胆碱/降癫痫阈值风险，现代指南已逐步优先采用二线非典型肌注或氟哌啶醇+苯二氮䓬替代。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效镇静控制极端激越与顽固性呃逆",
+            "description": "25–50 mg 深部肌注 15–30 分钟内产生强效中枢镇静，亦用于顽固性呃逆与严重呕吐。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "极度沉重睡意、口干鼻塞与起立晕眩",
+            "description": "起身极易眼前发黑。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "重度体位性低血压、深度嗜睡、口干便秘、心动过速与局部注射痛",
+            "description": "长期使用亦具光敏性晒伤与体重增加风险。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "休克低血压、癫痫诱发、QTc 延长、NMS 与胆汁淤积性黄疸",
+            "description": "低血压抢救切忌误用肾上腺素。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.55
+          },
+          {
+            "enzyme": "CYP1A2",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.45
+          }
+        ],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "SEIZURE_THRESHOLD_LOWERING",
+          "ANTICHOLINERGIC",
+          "HYPONATREMIA",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "经 CYP2D6/1A2 清除且为中度 CYP2D6 抑制剂；肌注后低血压、镇静、QTc 延长及抗胆碱叠加风险突出。",
+        "evidenceSourceId": "ev-cpz-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-cpz-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Chlorpromazine Hydrochloride Injection, USP (25 mg/mL).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=chlorpromazine+injection",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-cpz-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Dahl SG & Strandjord RE, Pharmacokinetics of Chlorpromazine After Single and Chronic Dosage (Clin Pharmacol Ther 1977).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/849674/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-chlorpromazine-im-50mg",
+          "route": "INJECTION",
+          "formulation": "深部肌内注射液（25–50 mg IM，二室高脂溶模型）",
+          "v1Liters": 280.0,
+          "clLitersPerHour": 45.0,
+          "v2Liters": 1100.0,
+          "q2LitersPerHour": 120.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 4.5,
+          "bioavailabilityF": 0.9,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 24.0,
+            "tmaxHours": 0.45,
+            "referenceDoseMg": 50.0,
+            "referenceCmax": 100.0,
+            "referenceAucInf": 1000.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 45.0,
+            "v1CvPercent": 35.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": 35.0,
+            "v2CvPercent": 40.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-cpz-pk",
+          "notes": "50 mg 深部肌注二室模型（约 25–30 min 达峰 ~90–115 ng/mL，随后广泛向脂肪与外周组织分布，终末消除半衰期约 24 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-promethazine-im",
+      "displayName": "异丙嗪（肌内注射液）",
+      "genericName": "promethazine",
+      "systematicName": "N,N-dimethyl-1-phenothiazin-10-ylpropan-2-amine",
+      "casNumber": "60-87-7",
+      "dosageForm": "深部肌注注射液（25 mg/mL 或 50 mg/2mL，盐酸盐 CAS 58-33-3）",
+      "aliases": [
+        {
+          "alias": "非那根",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Phenergan",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸异丙嗪",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Promethazine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "副作用对抗辅助药",
+        "急性激越急救药",
+        "第一代抗组胺药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n异丙嗪是吩噻嗪类强效第一代抗组胺药，极强效拮抗 **组胺 H1 受体（Ki ≈ 1–3 nM）** 与 **毒蕈碱 M1 受体（Ki ≈ 20–30 nM）**，并拮抗 α1 肾上腺素受体，但对 D2 受体亲和力很弱。在精神科急诊具有著名的 **“氟哌啶醇 + 异丙嗪（HAL + PROM）”循证联合肌注方案**（TREC 国际多中心随机试验证实）：异丙嗪一方面提供强效快速镇静，另一方面利用其中枢抗胆碱活性**直接预防或解救氟哌啶醇引发的急性肌张力障碍（斜颈/动眼危象）**！\n\n## 药代动力学与代谢\n- **深部肌注快速吸收**：肌注后 20 分钟内起效，Tmax 约 **0.5–1.5 h**（50 mg IM Cmax ≈ 45–60 ng/mL），分布容积大（Vd ≈ 13 L/kg），经肝脏 CYP2B6 / CYP2D6 代谢，消除半衰期约 **10–14 h**。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 1.4–3.0 nM"
+          },
+          {
+            "name": "Muscarinic M1 Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 20–30 nM"
+          },
+          {
+            "name": "Alpha-1A Adrenoceptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 20–40 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（两项 FDA 黑框警告！）\n- **2 岁以下儿童绝对禁用（致命呼吸抑制黑框警告）**：2 岁以下婴幼儿可致致命性呼吸抑制，2 岁以上儿童亦应使用最低有效剂量。\n- **严禁皮下/动脉注射、强烈首选深部肌注（组织坏死黑框警告）**：异丙嗪注射液呈强酸性极富组织刺激性，动脉误注或静脉外渗可引发严重化学性坏疽甚至截肢！临床精神科急诊务必采用**深部大肌群肌注**。\n- **抗胆碱谵妄与跌倒**：高龄患者慎用；降低癫痫阈值，禁止与过量中枢抑制剂叠加。"
+      },
+      "effects": {
+        "markdown": "精神科急诊“氟哌啶醇 + 异丙嗪”经典搭档中的核心镇静兼抗急性肌张力障碍肌注药物（亦广泛用于止吐、晕动与抗过敏）。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "协同镇静控制急性激越并预防/解救急性肌张力障碍",
+            "description": "与氟哌啶醇 5 mg 联用（25–50 mg IM）可快速平稳诱导安静睡眠且显著减少急性斜颈/眼肌危象。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "迅速沉重困倦与口干",
+            "description": "肌注后 20–30 分钟内产生强效催眠镇静。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "深度嗜睡、口干、头晕、直立性低血压与视物模糊",
+            "description": "次日可能残留轻度困倦。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "外渗组织坏死、儿童致命呼吸抑制与老年抗胆碱谵妄",
+            "description": "严禁皮下或动脉注射。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.55
+          },
+          {
+            "enzyme": "CYP2B6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.72
+          }
+        ],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ANTICHOLINERGIC",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "吩噻嗪类抗组胺药，经 CYP2D6/2B6 代谢；具有明显中枢镇静、呼吸抑制、强抗胆碱与 QTc 延长叠加风险。",
+        "evidenceSourceId": "ev-promethazine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-promethazine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Phenergan (promethazine hydrochloride) Injection; NICE / TREC Trial Haloperidol+Promethazine Guidelines.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=promethazine+injection",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-promethazine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Taylor G et al., Pharmacokinetics of Promethazine and Its Sulphoxide Metabolite After IV, IM and Oral Administration (Br J Clin Pharmacol 1983).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6849759/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-promethazine-im-25mg",
+          "route": "INJECTION",
+          "formulation": "深部肌内注射液（25–50 mg IM）",
+          "v1Liters": 850.0,
+          "clLitersPerHour": 52.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.4,
+          "bioavailabilityF": 0.9,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 11.3,
+            "tmaxHours": 1.3,
+            "referenceDoseMg": 50.0,
+            "referenceCmax": 48.0,
+            "referenceAucInf": 865.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 32.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-promethazine-pk",
+          "notes": "50 mg 深部肌注成人典型参数（Tmax ≈ 1.0–1.5 h，Cmax ≈ 45–55 ng/mL，t1/2 ≈ 11–12 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-droperidol-im",
+      "displayName": "氟哌利多（肌注 / 静注注射液）",
+      "genericName": "droperidol",
+      "systematicName": "3-[1-[4-(4-fluorophenyl)-4-oxobutyl]-3,6-dihydro-2H-pyridin-4-yl]-1H-benzimidazol-2-one",
+      "casNumber": "548-73-2",
+      "dosageForm": "肌内 / 静脉注射液（2.5 mg/mL，急诊激越常用 5 mg IM/IV）",
+      "aliases": [
+        {
+          "alias": "氟哌啶",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Inapsine",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Droleptan",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Droperidol",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "抗精神病药",
+        "典型抗精神病药",
+        "急性激越急救药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n氟哌利多是与氟哌啶醇同族的超快效丁酰苯类第一代抗精神病药，极强效拮抗 **多巴胺 D2 受体（Ki ≈ 0.5–1.5 nM）** 与 **α1-肾上腺素受体**，同时具强止吐效应。因其起效速度显著快于肌注氟哌啶醇且镇静效果更干脆利落（20 分钟内迅速平息重度暴力激越，无需像高剂量苯二氮䓬那样显著抑制呼吸），在欧美和澳大利亚急诊医学及急诊精神科被广泛重新评估为重度急性激越的一线优选注射剂。\n\n## 药代动力学与代谢\n- **极速肌注吸收与短半衰期**：肌注后 3–10 分钟即开始显效，**15–30 分钟** 达血药峰浓度，Vd ≈ 1.8 L/kg（~125 L），高肝清除率（CL ≈ 45–55 L/h），主消除半衰期仅 **2.2–3.0 h**（临床镇静维持约 2–4 h，醒后更少拖沓宿醉）。",
+        "targets": [
+          {
+            "name": "Dopamine D2 Receptor",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 0.5–1.5 nM"
+          },
+          {
+            "name": "Alpha-1A Adrenoceptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 5–15 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（FDA QTc 延长黑框警告）\n- **QTc 延长与心电监护**：FDA 对氟哌利多标有 QTc 延长及 TdP 黑框警告（尤其高剂量或合并长 QT/低钾/低镁者）；虽然现代大规模急诊临床研究证实常规 2.5–10 mg 肌注 TdP 实际发生率极低，但已知长 QT 综合征禁用，静注或高剂量时建议心电监护。\n- **EPS、低血压与静坐不能**：较易诱发急性肌张力障碍、静坐不能及轻中度直立性低血压；帕金森病与路易体痴呆禁用。"
+      },
+      "effects": {
+        "markdown": "急诊重度精神科激越、中毒性躁动及术后恶心呕吐（低剂量 0.625–1.25 mg）的超快效短时注射利器，起效快于氟哌啶醇且对呼吸影响小于咪达唑仑。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "极速平息急诊重度急性激越与止吐",
+            "description": "5 mg 肌注 15–20 分钟内即可安全控制高危暴力激越且呼吸抑制风险极低。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "迅速镇静放松、偶感内心发躁（静坐不能）",
+            "description": "镇静持续约 2–4 小时。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "静坐不能、急性肌张力障碍、轻度低血压与嗜睡",
+            "description": "部分患者可出现短暂烦躁或颈肌发紧。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "QTc 延长 / TdP 与 NMS",
+            "description": "高危心脏病或低钾患者须严密监测心电图。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.6
+          },
+          {
+            "enzyme": "CYP1A2",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.2
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "丁酰苯类强效急诊镇静/止吐药，具有黑框 QTc 延长与尖端扭转型室速警示；严禁与其他已知 QTc 延长药联用。",
+        "evidenceSourceId": "ev-droperidol-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-droperidol-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Droperidol Injection, USP; ACEP Clinical Policy on Severe Agitation & Droperidol (Ann Emerg Med).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=droperidol+injection",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-droperidol-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Cressman WA et al., Absorption, Metabolism and Excretion of Droperidol by Human Subjects Following IM and IV Administration (Anesthesiology 1973).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/4700037/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-droperidol-im-5mg",
+          "route": "INJECTION",
+          "formulation": "肌内注射液（5 mg IM 急诊快速镇静）",
+          "v1Liters": 135.0,
+          "clLitersPerHour": 38.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 6.0,
+          "bioavailabilityF": 0.95,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.46,
+            "tmaxHours": 0.45,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 30.0,
+            "referenceAucInf": 125.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 28.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-droperidol-pk",
+          "notes": "5 mg 肌注成人典型参数（约 20–30 min 达峰 ~30 ng/mL，主相 t1/2 ≈ 2.5 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-brexanolone-iv",
+      "displayName": "布瑞诺龙（别孕烯醇酮静脉输注液）",
+      "genericName": "brexanolone",
+      "systematicName": "1-[(3R,5S,8R,9S,10S,13S,14S,17S)-3-hydroxy-10,13-dimethyl-2,3,4,5,6,7,8,9,11,12,14,15,16,17-tetradecahydro-1H-cyclopenta[a]phenanthren-17-yl]ethanone",
+      "casNumber": "516-54-1",
+      "dosageForm": "60 小时持续静脉输注浓缩液（Zulresso 5 mg/mL，标准滴定 30→60→90→60→30 mcg/kg/h；注：后续已有口服同类药祖拉诺酮）",
+      "aliases": [
+        {
+          "alias": "Zulresso",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "别孕烯醇酮",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Allopregnanolone",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "Brexanolone",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "抗抑郁药",
+        "神经活性甾体 / GABAA正向调节剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n布瑞诺龙是化学结构与人体内源性孕酮代谢物 **别孕烯醇酮（Allopregnanolone）** 完全一致的神经活性甾体，也是 FDA 批准的**全球首个专门针对产后抑郁症（PPD）的特效静脉药物**。不同于苯二氮䓬仅结合突触内 GABAA 受体，布瑞诺龙同时正向变构调节**突触内（γ 亚基）与突触外（δ 亚基，介导持续紧张性抑制）GABAA 受体**，在分娩后内源性神经甾体断崖暴跌时迅速重建中枢 GABA 抑制网络，**60 小时输注期内即可快速、持久缓解中重度产后抑郁**。\n\n## 药代动力学与代谢\n- **60 小时持续静脉输注**：因口服生物利用度极低，须以 60 小时连续静滴给药（前 4 h 30 mcg/kg/h → 4–24 h 60 mcg/kg/h → 24–52 h 90 mcg/kg/h → 52–56 h 60 mcg/kg/h → 56–60 h 30 mcg/kg/h，65 kg 患者全程总剂量约 275 mg）；Vd ≈ 3 L/kg（~210 L），CL ≈ 1.0 L/h/kg（~70 L/h），血浆蛋白结合率 >99%，消除半衰期约 **8–9 h**，经非 CYP 还原/葡萄糖醛酸化/硫酸化迅速代谢（极少 CYP 相互作用）。",
+        "targets": [
+          {
+            "name": "GABAA Receptor (Synaptic & Extrasynaptic δ-containing)",
+            "type": "Ion Channel",
+            "action": "Positive Allosteric Modulator (Neurosteroid Site)",
+            "affinity": "EC50 ≈ 10–100 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（FDA REMS 黑框警告：突发过度镇静与意识丧失！）\n- **过度镇静与突发意识丧失（发生率约 4%–5%）**：输注期间患者可能在无明显预警下突然深睡或短暂丧失意识（停滴后 15–60 分钟恢复）！**全程 60 小时必须在具备连续脉搏血氧监测和医护巡视的医疗机构内进行**，期间不可独自看护婴儿。\n- **重度肾衰禁忌**：注射液助溶剂为磺丁基倍他环糊精钠（SBECD），**eGFR < 15 mL/min/1.73m2 终末期肾病禁用**。\n- **联用中枢抑制剂**：与苯二氮䓬、阿片类或强镇静抗抑郁药联用显著增加过度镇静风险。"
+      },
+      "effects": {
+        "markdown": "开创产后抑郁症神经甾体精准靶向治疗先河的 60 小时住院静脉疗法，2–3 天内即可显著缓解重度产后抑郁症状且疗效常持续 ≥30 天。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "60 小时快速且持久缓解中重度产后抑郁（PPD）",
+            "description": "显著优于传统 SSRI 的漫长起效窗，迅速降低产后绝望、焦虑与自伤风险。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "显著镇静松弛、情绪压抑迅速化开",
+            "description": "输注中后期常感困倦与情绪逐步回暖。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "镇静嗜睡、口干、潮红、头晕与轻度意识模糊",
+            "description": "如出现过度镇静须立即暂停输注直至恢复清醒再降速重启。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "突发意识丧失/晕厥与呼吸监测警报",
+            "description": "必须严格执行 60 小时院内 REMS 血氧与意识监护。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "主要经酮还原、葡萄糖醛酸化及硫酸化等非 CYP 途径迅速清除；核心风险为与其他中枢神经抑制剂（苯二氮䓬、阿片类、镇静抗抑郁药）合用导致过度镇静或意识丧失。",
+        "evidenceSourceId": "ev-brexanolone-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-brexanolone-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Zulresso (brexanolone) injection, for intravenous use, CIV. Sage Therapeutics.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=zulresso+brexanolone",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-brexanolone-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Meltzer-Brody S et al., Brexanolone Injection in Post-Partum Depression (Lancet 2018); FDA Clinical Pharmacology Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30177236/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-brexanolone-iv-60h",
+          "route": "INJECTION",
+          "formulation": "60 小时持续静脉输注（Zulresso，平均速率零级近似；70 kg 全程约 300 mg）",
+          "v1Liters": 210.0,
+          "clLitersPerHour": 68.0,
+          "v2Liters": 650.0,
+          "q2LitersPerHour": 85.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "ZERO_ORDER",
+          "kaPerHour": null,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": 60.0,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 9.0,
+            "tmaxHours": 52.0,
+            "referenceDoseMg": 300.0,
+            "referenceCmax": 75.0,
+            "referenceAucInf": 4412.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": null,
+            "q2CvPercent": 25.0,
+            "v2CvPercent": 30.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-brexanolone-pk",
+          "notes": "采用 60 h 持续零级静脉输注近似全疗程平均浓度平台（90 mcg/kg/h 峰段实测稳态约 75–95 ng/mL，停滴后终末半衰期约 9 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-naltrexone-xr-im",
+      "displayName": "纳曲酮长效缓释肌注（Vivitrol）",
+      "genericName": "naltrexone",
+      "systematicName": "(4R,4aS,7aR,12bS)-3-(cyclopropylmethyl)-4a,9-dihydroxy-2,4,5,6,7a,13-hexahydro-1H-4,12-methanobenzofuro[3,2-e]isoquinolin-7-one",
+      "casNumber": "16590-41-3",
+      "dosageForm": "PLG 微球长效深部臀肌注射悬液（Vivitrol 380 mg，每 4 周 1 针；盐酸盐 CAS 16676-29-2）",
+      "aliases": [
+        {
+          "alias": "Vivitrol",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "长效纳曲酮",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Naltrexone XR IM",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "NTX-XR",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "成瘾治疗长效注射剂",
+        "阿片受体拮抗剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n纳曲酮是长效纯竞争性 **μ-阿片受体拮抗剂（Ki ≈ 0.3–1.0 nM）**，不含任何阿片激动活性、完全无成瘾性。Vivitrol 将 380 mg 纳曲酮包载于生物可降解 PLG 高分子微球中，每 4 周深部臀肌注射 1 次：\n1. **酒精使用障碍（AUD）**：阻断饮酒触发的内源性 β-内啡肽奖赏环路，显著降低酒瘾渴求与重度狂饮天数。\n2. **阿片使用障碍（OUD）脱毒后防复吸**：28 天内持续完全封锁 μ 受体，使复吸阿片无法产生欣快感。\n\n## 药代动力学与代谢\n- **双峰微球侵蚀释放**：肌注后 2 小时出现微小初始表面释药峰，随后约 **2–3 天** 达主峰（Cmax ≈ 10–15 ng/mL），持续平稳维持约 2–3 周后按微球降解速率递减，表观消除半衰期 **5–10 天**；经胞质双氢二醇脱氢酶转化为活性代谢物 6β-纳曲醇，绕过肝脏首过效应使母药/代谢物比例高于口服。",
+        "targets": [
+          {
+            "name": "Mu-Opioid Receptor (OPRM1)",
+            "type": "Receptor",
+            "action": "Potent Competitive Antagonist",
+            "affinity": "Ki = 0.3–1.0 nM"
+          },
+          {
+            "name": "Kappa-Opioid Receptor (OPRK1)",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 2–4 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（两大致命风险警示！）\n- **严禁在未彻底阿片脱毒前注射（暴发性戒断风险）**：**注射前必须彻底停用所有阿片类药物至少 7–14 天**（必要时行尿检或纳洛酮激发试验确认），否则会诱发极其剧烈、需 ICU 抢救的不可逆长效急性戒断！\n- **阿片耐受丧失后的致命过量警示**：1）患者企图“用超大剂量阿片冲破纳曲酮封锁”极易瞬间呼吸骤停致死；2）疗程末期漏针或停药后，机体对阿片耐受度已大幅下降，若复吸原先剂量极易致命过量！\n- **注射部位严重坏死与肝损伤**：必须使用专用长针头做**深部臀肌注射**（严禁误注入皮下脂肪层，否则可致严重无菌脓肿与组织坏死）；急性肝炎或肝衰竭禁用，治疗期间定期查肝功。"
+      },
+      "effects": {
+        "markdown": "成瘾精神科戒酒与阿片脱毒后防复吸的无成瘾月剂针，彻底免去每日服药抵触，但必须严格把关脱毒洗脱期与深部肌注操作规范。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "降低酒精渴求（AUD）与封锁阿片复吸（OUD）",
+            "description": "每月 1 针显著减少狂饮天数并维持阿片脱毒后长期操守。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "饮酒/阿片快感显著钝化、渴求减轻",
+            "description": "无镇静或欣快感；若突发外伤需急诊镇痛须提前告知医护（常规阿片止痛药无效）。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "恶心、头痛、头晕、乏力、食欲下降与注射部位硬结疼痛",
+            "description": "恶心多见于首针注射后数日。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "暴发性阿片催瘾戒断、浅注组织坏死与偶发嗜酸性肺炎/肝酶升高",
+            "description": "严禁皮下误注及未脱毒注射。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "主要经胞质二氢二醇脱氢酶还原为 6β-纳曲醇并经葡萄糖醛酸化排泄，不涉及 CYP 代谢；对所有阿片类激动剂具强效药效阻断作用。",
+        "evidenceSourceId": "ev-vivitrol-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-vivitrol-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Vivitrol (naltrexone for extended-release injectable suspension) 380 mg.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=vivitrol+naltrexone",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-vivitrol-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Dunbar JL et al., Single- and Multiple-Dose Pharmacokinetics of Long-Acting Injectable Naltrexone (Alcohol Clin Exp Res 2006).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16573585/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-naltrexone-xr-im-380mg",
+          "route": "INJECTION",
+          "formulation": "PLG 微球长效深部臀肌注射悬液（Vivitrol 380 mg 每 4 周）",
+          "v1Liters": 950.0,
+          "clLitersPerHour": 135.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "TRANSIT_COMPARTMENTS",
+          "kaPerHour": 0.003851,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": 2,
+          "transitRatePerHour": 0.07437,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 180.0,
+            "tmaxHours": 72.0,
+            "referenceDoseMg": 380.0,
+            "referenceCmax": 8.79,
+            "referenceAucInf": 2815.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-vivitrol-pk",
+          "notes": "380 mg 每 4 周深部臀肌微球翻转模型（约 3–4 天达主峰 ~10–12 ng/mL，表观缓释半衰期约 7–8 天，有效 μ 受体封锁维持约 28 天）。（采用双速率渡越→慢释储库模型：ktr=0.07437/h 控制平滑达峰，ka=0.003851/h 精确锁定终末半衰期 ≈ 7.5 天。）"
+        }
+      ]
+    },
+    {
+      "id": "catalog-buprenorphine-er-sc",
+      "displayName": "丁丙诺啡（长效皮下注射剂 / 舌下含片与膜剂）",
+      "genericName": "buprenorphine",
+      "systematicName": "(2S)-2-[(5R,6R,7R,14S)-9alpha-cyclopropylmethyl-4,5-epoxy-6,14-ethano-3-hydroxy-6-methoxymorphinan-7-yl]-3,3-dimethylbutan-2-ol",
+      "casNumber": "52485-79-7",
+      "dosageForm": "腹部皮下原位凝胶长效注射剂（Sublocade 300/100 mg）/ 舌下含片与膜剂（Subutex / Suboxone 2 mg·8 mg）",
+      "aliases": [
+        {
+          "alias": "Sublocade",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Brixadi",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "长效丁丙诺啡",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Buprenorphine ER SC",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "BUP-XR",
+          "type": "ABBREVIATION",
+          "language": "en"
+        },
+        {
+          "alias": "Suboxone",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Subutex",
+          "type": "BRAND",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "精神科舌下剂",
+        "成瘾治疗长效注射剂",
+        "阿片受体部分激动剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n丁丙诺啡是极高亲和力的 **μ-阿片受体部分激动剂（Ki ≈ 0.2 nM）** 与 **κ-阿片受体拮抗剂**。因其部分激动特性具备呼吸抑制“封顶效应（Ceiling Effect）”，且高亲和力能有效封锁外源性海洛因/芬太尼结合，成为阿片使用障碍（OUD）一线维持治疗药物。**Sublocade** 采用 ATRIGEL 生物可降解聚合物体系，腹部皮下注射后遇组织液瞬间凝固成固体储库，**连续 28 天以上维持 ≥2 ng/mL 血药浓度（≥70% μ 受体占据）**，消除每日舌下含服的漏服与非法流转风险。\n\n## 药代动力学与代谢\n- **超长皮下储库缓释**：皮下注射 300 mg 后约 24 小时出现初始释放峰（Cmax ≈ 5–6 ng/mL），随后缓慢平稳生物降解，表观终末消除半衰期长达 **43–60 天**（末针停用后血浆与尿液中微量丁丙诺啡可检出长达 6–12 个月，使停药过渡极为平缓！）。经 **CYP3A4** 代谢为去甲丁丙诺啡及葡萄糖醛酸结合物。",
+        "targets": [
+          {
+            "name": "Mu-Opioid Receptor (OPRM1)",
+            "type": "Receptor",
+            "action": "High-affinity Partial Agonist",
+            "affinity": "Ki = 0.22 nM"
+          },
+          {
+            "name": "Kappa-Opioid Receptor (OPRK1)",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 0.1–0.8 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（严禁静脉注射黑框警告！REMS 管控）\n- **绝对严禁静脉注射！**：ATRIGEL 聚合物一旦误注入静脉会遇血瞬间凝固成固体栓子，引发**致命性肺栓塞、闭塞性血栓与广泛组织坏死**！仅限医疗专业人员经腹部皮下注射（严禁交由患者自行保管）。\n- **先舌下诱导稳定**：首次皮下注射前患者必须先经舌下丁丙诺啡（8–24 mg/d）规范诱导稳定至少 7 天，避免未稳定直接注射引发催瘾戒断。\n- **合并中枢抑制剂呼吸抑制**：虽单用有呼吸封顶效应，但与苯二氮䓬类、酒精或加巴喷丁类合用仍可导致致命呼吸抑制；须监测肝功能。"
+      },
+      "effects": {
+        "markdown": "现代成瘾精神医学最前沿的 OUD 月剂皮下长效维持疗法，单月 1 针即可稳定消除阿片渴求、封锁外源阿片欣快并大幅降低过量死亡率。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "稳定控制阿片渴求与防复吸（OUD 一线长效维持）",
+            "description": "维持 ≥70% μ 受体平稳占据，显著降低过量死亡风险且避免每日舌下含服负担。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "无明显“上头”波动、正常清醒与情绪平稳",
+            "description": "皮下注射部位可摸到黄豆大小可逐渐吸收的小硬结（属正常聚合物储库，切勿挤压或切开）。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "便秘、头痛、恶心、轻度嗜睡、转氨酶升高与注射部位瘙痒/硬结",
+            "description": "便秘为最常见长期不良反应。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "误静注致命栓塞、合并苯二氮䓬呼吸抑制与肝损伤",
+            "description": "严禁静脉或肌内注射，亦不可自行取出皮下储库。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.65
+          },
+          {
+            "enzyme": "UGT1A1",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "QTC_PROLONGATION"
+        ],
+        "notes": "经 CYP3A4 生成去甲丁丙诺啡并经 UGT1A1/2B7 结合；与苯二氮䓬、加巴喷丁类或酒精合用存在致死性呼吸抑制黑框警示，强 CYP3A4 诱导剂可诱发戒断。",
+        "evidenceSourceId": "ev-sublocade-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-sublocade-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Sublocade (buprenorphine extended-release) injection, for subcutaneous use, CIII.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=sublocade+buprenorphine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-sublocade-poppk",
+          "section": "PHARMACOLOGY",
+          "citation": "Jones AK et al., Population Pharmacokinetics of a Monthly Buprenorphine Depot Injection (RBP-6000 / Sublocade) (Clin Pharmacokinet 2021).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33442862/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-buprenorphine-er-sc-300mg",
+          "route": "INJECTION",
+          "formulation": "腹部皮下长效储库注射剂（Sublocade 300 mg 每月 1 针）",
+          "v1Liters": 650.0,
+          "clLitersPerHour": 55.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.00058,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1200.0,
+            "tmaxHours": 60.0,
+            "referenceDoseMg": 300.0,
+            "referenceCmax": 3.0,
+            "referenceAucInf": 5455.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 28.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-sublocade-poppk",
+          "notes": "300 mg 月剂皮下储库翻转缓释模型（表观终末半衰期约 50 天 ≈ 1200 h，单针后持续维持 2–3 ng/mL，多针稳态约 3–6 ng/mL 平台）。"
+        },
+        {
+          "id": "pk-buprenorphine-sublingual-8mg",
+          "route": "SUBLINGUAL",
+          "formulation": "舌下含片 / 舌下膜剂（Subutex / Suboxone 8 mg 丁丙诺啡，切勿吞咽）",
+          "v1Liters": 760.0,
+          "clLitersPerHour": 55.0,
+          "v2Liters": 1650.0,
+          "q2LitersPerHour": 95.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.5,
+          "bioavailabilityF": 0.5,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 32.0,
+            "tmaxHours": 1.2,
+            "referenceDoseMg": 8.0,
+            "referenceCmax": 3.5,
+            "referenceAucInf": 72.7,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 32.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": 30.0,
+            "v2CvPercent": 35.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-sublocade-fda",
+          "notes": "8 mg 舌下含片/膜剂二室模型（舌下 F ≈ 45%–55%，吞服因剧烈首过仅 <10%；Tmax ≈ 1.0–1.5 h，Cmax ≈ 3.0–4.5 ng/mL，终末 t1/2 ≈ 30–37 h；复方 Suboxone 中纳洛酮舌下吸收率极低，仅在非法静脉注射时发挥防滥用拮抗作用）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-flumazenil-iv",
+      "displayName": "氟马西尼（静脉解毒注射液）",
+      "genericName": "flumazenil",
+      "systematicName": "ethyl 8-fluoro-5-methyl-6-oxo-4H-imidazo[1,5-a][1,4]benzodiazepine-3-carboxylate",
+      "casNumber": "78755-81-4",
+      "dosageForm": "静脉注射液（0.1 mg/mL，起始静推 0.2 mg，必要时每分钟滴定追加）",
+      "aliases": [
+        {
+          "alias": "安易醒",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Romazicon",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Anexate",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Flumazenil",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "FMZ",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科注射剂",
+        "急诊解毒剂",
+        "GABAA苯二氮䓬位点拮抗剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n氟马西尼是 **GABAA 受体苯二氮䓬结合位点的特异性竞争性拮抗剂**（Ki ≈ 0.6–1.0 nM），可在静脉推注后 **1–2 分钟内** 迅速逆转苯二氮䓬类（地西泮、阿普唑仑、劳拉西泮、咪达唑仑等）及 Z-药物（唑吡坦、右佐匹克隆）所致的中枢镇静与呼吸抑制。\n\n## 药代动力学与代谢\n- **极速起效与极短半衰期**：静脉推注即刻达峰（0.2 mg 峰浓度 ~4–6 ng/mL），经二室快速分布（α t1/2 4–11 min）并由肝脏高提取率酯酶迅速水解失活（CL ≈ 60–70 L/h），终末消除半衰期仅 **45–60 分钟**（**远短于绝大多数苯二氮䓬类药物！**），因此 1–2 小时内极易出现“再镇静（Resedation）”，必须留观监护。",
+        "targets": [
+          {
+            "name": "GABAA Receptor (BZD Site)",
+            "type": "Ion Channel",
+            "action": "Specific Competitive Antagonist",
+            "affinity": "Ki = 0.6–1.0 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（黑框警告：致命性撤药癫痫！临床慎用！）\n- **诱发难治性癫痫持续状态（最高危禁忌！）**：\n  1. **长期服用苯二氮䓬类已产生生理依赖者**：静推氟马西尼可瞬间诱发剧烈、常规苯二氮䓬难以控制的**致命性撤药癫痫持续状态**！\n  2. **混合吞服三环类抗抑郁药（阿米替林/多塞平）或安非他酮等致惊厥药物者**：苯二氮䓬原本在保护大脑免于抽搐，一旦被氟马西尼拮抗，可立刻爆发**难治性癫痫及恶性室性心律失常**（绝对禁用！）。\n- **再镇静风险**：作用仅维持 30–60 分钟，逆转后须持续监测意识与呼吸至少 2 小时以上。现代急诊毒理学通常仅限医源性镇静过深或确认无依赖、无混合致惊厥药的纯苯二氮䓬中毒时谨慎滴定使用。"
+      },
+      "effects": {
+        "markdown": "苯二氮䓬与 Z-药物的特异性静脉拮抗剂，在医源性麻醉/检查镇静逆转中极为高效，但在精神科自服过量急诊中因高癫痫风险须极其严格筛选适应症。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "1–2 分钟迅速逆转苯二氮䓬及 Z-药物过度镇静",
+            "description": "主要用于胃肠镜/手术镇静逆转及经严格评估排除禁忌症的单纯苯二氮䓬过量。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "瞬间清醒、焦虑惊恐涌现与寒战",
+            "description": "逆转过快可致明显心慌、恐惧、烦躁与出汗。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "头晕、恶心呕吐、面部潮红、焦虑激越、心悸与再镇静",
+            "description": "缓慢小剂量分次静推（0.1–0.2 mg）可减轻不适。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "难治性癫痫持续状态与混合 TCA 中毒恶性心律失常",
+            "description": "苯二氮䓬依赖者及混合抗抑郁药过量患者严禁使用。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEIZURE_THRESHOLD_LOWERING"
+        ],
+        "notes": "经肝脏酯酶极快清除，无典型 CYP 酶抑/酶诱；但在苯二氮䓬长期依赖或合并三环类抗抑郁药（TCA）/促惊厥药过量时给药极易诱发严重癫痫发作。",
+        "evidenceSourceId": "ev-flumazenil-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-flumazenil-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Romazicon (flumazenil) Injection.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=flumazenil+injection",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-flumazenil-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Roncari G et al., Pharmacokinetics of the New Benzodiazepine Antagonist Ro 15-1788 (Flumazenil) in Man (Br J Clin Pharmacol 1986).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3098276/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-flumazenil-iv-bolus",
+          "route": "INJECTION",
+          "formulation": "静脉推注注射液（IV Bolus，0.2–1.0 mg）",
+          "v1Liters": 35.0,
+          "clLitersPerHour": 65.0,
+          "v2Liters": 35.0,
+          "q2LitersPerHour": 90.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "INSTANT_BOLUS",
+          "kaPerHour": null,
+          "bioavailabilityF": 1.0,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 0.9,
+            "tmaxHours": 0.02,
+            "referenceDoseMg": 0.2,
+            "referenceCmax": 5.7,
+            "referenceAucInf": 3.1,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 26.0,
+            "v1CvPercent": 22.0,
+            "kaCvPercent": null,
+            "q2CvPercent": 25.0,
+            "v2CvPercent": 25.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-flumazenil-pk",
+          "notes": "采用 INSTANT_BOLUS 二室静脉推注模型：0.2 mg 静推瞬间达峰 ~5.7 ng/mL，经快速分布（α t1/2 ≈ 8 min）与肝清除，终末半衰期仅约 50–55 min。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-asenapine-sl",
+      "displayName": "阿塞那平（舌下片）",
+      "genericName": "asenapine",
+      "systematicName": "(3aRS,12bRS)-rel-5-chloro-2,3,3a,12b-tetrahydro-2-methyl-1H-dibenz[2,3:6,7]oxepino[4,5-c]pyrrole",
+      "casNumber": "65576-45-6",
+      "dosageForm": "舌下片（Saphris / Sycrest 5 mg / 10 mg，马来酸盐 CAS 85650-56-2；必须舌下含化，吞服几乎无效！）",
+      "aliases": [
+        {
+          "alias": "Saphris",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Sycrest",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "马来酸阿塞那平",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Asenapine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "ASE",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科舌下剂",
+        "抗精神病药",
+        "非典型抗精神病药",
+        "心境稳定剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n阿塞那平是全球精神科最具代表性的**纯舌下给药非典型抗精神病药**，获批用于精神分裂症与双相 I 型障碍急性躁狂/混合发作（及维持治疗）。具极强广谱单胺受体拮抗活性：**5-HT2A（Ki ≈ 0.06 nM）、5-HT2C、5-HT7、D2（Ki ≈ 1.3 nM）、D3、α1/α2 及 H1（Ki ≈ 1.0 nM）**，同时几乎**无毒蕈碱 M1 抗胆碱亲和力**，体重与代谢负担低于奥氮平/喹硫平。\n\n## 药代动力学与代谢（强制舌下黏膜吸收！）\n- **吞服几乎完全失活**：若直接吞咽，因高达 >98% 的肝脏首过代谢，口服生物利用度仅 **<2%**；经**舌下黏膜含化**绕过门静脉首过效应后，生物利用度达 **~35%**（**含服后 10 分钟内严禁进食或喝水**，否则生物利用度暴跌 20%–90%！）。\n- **吸收与消除**：舌下含服后数秒迅速崩解，**Tmax 约 0.5–1.5 h**（5 mg 单次 Cmax ≈ 4 ng/mL），Vd 极大（20–25 L/kg），CL ≈ 52 L/h，终末消除半衰期约 **24 h**（经 UGT1A4 直接葡萄糖醛酸化及 CYP1A2 代谢）。",
+        "targets": [
+          {
+            "name": "5-HT2A Receptor",
+            "type": "Receptor",
+            "action": "Ultra-potent Antagonist",
+            "affinity": "Ki = 0.06–0.5 nM"
+          },
+          {
+            "name": "Histamine H1 Receptor",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 1.0 nM"
+          },
+          {
+            "name": "Dopamine D2 Receptor",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 1.3 nM"
+          },
+          {
+            "name": "Alpha-1A / Alpha-2A Adrenoceptors",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 1.2–2.5 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **罕见 I 型速发过敏反应（首剂即可发生）**：包括血管性水肿、舌/喉肿胀、喘息与低血压，极少数患者首次舌下含服即发生。\n- **特征性口腔感觉减退（Oral Hypoesthesia）**：因局部麻醉样效应，约 5%–10% 患者含服后出现短暂舌下发麻与苦味（通常 1 小时内消退）。\n- **严重肝损禁用与 CYP1A2 抑制**：Child-Pugh C 级重度肝损禁用；与强效 CYP1A2 抑制剂（氟伏沙明）合用使暴露量升高；具直立性低血压、轻度 QTc 延长、静坐不能及老年痴呆相关性精神病黑框警告。"
+      },
+      "effects": {
+        "markdown": "起效快（尤其用于急性躁狂与激越的舌下快速给药场景）、无抗胆碱负担、代谢相对友好的舌下非典型抗精神病药，唯需严格遵守“10 分钟不喝水不吞咽”。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "精神分裂症与双相 I 型躁狂/混合发作快速控制",
+            "description": "舌下给药起效迅速，对双相躁狂及伴激越精神病性症状疗效明确。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "舌下短暂发麻苦味与较快镇静感",
+            "description": "含化后数分钟内常感舌底麻木和苦涩，约 30–60 分钟显镇静。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "口腔发麻（感觉减退）、嗜睡、静坐不能、头晕与轻中度体重增加",
+            "description": "偶见口腔黏膜轻微溃疡或刺激。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "舌喉血管性水肿过敏、直立性晕厥、QTc 延长与 NMS",
+            "description": "若出现口唇舌肿胀或呼吸困难须立即停药急诊。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          },
+          {
+            "enzyme": "UGT1A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.35
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.72
+          }
+        ],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "舌下吸收绕过首过，系统清除依赖 CYP1A2 与 UGT1A4（氟伏沙明等强 1A2 抑制剂可抬高暴露）；同时为弱 CYP2D6 抑制剂（说明书提示可使帕罗西汀暴露翻倍）。",
+        "evidenceSourceId": "ev-asenapine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-asenapine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Saphris (asenapine) sublingual tablets.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=saphris+asenapine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-asenapine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Chapel S et al., Population Pharmacokinetics of Sublingual Asenapine (Clin Pharmacokinet 2009); NIMH PDSP Ki Database.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=asenapine+sublingual+pharmacokinetics+bioavailability+Cmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-asenapine-sublingual-5mg",
+          "route": "SUBLINGUAL",
+          "formulation": "舌下片（Saphris 5 mg，含服后 10 分钟禁饮食，二室模型）",
+          "v1Liters": 320.0,
+          "clLitersPerHour": 52.0,
+          "v2Liters": 1150.0,
+          "q2LitersPerHour": 95.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.4,
+          "bioavailabilityF": 0.35,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 24.0,
+            "tmaxHours": 1.0,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 3.8,
+            "referenceAucInf": 33.7,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 35.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": 30.0,
+            "v2CvPercent": 35.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-asenapine-pk",
+          "notes": "5 mg 舌下片典型二室参数（舌下 F ≈ 35%，Tmax ≈ 1.0 h，Cmax ≈ 3.8–4.2 ng/mL，终末 t1/2 ≈ 24 h）；若提前吞咽或饮水 F 将骤降至 <2%–10%。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-dexmedetomidine-sl",
+      "displayName": "右美托咪定（舌下膜剂 Igalmi）",
+      "genericName": "dexmedetomidine",
+      "systematicName": "5-[(1S)-1-(2,3-dimethylphenyl)ethyl]-1H-imidazole",
+      "casNumber": "113775-47-6",
+      "dosageForm": "舌下/颊黏膜速溶膜剂（Igalmi 120 mcg / 180 mcg，盐酸盐 CAS 145108-58-3；另有 ICU 静脉注射液）",
+      "aliases": [
+        {
+          "alias": "Igalmi",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Precedex",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸右美托咪定",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Dexmedetomidine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "DEX",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科舌下剂",
+        "急性激越急救药",
+        "α2-肾上腺素受体激动剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n右美托咪定是极高选择性的 **α2-肾上腺素受体完全激动剂**（α2:α1 选择性高达 **1620:1**，Ki ≈ 1–2 nM）。2022 年 FDA 批准其无创舌下/颊黏膜膜剂 **Igalmi（120 或 180 mcg）** 专门用于**成人精神分裂症或双相 I/II 型障碍相关急性激越的快速平息**。通过精准抑制脑干蓝斑核去甲肾上腺素过度放电，在 **20 分钟内** 产生类似自然睡眠的“可唤醒式冷静镇静”，**无呼吸抑制、无多巴胺 D2 阻滞（零 EPS）、无抗胆碱谵妄**！\n\n## 药代动力学与代谢\n- **高效舌下/颊黏膜吸收**：口服吞服首过破坏高达 >80%，而舌下膜剂绝对生物利用度高达 **72%**（颊黏膜 **82%**），中位 **Tmax 约 2.0 h**（给药后 20 分钟即可达临床显著抗激越效应），蛋白结合率 94%，Vd ≈ 115 L，CL ≈ 42 L/h，消除半衰期仅 **2.8 h**；经肝脏 UGT2B10/1A4 直接葡萄糖醛酸化与 CYP2A6 代谢。",
+        "targets": [
+          {
+            "name": "Alpha-2A Adrenoceptor (ADRA2A)",
+            "type": "Receptor",
+            "action": "Ultra-selective Full Agonist",
+            "affinity": "Ki = 1.0–2.0 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（须在医护监护下给药并监测生命体征！）\n- **低血压、直立性低血压与心动过缓**：最核心剂量依赖性心血管风险；**须在给药前及给药后定期监测血压与心率**，避免用于低血压、严重心动过缓、高度房室传导阻滞、严重左室功能不全或血容量不足患者。\n- **QTc 间期延长风险**：高血药浓度可轻度延长 QTc 间期，先天性长 QT 或合并延长 QT 药物者慎用。\n- **服药规范**：含化膜剂直至完全溶解，给药后至少 15 分钟（颊部至少 1 小时）避免进食或饮水；24 小时内最多重复追加 2 次半量（间隔 ≥2 小时），给药后 8 小时内避免驾驶。"
+      },
+      "effects": {
+        "markdown": "新一代无创精神科急性激越急救舌下膜剂，迅速平息激越且保留“可唤醒、可沟通”的清醒合作度，避免了传统肌注抗精神病药的 EPS 和苯二氮䓬的呼吸抑制。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "20 分钟快速平息精神分裂症与双相急性激越",
+            "description": "无创舌下/颊膜剂迅速降低交感高唤醒与攻击冲动，保持自然可唤醒状态。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "平缓困倦与紧绷迅速消散",
+            "description": "呈自然浅睡样镇静，轻声呼唤即可清醒对话。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、口腔感觉减退/麻木、头晕、低血压、心动过缓与口干",
+            "description": "直立性头晕常见，给药后建议卧位或坐位休息并监测血压。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "严重心动过缓、低血压晕厥与 QTc 延长",
+            "description": "轻中度肝损需减量起始（90–120 mcg）。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT1A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          },
+          {
+            "enzyme": "UGT2B10",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          },
+          {
+            "enzyme": "CYP2A6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.2
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "QTC_PROLONGATION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "主要经 UGT 葡萄糖醛酸化与 CYP2A6 清除；与降压药、β 阻滞剂、苯二氮䓬或抗精神病药合用显著增加低血压、心动过缓、镇静及 QTc 延长风险。",
+        "evidenceSourceId": "ev-igalmi-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-igalmi-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Igalmi (dexmedetomidine) sublingual film 120 mcg and 180 mcg. BioXcel Therapeutics.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=igalmi+dexmedetomidine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-igalmi-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Preskorn SH et al., Effect of Sublingual Dexmedetomidine vs Placebo on Acute Agitation (JAMA 2022); FDA Clinical Pharmacology Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35191924/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-dexmedetomidine-sublingual-180mcg",
+          "route": "SUBLINGUAL",
+          "formulation": "舌下速溶膜剂（Igalmi，剂量按 mg 计：180 mcg = 0.18 mg，120 mcg = 0.12 mg）",
+          "v1Liters": 145.0,
+          "clLitersPerHour": 36.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.9,
+          "bioavailabilityF": 0.72,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.8,
+            "tmaxHours": 1.9,
+            "referenceDoseMg": 0.18,
+            "referenceCmax": 550.0,
+            "referenceAucInf": 3600.0,
+            "concentrationUnit": "pg/mL"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 26.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-igalmi-pk",
+          "notes": "180 mcg（0.18 mg）舌下膜剂典型参数（F ≈ 72%，Tmax ≈ 1.8–2.0 h，Cmax ≈ 500–650 pg/mL，t1/2 ≈ 2.8 h）；记录剂量请换算为 mg（0.12 mg 或 0.18 mg）或直接输入 mcg。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-selegiline-sl",
+      "displayName": "司来吉兰（经黏膜舌下/口崩片 Zelapar）",
+      "genericName": "selegiline",
+      "systematicName": "(2R)-N-methyl-1-phenyl-N-prop-2-ynylpropan-2-amine",
+      "casNumber": "14611-51-9",
+      "dosageForm": "经口腔/舌下黏膜吸收冻干口崩片（Zelapar 1.25 mg / 2.5 mg，盐酸盐 CAS 14611-52-0；另有透皮贴片 Emsam 与普通片）",
+      "aliases": [
+        {
+          "alias": "Zelapar",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "咪多吡（口服片）",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Eldepryl",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸司来吉兰",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Selegiline",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "L-Deprenyl",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科舌下剂",
+        "抗抑郁药",
+        "单胺氧化酶抑制剂 (MAO-B)",
+        "神经科多巴胺能药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n司来吉兰是不可逆选择性 **单胺氧化酶 B（MAO-B）抑制剂**（IC50 ≈ 10–100 nM），减少脑内多巴胺降解以增强多巴胺能信号。常规口服片经肠道首过代谢高达 90% 以上并大量转化为 **左旋苯丙胺/左旋甲基苯丙胺** 代谢物（易致失眠与焦躁）；而 **Zelapar 经口腔/舌下黏膜吸收剂型** 置于舌面/舌下数秒崩解后直接经黏膜吸收入血，**原药生物利用度提高 5–8 倍，同时将苯丙胺类代谢物削减 80%–90%**，1.25–2.5 mg 即可达到口服 10 mg 的 MAO-B 抑制效能（神经科用于帕金森病，精神科高剂量/贴片 Emsam 用于非典型与难治性抑郁）。\n\n## 药代动力学与代谢\n- **极速黏膜达峰**：置于舌上/舌下溶解（给药前后各 **5 分钟内禁饮食**），**Tmax 仅 10–15 分钟**（1.25 mg 单剂 Cmax ≈ 3.3 ng/mL）；单次原药消除半衰期约 **1.3 h**（重复稳态因组织蓄积延至 ~10 h），但因与 MAO-B 呈**不可逆共价结合**，酶活性恢复需等待机体重新合成新酶（约 **10–14 天**）！",
+        "targets": [
+          {
+            "name": "Monoamine Oxidase B (MAO-B)",
+            "type": "Enzyme",
+            "action": "Irreversible Selective Inhibitor",
+            "affinity": "IC50 = 10–100 nM"
+          },
+          {
+            "name": "Monoamine Oxidase A (MAO-A, High dose)",
+            "type": "Enzyme",
+            "action": "Inhibitor (Loss of selectivity at high dose)",
+            "affinity": "IC50 > 1 uM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（MAOI 严密相互作用警示！）\n- **5-羟色胺综合征绝对禁忌**：虽低剂量（1.25–2.5 mg/d）优先抑制 MAO-B，但仍**严禁与 SSRI、SNRI、TCA、哌替啶、曲马多、右美沙芬、圣约翰草、利奈唑胺及其他 MAOI 联用**（停用 SSRI 后需洗脱 14 天，氟西汀需洗脱 5 周；停用司来吉兰后需至少等待 **14 天** 方可启用升 5-HT 药物！）。\n- **酪胺高血压危象（“奶酪效应”）**：在 1.25–2.5 mg 推荐剂量下保持 MAO-B 选择性，通常无需严格低酪胺饮食，但**超过推荐剂量后选择性丧失**，摄入陈年奶酪、腌肉、发酵豆制品或红酒可触发致命性高血压危象！\n- **其他警示**：合用左旋多巴时可加重异动症、幻觉、冲动控制障碍与直立性低血压；Zelapar 含阿斯巴甜，苯丙酮尿症患者禁用。"
+      },
+      "effects": {
+        "markdown": "通过口腔/舌下黏膜给药彻底优化药代动力学与代谢物比例的 MAO-B 抑制剂（减少苯丙胺代谢物所致失眠焦躁），在帕金森病及神经精神多巴胺能辅助领域独具特色。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "帕金森病多巴胺增效与难治/非典型抑郁辅助（超说明书）",
+            "description": "延长多巴胺作用时间、减轻“剂末现象”，并在特定难治性快感缺失抑郁中发挥增效作用。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "轻度精力改善、较口服片更少失眠心慌",
+            "description": "因左旋苯丙胺代谢物大减，日间紧绷与失眠负担显著轻于普通口服片。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "头晕、恶心、轻度失眠、口腔刺激、头痛与直立性低血压",
+            "description": "联用左旋多巴时偶见异动症加重或生动梦境。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "5-羟色胺综合征（合用抗抑郁药/曲马多）与超量酪胺高血压危象",
+            "description": "因不可逆抑酶，停药后 14 天内交互风险仍然持续存在。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2B6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.55
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          },
+          {
+            "enzyme": "CYP2C19",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "MAO-B",
+            "action": "STRONG_INHIBITOR",
+            "foldEffect": 0.1
+          }
+        ],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "不可逆 MAO-B 抑制剂（较高暴露时可累及 MAO-A）：禁与 SSRI、SNRI、TCA、哌替啶、曲马多或拟交感兴奋药联用，防致死性 5-羟色胺综合征或高血压危象。",
+        "evidenceSourceId": "ev-selegiline-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-selegiline-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Zelapar (selegiline hydrochloride) orally disintegrating tablets 1.25 mg.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=zelapar+selegiline",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-selegiline-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Clarke A et al., A New Formulation of Selegiline: Improved Bioavailability and Selectivity for MAO-B Inhibition (J Neural Transm 2003).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14628190/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-selegiline-sublingual-zelapar",
+          "route": "SUBLINGUAL",
+          "formulation": "口腔/舌下黏膜吸收冻干片（Zelapar 1.25 / 2.5 mg，单次原药）",
+          "v1Liters": 280.0,
+          "clLitersPerHour": 150.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 12.0,
+          "bioavailabilityF": 0.4,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1.3,
+            "tmaxHours": 0.25,
+            "referenceDoseMg": 1.25,
+            "referenceCmax": 3.5,
+            "referenceAucInf": 8.3,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 55.0,
+            "v1CvPercent": 45.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-selegiline-pk",
+          "notes": "1.25 mg 经黏膜含化约 15 min 极速达峰（Cmax ≈ 3.3–3.8 ng/mL，单剂血浆 t1/2 ≈ 1.3 h）；但药效为不可逆抑制 MAO-B，生物效应持续 1–2 周而非跟随血浆半衰期。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-apomorphine-sl",
+      "displayName": "阿扑吗啡（舌下膜剂 Kynmobi）",
+      "genericName": "apomorphine",
+      "systematicName": "(6aR)-6-methyl-5,6,6a,7-tetrahydro-4H-dibenzo[de,g]quinoline-10,11-diol",
+      "casNumber": "58-00-4",
+      "dosageForm": "舌下速溶膜剂（Kynmobi 10 / 15 / 20 / 25 / 30 mg，盐酸半水合物 CAS 41372-20-7；另有皮下笔式注射剂）",
+      "aliases": [
+        {
+          "alias": "Kynmobi",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "去水吗啡",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Apomorphine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "APO",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "精神科舌下剂",
+        "神经科多巴胺能药",
+        "多巴胺受体激动剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n阿扑吗啡虽名含“吗啡”，但**完全不结合阿片受体、无麻醉或阿片成瘾性**，而是强效非麦角类 **多巴胺 D1 与 D2 样（D2/D3/D4）受体直接完全激动剂**（Ki ≈ 5–60 nM），并具 α 肾上腺素与 5-HT2 受体活性。临床用于帕金森病患者突发“关期（OFF episodes）”的无创舌下按需急救（15 分钟内迅速恢复运动功能）。\n\n## 药代动力学与代谢\n- **舌下绕过近乎 100% 口服首过破坏**：口服吞服几乎完全被肝脏首过灭活（F < 4%），经舌下膜剂含化（含化约 3 分钟勿吞咽）绝对生物利用度约 **17%–22%**，中位 **Tmax 约 0.6–0.75 h**（10–30 mg Cmax ≈ 4.3–11.2 ng/mL），消除半衰期仅 **1.7 h**，经硫酸化、葡萄糖醛酸化及 COMT 快速代谢。",
+        "targets": [
+          {
+            "name": "Dopamine D2 / D3 Receptors",
+            "type": "Receptor",
+            "action": "Potent Full Agonist",
+            "affinity": "Ki = 20–35 nM"
+          },
+          {
+            "name": "Dopamine D1 Receptor",
+            "type": "Receptor",
+            "action": "Agonist",
+            "affinity": "Ki ≈ 100–200 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（严禁与 5-HT3 拮抗剂联用！）\n- **绝对禁忌联用 5-HT3 止吐药（昂丹司琼 / 格拉司琼 / 托烷司琼）**：合用可引发**致命性重度低血压与突发意识丧失**！阿扑吗啡具极强催吐作用，启动滴定前必须用**多潘立酮或曲美苄胺**等非 5-HT3 止吐药预处理。\n- **口腔黏膜刺激与水肿**：舌下膜剂较常见口腔发红、疼痛、肿胀或舌下水疱（部分患者因此停药）。\n- **神经精神与心血管风险**：可诱发突发睡眠发作、严重直立性低血压/晕厥、QTc 延长、**幻觉/精神病性症状**以及**冲动控制障碍**（病理性赌博、性欲亢进等）。"
+      },
+      "effects": {
+        "markdown": "帕金森病运动“关期”的按需快速舌下急救药（起效仅 15 分钟），但强烈催吐、口腔黏膜刺激与多巴胺能精神副作用需严格滴定管理。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "15 分钟快速逆转帕金森病运动“关期”僵直",
+            "description": "无创舌下膜剂迅速恢复肢体活动与步态，持续约 60–90 分钟。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "迅速解冻起效、易伴恶心困倦与口腔刺感",
+            "description": "舌下局部可有轻微灼热或发麻感。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "恶心呕吐、口腔黏膜刺激/溃疡、嗜睡、头晕与直立性低血压",
+            "description": "首剂滴定须在医疗监护下测卧立位血压。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "联用昂丹司琼致重度休克昏迷、幻觉精神病与冲动控制障碍",
+            "description": "严禁与任何 5-HT3 受体拮抗剂同用。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "主要经硫酸化、葡萄糖醛酸化及 COMT 甲基化清除（非 CYP 依赖）；绝对禁忌与 5-HT3 拮抗剂（如昂丹司琼）合用（可致严重低血压与意识丧失），与抗精神病药存在多巴胺能拮抗。",
+        "evidenceSourceId": "ev-apomorphine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-apomorphine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Kynmobi (apomorphine hydrochloride) sublingual film.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=kynmobi+apomorphine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-apomorphine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Agbo F et al., Pharmacokinetics and Comparative Bioavailability of Apomorphine Sublingual Film (Clin Pharmacol Drug Dev 2021).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33421349/",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-apomorphine-sublingual-20mg",
+          "route": "SUBLINGUAL",
+          "formulation": "舌下速溶膜剂（Kynmobi 10–30 mg，参考 20 mg）",
+          "v1Liters": 3500.0,
+          "clLitersPerHour": 1440.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.9,
+          "bioavailabilityF": 0.18,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1.7,
+            "tmaxHours": 0.75,
+            "referenceDoseMg": 20.0,
+            "referenceCmax": 4.2,
+            "referenceAucInf": 13.9,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 45.0,
+            "v1CvPercent": 40.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-apomorphine-pk",
+          "notes": "20 mg 舌下膜剂典型参数（舌下 F ≈ 18%，CL/F ≈ 1440 L/h，Tmax ≈ 45 min，t1/2 ≈ 1.7 h）；与下一次给药至少间隔 2 小时。"
+        }
+      ]
+    }
+  ]
+}

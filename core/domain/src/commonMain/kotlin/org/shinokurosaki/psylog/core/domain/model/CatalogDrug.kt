@@ -87,6 +87,7 @@ data class CatalogDrug(
     val pharmacology: PharmacologyProfile = PharmacologyProfile(),
     val toxicology: ToxicologyProfile = ToxicologyProfile(),
     val effects: EffectsProfile = EffectsProfile(),
+    val ddiProfile: DrugDdiProfile? = null,
     val evidenceSources: List<CatalogEvidenceRef> = emptyList(),
     val updatedAt: RecordedTime
 )

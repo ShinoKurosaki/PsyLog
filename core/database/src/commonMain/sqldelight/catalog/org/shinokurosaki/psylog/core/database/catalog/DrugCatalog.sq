@@ -8,6 +8,7 @@ CREATE TABLE drug (
     pharmacology_markdown TEXT,
     toxicology_markdown TEXT,
     effects_markdown TEXT,
+    ddi_profile_json TEXT,
     updated_at_millis INTEGER NOT NULL,
     updated_at_zone TEXT NOT NULL
 );
@@ -126,9 +127,10 @@ INSERT INTO drug(
     pharmacology_markdown,
     toxicology_markdown,
     effects_markdown,
+    ddi_profile_json,
     updated_at_millis,
     updated_at_zone
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 updateDrug:
 UPDATE drug
@@ -141,6 +143,7 @@ SET
     pharmacology_markdown = ?,
     toxicology_markdown = ?,
     effects_markdown = ?,
+    ddi_profile_json = ?,
     updated_at_millis = ?,
     updated_at_zone = ?
 WHERE id = ?;

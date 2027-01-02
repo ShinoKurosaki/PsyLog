@@ -77,6 +77,7 @@ import org.shinokurosaki.psylog.ui.LibraryScreen
 import org.shinokurosaki.psylog.ui.PkCurveScreen
 import org.shinokurosaki.psylog.ui.RecordHubScreen
 import org.shinokurosaki.psylog.ui.ReportsScreen
+import org.shinokurosaki.psylog.ui.persistBatchDoseDrafts
 import org.shinokurosaki.psylog.ui.theme.QLColors
 import org.shinokurosaki.psylog.ui.theme.QuietFloatingNavPill
 import org.shinokurosaki.psylog.ui.theme.QuietHeroPlate
@@ -484,6 +485,18 @@ fun App(
                                             toastMessage = "已记录 ${targetMed.displayName}"
                                         }
                                     },
+                                    onAddDoseBatch = { drafts ->
+                                        if (dataContainer == null || drafts.isEmpty()) return@RecordHubScreen
+                                        scope.launch {
+                                            val result = persistBatchDoseDrafts(dataContainer, drafts)
+                                            result.onSuccess { count ->
+                                                reloadAll()
+                                                toastMessage = "已批量记录 $count 条用药"
+                                            }.onFailure { err ->
+                                                toastMessage = err.message ?: "批量记录失败"
+                                            }
+                                        }
+                                    },
                                     onCorrectDose = { original, amountRaw, unit, notes, onDone ->
                                         if (dataContainer == null) return@RecordHubScreen
                                         val dose = runCatching {
@@ -632,6 +645,7 @@ fun App(
                                     }
                                     PkCurveScreen(
                                         medications = medications,
+                                        catalogDrugs = catalogDrugs,
                                         doseRecords = doseRecords,
                                         pkObservations = pkObservations,
                                         effectRecords = effectRecords,

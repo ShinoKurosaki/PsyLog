@@ -22,6 +22,7 @@ data class CatalogDrugDto(
     val pharmacology: PharmacologyDto = PharmacologyDto(),
     val toxicology: ToxicologyDto = ToxicologyDto(),
     val effects: EffectsDto = EffectsDto(),
+    val ddiProfile: DrugDdiProfileDto? = null,
     val evidenceSources: List<EvidenceSourceDto> = emptyList(),
     val pkProfiles: List<PkProfileDto> = emptyList()
 )
@@ -133,4 +134,29 @@ data class PkIivDto(
     val kaCvPercent: Double? = null,
     val q2CvPercent: Double? = null,
     val v2CvPercent: Double? = null
+)
+
+@Serializable
+data class DrugDdiProfileDto(
+    val substrates: List<DrugEnzymeSubstrateDto> = emptyList(),
+    val modifiers: List<DrugEnzymeModifierDto> = emptyList(),
+    val pdRiskTags: List<String> = emptyList(),
+    val evidenceSourceId: String? = null,
+    val notes: String? = null
+)
+
+@Serializable
+data class DrugEnzymeSubstrateDto(
+    val enzyme: String,
+    val fm: Double? = null,
+    val role: String = "MAJOR",
+    val isProdrugActivation: Boolean = false
+)
+
+@Serializable
+data class DrugEnzymeModifierDto(
+    val enzyme: String,
+    val action: String,
+    val kiMgPerLiter: Double? = null,
+    val foldEffect: Double? = null
 )

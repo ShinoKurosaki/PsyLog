@@ -336,4 +336,111 @@ class PkEngineTest {
         assertNotNull(res70.metrics.accumulationRatio)
         assertTrue(res70.metrics.accumulationRatio > 1.2, "Repeated dosing should accumulate (Rac > 1.2)")
     }
+
+    @Test
+    fun dualRateTransitDepotDecouplesShortTmaxFromLongTerminalHalfLife() {
+        // Paliperidone palmitate 1M: smooth ramp peaking around 13 days (~312 h) AND true ~33-day (~790 h) terminal half-life
+        val kaSlow = ln(2.0) / 790.0 // ~0.000877 1/h => exact 33-day apparent terminal half-life
+        val laiProfile = PkParameterProfile(
+            id = EntityId("pp1m-dual"),
+            source = PkParameterSource.CATALOG_BUNDLED,
+            route = AdministrationRoute.INJECTION,
+            compartment = PkCompartmentParams(
+                v1Liters = 390.0,
+                clLitersPerHour = 5.0,
+                isApparentOverF = false
+            ),
+            absorption = PkAbsorptionParams(
+                model = PkAbsorptionModel.TRANSIT_COMPARTMENTS,
+                transitCount = 2,
+                transitRatePerHour = 0.02948,
+                kaPerHour = kaSlow,
+                bioavailabilityF = 1.0
+            ),
+            nca = PkNcaParams(halfLifeHours = 790.0, tmaxHours = 312.0, concentrationUnit = "ng/mL"),
+            updatedAt = now
+        )
+        val sim = PkEngine.simulate(
+            PkSimulationRequest(
+                profile = laiProfile,
+                doses = listOf(PkDoseEvent(0.0, 100.0, AdministrationRoute.INJECTION)),
+                startHours = 0.0,
+                endHours = 2400.0,
+                sampleCount = 481
+            )
+        )
+        assertTrue(sim.metrics.tmaxHours in 220.0..420.0, "Expected Tmax ~13 days (312 h), got ${sim.metrics.tmaxHours} h")
+        val c1200 = sim.points.minBy { abs(it.timeHours - 1200.0) }.median
+        val c1990 = sim.points.minBy { abs(it.timeHours - 1990.0) }.median
+        val observedHalfLife = (1990.0 - 1200.0) * ln(2.0) / ln(c1200 / c1990)
+        assertTrue(
+            abs(observedHalfLife - 790.0) / 790.0 < 0.08,
+            "Expected terminal t1/2 ~790 h (33 d), got $observedHalfLife h"
+        )
+    }
+
+    @Test
+    fun pgPerMlUnitScalingAndInstantBolusWithNullKaWorkAccurately() {
+        // 1. pg/mL scaling (1e6 factor vs mg/L): 0.18 mg dexmedetomidine sublingual
+        val dexProfile = PkParameterProfile(
+            id = EntityId("dex-pg"),
+            source = PkParameterSource.CATALOG_BUNDLED,
+            route = AdministrationRoute.SUBLINGUAL,
+            compartment = PkCompartmentParams(v1Liters = 145.0, clLitersPerHour = 36.0, isApparentOverF = false),
+            absorption = PkAbsorptionParams(
+                model = PkAbsorptionModel.FIRST_ORDER,
+                kaPerHour = 0.9,
+                bioavailabilityF = 0.72
+            ),
+            nca = PkNcaParams(concentrationUnit = "pg/mL"),
+            updatedAt = now
+        )
+        val dexSim = PkEngine.simulate(
+            PkSimulationRequest(
+                profile = dexProfile,
+                doses = listOf(PkDoseEvent(0.0, 0.18, AdministrationRoute.SUBLINGUAL)),
+                startHours = 0.0,
+                endHours = 12.0,
+                sampleCount = 121
+            )
+        )
+        assertEquals("pg/mL", dexSim.concentrationUnit)
+        assertTrue(dexSim.metrics.cmax in 400.0..700.0, "Expected Cmax ~550 pg/mL, got ${dexSim.metrics.cmax}")
+
+        // 2. INSTANT_BOLUS with kaPerHour = null and bioavailabilityF < 1.0 injects dose * F directly into central
+        val bolusProfile = PkParameterProfile(
+            id = EntityId("flumazenil-bolus"),
+            source = PkParameterSource.CATALOG_BUNDLED,
+            route = AdministrationRoute.INJECTION,
+            compartment = PkCompartmentParams(
+                v1Liters = 35.0,
+                clLitersPerHour = 65.0,
+                v2Liters = 35.0,
+                q2LitersPerHour = 90.0,
+                isApparentOverF = false
+            ),
+            absorption = PkAbsorptionParams(
+                model = PkAbsorptionModel.INSTANT_BOLUS,
+                kaPerHour = null,
+                bioavailabilityF = 1.0
+            ),
+            nca = PkNcaParams(concentrationUnit = "ng/mL"),
+            updatedAt = now
+        )
+        val bolusSim = PkEngine.simulate(
+            PkSimulationRequest(
+                profile = bolusProfile,
+                doses = listOf(PkDoseEvent(0.0, 0.2, AdministrationRoute.INJECTION)),
+                startHours = 0.0,
+                endHours = 4.0,
+                sampleCount = 81
+            )
+        )
+        val expectedC0 = (0.2 / 35.0) * 1000.0 // 5.714 ng/mL
+        assertTrue(
+            abs(bolusSim.points.first().median - expectedC0) < 1e-3,
+            "Expected C(0) = $expectedC0 ng/mL, got ${bolusSim.points.first().median}"
+        )
+        assertEquals(0.0, bolusSim.metrics.tmaxHours, 1e-6)
+    }
 }

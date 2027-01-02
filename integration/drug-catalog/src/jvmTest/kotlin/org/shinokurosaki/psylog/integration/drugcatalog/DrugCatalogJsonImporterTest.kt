@@ -3,6 +3,9 @@ package org.shinokurosaki.psylog.integration.drugcatalog
 import kotlinx.coroutines.runBlocking
 import org.shinokurosaki.psylog.core.data.PsyLogDataContainer
 import org.shinokurosaki.psylog.core.database.JvmDatabaseDriverFactory
+import org.shinokurosaki.psylog.core.domain.model.EnzymeModifierAction
+import org.shinokurosaki.psylog.core.domain.model.PdRiskTag
+import org.shinokurosaki.psylog.core.domain.model.SubstrateRole
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -109,6 +112,7 @@ class DrugCatalogJsonImporterTest {
         assertTrue(template.contains("\"items\""))
         assertTrue(template.contains("\"casNumber\""))
         assertTrue(template.contains("\"pharmacology\""))
+        assertTrue(template.contains("\"ddiProfile\""))
         assertTrue(template.contains("\"pkProfiles\""))
     }
 
@@ -160,5 +164,55 @@ class DrugCatalogJsonImporterTest {
         assertEquals(1, profiles.size)
         assertEquals(40.0, profiles.first().compartment.v1Liters)
         assertEquals(25.0, profiles.first().iiv?.clCvPercent)
+    }
+
+    @Test
+    fun importsAndPersistsDdiProfileRoundTrip(): Unit = runBlocking {
+        val container = PsyLogDataContainer(JvmDatabaseDriverFactory.inMemory())
+        val importer = DrugCatalogJsonImporter(container.drugCatalogRepository, container.pkProfileRepository)
+
+        val jsonPack = """
+            {
+              "sourceName": "ddi-test-pack",
+              "sourceVersion": "1.0",
+              "items": [
+                {
+                  "displayName": "DDI Test Drug",
+                  "genericName": "ddi-test-generic",
+                  "casNumber": "9999-99-9",
+                  "ddiProfile": {
+                    "substrates": [
+                      { "enzyme": "CYP1A2", "fm": 0.75, "role": "MAJOR", "isProdrugActivation": false },
+                      { "enzyme": "CYP2D6", "fm": 0.20, "role": "MINOR", "isProdrugActivation": true }
+                    ],
+                    "modifiers": [
+                      { "enzyme": "CYP2C19", "action": "STRONG_INHIBITOR", "kiMgPerLiter": 0.04, "foldEffect": 0.15 }
+                    ],
+                    "pdRiskTags": ["SEROTONERGIC", "QTC_PROLONGATION"],
+                    "notes": "Synthetic DDI round-trip test"
+                  }
+                }
+              ]
+            }
+        """.trimIndent()
+
+        val report = importer.importJson(jsonPack)
+        assertEquals(1, report.importedCount)
+        assertTrue(report.errors.isEmpty())
+
+        val loaded = container.drugCatalogRepository.getByCasNumber("9999-99-9")
+        assertNotNull(loaded)
+        val ddi = loaded.ddiProfile
+        assertNotNull(ddi)
+        assertEquals(2, ddi.substrates.size)
+        assertEquals("CYP1A2", ddi.substrates[0].enzyme)
+        assertEquals(0.75, ddi.substrates[0].fm)
+        assertEquals(SubstrateRole.MAJOR, ddi.substrates[0].role)
+        assertTrue(ddi.substrates[1].isProdrugActivation)
+        assertEquals(1, ddi.modifiers.size)
+        assertEquals(EnzymeModifierAction.STRONG_INHIBITOR, ddi.modifiers[0].action)
+        assertEquals(0.04, ddi.modifiers[0].kiMgPerLiter)
+        assertEquals(listOf(PdRiskTag.SEROTONERGIC, PdRiskTag.QTC_PROLONGATION), ddi.pdRiskTags)
+        assertEquals("Synthetic DDI round-trip test", ddi.notes)
     }
 }

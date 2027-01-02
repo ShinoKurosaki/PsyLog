@@ -22,7 +22,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "PsyLog"
-            packageVersion = "0.1.3"
+            packageVersion = "0.2.0"
             description = "Local-first Personal Medication & Pharmacology Management"
             vendor = "ShinoKurosaki"
             modules("java.sql", "java.naming", "java.desktop", "jdk.crypto.ec")

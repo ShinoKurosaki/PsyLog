@@ -1,0 +1,5417 @@
+{
+  "sourceName": "psylog-sleep-adhd-adjuncts-daily-catalog",
+  "sourceVersion": "1.1.0",
+  "items": [
+    {
+      "id": "catalog-zolpidem",
+      "displayName": "唑吡坦",
+      "genericName": "zolpidem",
+      "systematicName": "N,N-dimethyl-2-[6-methyl-2-(4-methylphenyl)imidazo[1,2-a]pyridin-3-yl]acetamide",
+      "casNumber": "82626-48-0",
+      "dosageForm": "口服片剂（IR）/ 双层缓释片（CR）/ 舌下片（酒石酸盐，CAS 99294-93-6）",
+      "aliases": [
+        {
+          "alias": "思诺思",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Ambien",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Ambien CR",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Stilnox",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "酒石酸唑吡坦",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Zolpidem",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "助眠/镇静催眠药",
+        "非苯二氮䓬类 (Z-Drugs)"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n唑吡坦是咪唑并吡啶类非苯二氮䓬催眠药（**Z-Drug**），高选择性正向变构调节含 **α1 亚基的 GABAA 受体**（Ki ≈ 20 nM），选择性发挥强效快速催眠作用，而对介导抗焦虑/肌松的 α2/α3 亚基亲和力低，故肌松和抗惊厥效应较弱。\n\n## 药代动力学与代谢\n- **快速起效与短半衰期**：口服绝对生物利用度约 70%，空腹 Tmax 仅 **0.5–1.5 h**（高脂饱餐会显著延迟 Tmax 并降低峰浓度，故建议空腹睡前即刻服用）；血浆蛋白结合率 ~92%，V/F ≈ 55 L，消除半衰期仅 **2.4–2.6 h**。\n- **性别差异与代谢**：主要经 **CYP3A4**（占 ~60%）及 CYP2C9/CYP1A2 代谢为无活性产物。**女性清除率较男性低约 40%–50%**，FDA 建议女性起始剂量减半（IR 5 mg，CR 6.25 mg）以防次晨驾驶损害。",
+        "targets": [
+          {
+            "name": "GABAA Receptor (α1-containing BZD Site)",
+            "type": "Ion Channel",
+            "action": "Selective Positive Allosteric Modulator",
+            "affinity": "Ki = 20 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（黑框警告：复杂睡眠行为，精神药品管制）\n- **复杂睡眠行为（FDA 黑框警告）**：可诱发梦游、睡眠驾驶、睡眠进食/购物/发消息且次日完全遗忘，甚至导致严重外伤或死亡；**一旦发生过复杂睡眠行为即永久禁用**。\n- **次晨残留与跌倒**：确保服药后有 7–8 小时完整睡眠时间；严禁与酒精、阿片类或苯二氮䓬类联用（呼吸抑制及梦游风险剧增）。\n- **耐受与反跳失眠**：长期连续每晚服用可致耐受、心理/生理依赖，骤停可诱发严重反跳性失眠与焦虑。"
+      },
+      "effects": {
+        "markdown": "全球最常用的快速入睡型处方催眠药，主要针对入睡困难（IR）或兼顾夜间易醒（CR），须按需短期谨慎使用。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "快速缩短入睡潜伏期",
+            "description": "通常服药后 15–30 分钟内诱导睡眠，一线用于短期入睡困难型失眠。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "迅速产生困意、偶伴短暂视听恍惚感",
+            "description": "若服药后未立即躺床入睡，部分人会出现意识模糊、轻度视幻觉或失抑制行为。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "次晨嗜睡、顺行性遗忘、头晕与头痛",
+            "description": "睡眠不足 7 小时起床易感昏沉和反应迟钝。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "复杂睡眠行为（梦游/睡眠驾驶）与合并抑制剂呼吸抑制",
+            "description": "高龄患者跌倒、髋部骨折及谵妄风险显著上升。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.6
+          },
+          {
+            "enzyme": "CYP1A2",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.2
+          },
+          {
+            "enzyme": "CYP2C9",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "主要经 CYP3A4 清除；强 CYP3A4 抑制剂显著加重次日残留镇静，强诱导剂削弱催眠效果。与酒精或苯二氮䓬合用增加复杂睡眠行为与呼吸抑制风险。",
+        "evidenceSourceId": "ev-zolpidem-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-zolpidem-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Ambien / Ambien CR (zolpidem tartrate) tablets.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=zolpidem",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-zolpidem-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Salva P & Costa J, Clinical Pharmacokinetics and Pharmacodynamics of Zolpidem (Clin Pharmacokinet 1995); Greenblatt et al. (2014).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=zolpidem+pharmacokinetics+sex+difference+CL/F",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-zolpidem-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通速释片（IR，成人空腹）",
+          "v1Liters": 65.0,
+          "clLitersPerHour": 18.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.4,
+          "bioavailabilityF": 0.7,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.5,
+            "tmaxHours": 1.0,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 115.0,
+            "referenceAucInf": 556.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 42.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-zolpidem-pk",
+          "notes": "10 mg 成人空腹典型参数（女性及老年人 CL/F 低约 40%，暴露量更高）；进食可使 Tmax 延长约 60%。"
+        },
+        {
+          "id": "pk-zolpidem-oral-cr",
+          "route": "ORAL",
+          "formulation": "双层缓释片（CR 6.25/12.5 mg）",
+          "v1Liters": 65.0,
+          "clLitersPerHour": 18.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.85,
+          "bioavailabilityF": 0.7,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.8,
+            "tmaxHours": 1.8,
+            "referenceDoseMg": 12.5,
+            "referenceCmax": 120.0,
+            "referenceAucInf": 694.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 42.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-zolpidem-pk",
+          "notes": "CR 双层缓释设计兼顾快速入睡与延长 3–6 h 血药维持，改善后半夜易醒；女性与老年人起始建议 6.25 mg。"
+        },
+        {
+          "id": "pk-zolpidem-sublingual",
+          "route": "SUBLINGUAL",
+          "formulation": "舌下速释片（Edluar 5/10 mg 或半夜易醒低剂量 Intermezzo 1.75/3.5 mg）",
+          "v1Liters": 56.0,
+          "clLitersPerHour": 15.5,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 3.8,
+          "bioavailabilityF": 0.8,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.5,
+            "tmaxHours": 0.65,
+            "referenceDoseMg": 3.5,
+            "referenceCmax": 52.0,
+            "referenceAucInf": 226.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 42.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-zolpidem-pk",
+          "notes": "舌下含化 20 分钟内迅速达催眠阈值（3.5 mg Intermezzo 男性 Cmax ≈ 53 ng/mL，女性偏高故限用 1.75 mg），专治半夜醒来难再入睡（需保证剩余睡眠 ≥4 小时）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-eszopiclone",
+      "displayName": "右佐匹克隆",
+      "genericName": "eszopiclone",
+      "systematicName": "[(7S)-6-(5-chloropyridin-2-yl)-5-oxo-7H-pyrrolo[3,4-b]pyrazin-7-yl] 4-methylpiperazine-1-carboxylate",
+      "casNumber": "138729-47-2",
+      "dosageForm": "口服片剂（1 mg / 2 mg / 3 mg）",
+      "aliases": [
+        {
+          "alias": "文飞",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "伊坦宁",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Lunesta",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "右旋佐匹克隆",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Eszopiclone",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "助眠/镇静催眠药",
+        "非苯二氮䓬类 (Z-Drugs)"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n右佐匹克隆是佐匹克隆的活性 **S-对映异构体**（吡咯酮类非苯二氮䓬催眠药），作为 **GABAA 受体（α1/α2/α3/α5 亚基）正向变构调节剂**，相比唑吡坦对 α2/α3 亚基保留一定亲和力且半衰期更长，因此对**入睡困难与睡眠维持障碍（易醒、早醒）**均具良好疗效。\n\n## 药代动力学与代谢\n- **吸收与分布**：口服吸收迅速（Tmax ≈ 1.0 h，F ≈ 80%），高脂餐可推迟 Tmax 至 ~2 h；血浆蛋白结合率较低（52%–59%），V/F ≈ 90 L。\n- **代谢与消除**：主要经 **CYP3A4** 和 **CYP2E1** 代谢，成人消除半衰期约 **6 h**（65 岁以上老年人延长至 ~9 h，最大推荐剂量降至 2 mg）。",
+        "targets": [
+          {
+            "name": "GABAA Receptor (α1/α2/α3 BZD Site)",
+            "type": "Ion Channel",
+            "action": "Positive Allosteric Modulator",
+            "affinity": "Ki = 5–20 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（黑框警告：复杂睡眠行为，精神药品管制）\n- **复杂睡眠行为与次晨损害**：同唑吡坦携带 FDA 复杂睡眠行为黑框警告；3 mg 剂量次日早晨可能仍影响驾驶和警觉（尤其老年人或肝损者，建议 1 mg 起始）。\n- **特征性金属苦味**：因药物经唾液分泌，多达 20%–30% 使用者次晨出现持续口苦/金属味。\n- **依赖与相互作用**：与强效 CYP3A4 抑制剂（酮康唑、克拉霉素）联用时最大剂量不超过 2 mg；禁止与酒精/阿片类叠加。"
+      },
+      "effects": {
+        "markdown": "兼顾入睡与整夜睡眠维持的经典 Z-药物，较唑吡坦更适合夜间频醒或早醒者，但特征性口苦感较常见。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "改善入睡潜伏期与睡眠维持",
+            "description": "缩短入睡时间、减少觉醒次数并增加总睡眠时长，FDA 获批长期临床试验支持数据较充分。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "平稳困倦与晨起口苦",
+            "description": "诱导睡眠感较自然，但常见显著口腔金属味或苦味。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "味觉异常（口苦）、口干、头痛与次日嗜睡",
+            "description": "3 mg 剂量次日困倦与头晕风险明显高于 1–2 mg。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "复杂睡眠行为、依赖撤药与呼吸抑制",
+            "description": "过量或合用中枢抑制剂可致深昏迷与呼吸抑制。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.7
+          },
+          {
+            "enzyme": "CYP2E1",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "主要经 CYP3A4 代谢；与强 CYP3A4 抑制剂合用暴露约翻倍（说明书建议减半起始），强诱导剂大幅降低药效。",
+        "evidenceSourceId": "ev-eszopiclone-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-eszopiclone-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Lunesta (eszopiclone) tablets.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=eszopiclone",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-eszopiclone-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Najib J, Eszopiclone, a Nonbenzodiazepine Sedative-Hypnotic Agent for the Treatment of Transient and Chronic Insomnia (Clin Ther 2006).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=eszopiclone+pharmacokinetics+Cmax+half-life",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-eszopiclone-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片剂（成人空腹）",
+          "v1Liters": 82.0,
+          "clLitersPerHour": 9.5,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.5,
+          "bioavailabilityF": 0.8,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 6.0,
+            "tmaxHours": 1.1,
+            "referenceDoseMg": 3.0,
+            "referenceCmax": 32.0,
+            "referenceAucInf": 316.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-eszopiclone-pk",
+          "notes": "3 mg 成人单次口服典型参数（Cmax ≈ 30–38 ng/mL，Tmax ≈ 1 h，t1/2 ≈ 6 h）；老年人 t1/2 延长至约 9 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-zaleplon",
+      "displayName": "扎来普隆",
+      "genericName": "zaleplon",
+      "systematicName": "N-[3-(3-cyanopyrazolo[1,5-a]pyrimidin-7-yl)phenyl]-N-ethylacetamide",
+      "casNumber": "151319-34-5",
+      "dosageForm": "口服胶囊 / 片剂 / 分散片",
+      "aliases": [
+        {
+          "alias": "曲宁",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Sonata",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Starnoc",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Zaleplon",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "助眠/镇静催眠药",
+        "非苯二氮䓬类 (Z-Drugs)"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n扎来普隆是吡唑并嘧啶类**超短效** Z-药物，选择性结合含 **α1 亚基的 GABAA 受体**（Ki ≈ 27–38 nM），起效迅猛且消除极快，对睡眠结构干扰小、几乎无次日宿醉效应，适合单纯入睡困难或半夜醒来且距起床仍 ≥4 小时者按需使用。\n\n## 药代动力学与代谢\n- **超短半衰期**：口服吸收极快（Tmax ≈ 1.0 h），因显著肝脏首过代谢（主要经 **醛氧化酶** 而非 CYP3A4，仅少量经 CYP3A4），绝对生物利用度约 **30%**；V/F ≈ 300 L，CL/F ≈ 210 L/h，消除半衰期仅 **1.0 h**！\n- **食物效应**：高脂餐可使 Tmax 推迟约 2 h、Cmax 降低约 35%，明显削弱催眠起效速度，须空腹睡前服用。",
+        "targets": [
+          {
+            "name": "GABAA Receptor (α1-containing BZD Site)",
+            "type": "Ion Channel",
+            "action": "Selective Positive Allosteric Modulator",
+            "affinity": "Ki = 27–38 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（黑框警告：复杂睡眠行为，精神药品管制）\n- **复杂睡眠行为**：同属 Z-药物，具有梦游及复杂睡眠行为警示，但因半衰期极短次日残留损伤显著低于唑吡坦与右佐匹克隆。\n- **肝功能不全与西咪替丁**：中重度肝损清除显著减慢；西咪替丁同时抑制醛氧化酶和 CYP3A4，可使扎来普隆暴露量升高 85%（需减半至 5 mg）。\n- **局限性**：对早醒或维持睡眠基本无效，切忌因夜间再醒频繁重复追加导致滥用与耐受。"
+      },
+      "effects": {
+        "markdown": "所有处方 Z-药物中消除最快（t1/2 ≈ 1 h），专为单纯入睡困难设计，次日清爽度高，但不改善后半夜觉醒。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "极速诱导睡眠（单纯入睡困难）",
+            "description": "快速缩短入睡时间，适合睡前难以入眠或半夜醒后需短时补眠（剩余睡眠 ≥4 h）者。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "短暂强困意、次晨清爽",
+            "description": "药效集中于服药后 1–3 小时，醒后极少昏沉。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "短暂头晕、感觉异常、轻微健忘与头痛",
+            "description": "多发生于服药后 1 小时峰浓度期。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "复杂睡眠行为与合并中枢抑制剂毒性",
+            "description": "联用酒精或阿片类可致显著呼吸及意识抑制。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "AO",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.65
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "主要经醛氧化酶（AO）及次要经 CYP3A4 代谢；西咪替丁可同时抑制两条途径使 Cmax/AUC 升高约 85%，强 CYP3A4 诱导剂可降低暴露。",
+        "evidenceSourceId": "ev-zaleplon-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-zaleplon-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Sonata (zaleplon) capsules.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=zaleplon",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-zaleplon-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Drover DR, Comparative Pharmacokinetics and Pharmacodynamics of Short-Acting Hypnosedatives (Clin Pharmacokinet 2004).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=zaleplon+pharmacokinetics+aldehyde+oxidase+Cmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-zaleplon-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通胶囊 / 片剂（成人空腹）",
+          "v1Liters": 280.0,
+          "clLitersPerHour": 195.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.65,
+          "bioavailabilityF": 0.3,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1.0,
+            "tmaxHours": 0.9,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 22.0,
+            "referenceAucInf": 51.3,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 45.0,
+            "v1CvPercent": 35.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-zaleplon-pk",
+          "notes": "10 mg 空腹口服典型参数（t1/2 ≈ 1.0 h，Tmax ≈ 0.9 h，Cmax ≈ 20–26 ng/mL）；饱餐后吸收显著减缓。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-estazolam",
+      "displayName": "艾司唑仑",
+      "genericName": "estazolam",
+      "systematicName": "8-chloro-6-phenyl-4H-[1,2,4]triazolo[4,3-a][1,4]benzodiazepine",
+      "casNumber": "29975-16-4",
+      "dosageForm": "口服片剂（1 mg / 2 mg）",
+      "aliases": [
+        {
+          "alias": "舒乐安定",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "ProSom",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "三唑安定",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Estazolam",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "助眠/镇静催眠药",
+        "抗焦虑药",
+        "苯二氮䓬类"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n艾司唑仑是中长效三唑并苯二氮䓬类药物（中国临床最广泛使用的传统安眠药之一），非选择性正向变构调节 **GABAA 受体苯二氮䓬位点**，兼具催眠、抗焦虑、镇静及抗惊厥作用。\n\n## 药代动力学与代谢\n- **吸收与分布**：口服吸收迅速而几乎完全（F ≈ 90%），Tmax 约 1–2 h，血浆蛋白结合率 ~93%，V/F ≈ 80–110 L。\n- **较长消除半衰期**：主要经 **CYP3A4** 代谢为弱活性 4-羟艾司唑仑，消除半衰期约 **14–18 h**（范围 10–24 h），连续每晚服用易出现轻中度日间蓄积与宿醉感。",
+        "targets": [
+          {
+            "name": "GABAA Receptor (BZD Site)",
+            "type": "Ion Channel",
+            "action": "Positive Allosteric Modulator",
+            "affinity": "Ki = 5–15 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（精神药品管制）\n- **次日残留与跌倒骨折**：半衰期长达 14–18 h，次日注意力、记忆力及驾驶能力受损风险高于短效 Z-药物；老年人跌倒、谵妄及认知衰退风险高（Beers 标准警示尽量避免）。\n- **依赖与撤药**：连续使用数周即可形成耐受与生理依赖，骤停可致严重反跳失眠、焦虑甚至撤药性癫痫，必须逐步减量。\n- **呼吸抑制与 CYP3A4 禁忌**：严禁与阿片类、酒精或强效 CYP3A4 抑制剂（酮康唑、伊曲康唑）联用；妊娠期禁用（致畸与新生儿软婴综合征风险）。"
+      },
+      "effects": {
+        "markdown": "兼具快速入睡、整夜维持和抗焦虑的经典苯二氮䓬助眠药，价格低廉且疗效确切，但次晨宿醉感与依赖风险高于现代非苯二氮䓬或 DORA 类药物。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "中重度失眠（入睡与维持）及伴发焦虑控制",
+            "description": "有效缩短入睡时间、减少夜间觉醒并缓解睡前紧张焦虑。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "沉稳睡意与次日轻度宿醉",
+            "description": "催眠深度较强，部分人次晨感头昏、乏力或反应变慢。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "次日嗜睡、顺行性遗忘、头晕与肌无力",
+            "description": "长期每晚服用易致耐受（需加量才能维持疗效）。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "合并抑制剂呼吸抑制与长期骤停戒断综合征",
+            "description": "与酒精/阿片叠加可致命；骤停长期用药可诱发严重戒断反应。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.8
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "主要经 CYP3A4 羟基化清除；受强 CYP3A4 抑制剂与诱导剂显著影响，注意与中枢抑制剂叠加。",
+        "evidenceSourceId": "ev-estazolam-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-estazolam-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Estazolam Tablets (ProSom).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=estazolam",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-estazolam-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Mancuso CE et al., Paradoxical Reactions and Pharmacokinetics of Estazolam; Gustavson LE & Carrigan PJ (Am J Med 1990).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=estazolam+pharmacokinetics+half-life+Cmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-estazolam-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片剂",
+          "v1Liters": 95.0,
+          "clLitersPerHour": 4.2,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.6,
+          "bioavailabilityF": 0.9,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 15.7,
+            "tmaxHours": 2.0,
+            "referenceDoseMg": 2.0,
+            "referenceCmax": 18.5,
+            "referenceAucInf": 476.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-estazolam-pk",
+          "notes": "成人典型一室口服参数（t1/2 ≈ 15–16 h，Tmax ≈ 2 h）；肥胖或合用 CYP3A4 抑制剂时消除变慢。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-melatonin",
+      "displayName": "褪黑素",
+      "genericName": "melatonin",
+      "systematicName": "N-[2-(5-methoxy-1H-indol-3-yl)ethyl]acetamide",
+      "casNumber": "73-31-4",
+      "dosageForm": "口服速释片/软糖/舌下片 / 缓释片（Circadin 2 mg）",
+      "aliases": [
+        {
+          "alias": "美乐通宁",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "松果体素",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Circadin",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Melatonin",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "MT",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "助眠/镇静催眠药",
+        "褪黑素能药物",
+        "日常精神活性物"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n褪黑素是松果体夜间分泌的内源性昼夜节律激素，外源性补充作为 **MT1 受体**（抑制视交叉上核 SCN 神经元放电以触发睡意）与 **MT2 受体**（重设昼夜节律相位）的高亲和力激动剂。其本质是**昼夜节律授时因子（Chronobiotic）**而非强效镇静剂：对时差综合征、倒班睡眠障碍、睡眠相位延迟综合征（DSPS）及老年内源性褪黑素分泌不足效果明确。\n\n## 药代动力学与代谢\n- **极高首过代谢与超短半衰期**：口服经肝脏 **CYP1A2** 广泛 6-羟化并结合排泄，绝对生物利用度仅 **~15%**（个体差异大 3%–33%）；速释剂 Tmax 约 0.5–0.8 h，消除半衰期仅 **0.6–0.9 h**（35–55 分钟）；缓释片（PR）可平稳维持 3–6 h 生理样夜间曲线。\n- **低剂量往往更佳**：0.3–1 mg 即可产生接近生理峰值的节律调节作用，过高剂量（5–10 mg）反而易致次日昏沉或受体脱敏。\n- **CYP1A2 相互作用**：**氟伏沙明**强效抑制 CYP1A2 可使外源性褪黑素血药浓度暴涨 **10–17 倍**！",
+        "targets": [
+          {
+            "name": "Melatonin MT1 Receptor (MTNR1A)",
+            "type": "Receptor",
+            "action": "Agonist",
+            "affinity": "Ki = 0.08 nM"
+          },
+          {
+            "name": "Melatonin MT2 Receptor (MTNR1B)",
+            "type": "Receptor",
+            "action": "Agonist",
+            "affinity": "Ki = 0.38 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **极高急性安全边界**：无成瘾性、无呼吸抑制、无明显戒断反跳。\n- **质量与剂量参差**：作为膳食补充剂在部分国家缺乏药品级质检，市售产品实际含量偶与标示偏差较大。\n- **药物相互作用与注意事项**：与氟伏沙明联用显著增加过度镇静；高剂量偶引起多梦/噩梦、次晨头昏、低体温感及轻度血压/血糖波动；自身免疫疾病或妊娠期建议谨慎咨询医生。"
+      },
+      "effects": {
+        "markdown": "最安全的节律调节型助眠成分，重在“校准生物钟与发出入睡信号”而非强力麻醉催眠；节律提前需在习惯入睡前 2–4 小时小剂量服用，单纯助眠则于睡前 30–60 分钟服用。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "调节昼夜节律、改善时差与入睡延迟",
+            "description": "一线用于睡眠相位延迟、倒班/倒时差，缓释剂型获欧盟批准用于 ≥55 岁原发性失眠。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "温和生理睡意、梦境更清晰",
+            "description": "无强迫昏睡感，部分使用者反馈梦境生动或清晨微困。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "次晨嗜睡、头痛、头晕、多梦与胃部微不适",
+            "description": "多与剂量过高（≥5 mg）或服药时间过晚有关。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "CYP1A2 抑制所致蓄积镇静",
+            "description": "与氟伏沙明等强 CYP1A2 抑制剂同服可致显著次日昏沉。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.85
+          },
+          {
+            "enzyme": "CYP2C19",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "几乎完全经 CYP1A2 首过清除；与氟伏沙明（强 CYP1A2 抑制剂）合用可使褪黑素血药浓度升高 10–17 倍并致显著嗜睡。",
+        "evidenceSourceId": "ev-melatonin-ema"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-melatonin-ema",
+          "section": "GENERAL",
+          "citation": "EMA Summary of Product Characteristics: Circadin (melatonin 2 mg prolonged-release tablets).",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/circadin",
+          "license": "Official Regulatory Label"
+        },
+        {
+          "id": "ev-melatonin-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Harpsøe NG et al., Clinical Pharmacokinetics of Melatonin: A Systematic Review (Eur J Clin Pharmacol 2015).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=melatonin+clinical+pharmacokinetics+systematic+review+Harpsoe",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-melatonin-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通速释片 / 软糖（IR）",
+          "v1Liters": 450.0,
+          "clLitersPerHour": 400.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.8,
+          "bioavailabilityF": 0.15,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 0.78,
+            "tmaxHours": 0.6,
+            "referenceDoseMg": 3.0,
+            "referenceCmax": 3.8,
+            "referenceAucInf": 7.5,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 60.0,
+            "v1CvPercent": 50.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-melatonin-pk",
+          "notes": "3 mg 速释片典型参数（高首过代谢 F ≈ 15%，t1/2 ≈ 47 min，Cmax ≈ 3.5–4 ng/mL）；个体首过差异极大，合用氟伏沙明时暴露量可升高十余倍。"
+        },
+        {
+          "id": "pk-melatonin-oral-pr",
+          "route": "ORAL",
+          "formulation": "缓释片（PR，模拟夜间生理分泌曲线）",
+          "v1Liters": 450.0,
+          "clLitersPerHour": 400.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.25,
+          "bioavailabilityF": 0.15,
+          "lagTimeHours": 0.25,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.8,
+            "tmaxHours": 2.2,
+            "referenceDoseMg": 2.0,
+            "referenceCmax": 0.9,
+            "referenceAucInf": 5.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 60.0,
+            "v1CvPercent": 50.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-melatonin-ema",
+          "notes": "缓释片呈吸收限速的翻转动力学（表观维持半衰期约 2.8–3.5 h，Tmax 约 2–3 h），更适合伴随早醒的中老年失眠。"
+        },
+        {
+          "id": "pk-melatonin-sublingual",
+          "route": "SUBLINGUAL",
+          "formulation": "舌下速释片 / 舌下喷雾（绕过部分首过代谢）",
+          "v1Liters": 280.0,
+          "clLitersPerHour": 260.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 4.8,
+          "bioavailabilityF": 0.25,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 0.75,
+            "tmaxHours": 0.42,
+            "referenceDoseMg": 1.0,
+            "referenceCmax": 2.4,
+            "referenceAucInf": 3.85,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 50.0,
+            "v1CvPercent": 45.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-melatonin-pk",
+          "notes": "舌下给药绕过部分肝脏 CYP1A2 首过降解，较普通口服达峰更快（Tmax ≈ 25 min）且同剂量峰浓度更高（1 mg Cmax ≈ 2.0–2.5 ng/mL = 2000–2500 pg/mL）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-ramelteon",
+      "displayName": "雷美替胺",
+      "genericName": "ramelteon",
+      "systematicName": "N-[2-[(8S)-2,6,7,8-tetrahydro-1H-cyclopenta[e][1]benzofuran-8-yl]ethyl]propanamide",
+      "casNumber": "196597-26-9",
+      "dosageForm": "口服片剂（8 mg）",
+      "aliases": [
+        {
+          "alias": "Rozerem",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "雷美尔通",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Ramelteon",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "助眠/镇静催眠药",
+        "褪黑素受体激动剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n雷美替胺是高亲和力、高选择性 **MT1（Ki = 0.08 nM）与 MT2（Ki = 0.20 nM）褪黑素受体激动剂**，对 GABAA 受体及其他单胺/组胺受体几乎零亲和力，因此**完全无成瘾性、无滥用潜力（非管制处方药）、无反跳失眠**。\n\n## 药代动力学与代谢\n- **极低绝对生物利用度与活性代谢物 M-II**：肠道吸收率达 84%，但经肝脏 **CYP1A2** 极强首过代谢，原药绝对生物利用度仅 **1.8%**，Tmax 约 0.75 h，原药 t1/2 约 1–2.6 h。主要活性代谢物 **M-II** 的全身暴露量高达原药的 **20–100 倍**，半衰期 2–5 h，贡献主要临床助眠效应。\n- **绝对禁忌与氟伏沙明联用**：氟伏沙明（强效 CYP1A2 抑制剂）可使雷美替胺 AUC 飙升 **190 倍**！",
+        "targets": [
+          {
+            "name": "Melatonin MT1 Receptor (MTNR1A)",
+            "type": "Receptor",
+            "action": "Potent Selective Agonist",
+            "affinity": "Ki = 0.08 nM"
+          },
+          {
+            "name": "Melatonin MT2 Receptor (MTNR1B)",
+            "type": "Receptor",
+            "action": "Potent Selective Agonist",
+            "affinity": "Ki = 0.20 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **严格禁忌联用氟伏沙明**：CYP1A2 强抑制剂使血药浓度暴增百倍以上，说明书列为绝对禁忌。\n- **重度肝损与睡眠呼吸暂停**：重度肝功能不全禁用；偶见罕见血管性水肿、异常行为及长期使用轻度泌乳素升高/睾酮轻降。\n- **高安全优势**：无苯二氮䓬样戒断、依赖或明显次日运动共济失调，适用于有物质滥用史的入睡困难患者。"
+      },
+      "effects": {
+        "markdown": "专为入睡困难设计的非管制处方催眠药，催眠力度温和（弱于唑吡坦/苯二氮䓬），但安全性高、适合长期节律管理及有成瘾顾虑人群。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "改善入睡困难与节律紊乱",
+            "description": "获批用于以入睡困难为主的失眠，无依赖潜力；临床亦偶用于住院患者谵妄预防研究。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "温和生理性困倦",
+            "description": "缺乏强制镇静感，常需配合良好睡眠卫生与规律服药时间（睡前 30 分钟，避开高脂晚餐）。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、头晕、疲劳与恶心",
+            "description": "总体不良反应发生率接近安慰剂略高水平。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "氟伏沙明合用所致百倍暴露毒性与罕见血管性水肿",
+            "description": "如出现唇舌喉部肿胀须立即永久停药急诊。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.8
+          },
+          {
+            "enzyme": "CYP2C9",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.08
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "绝对禁忌与氟伏沙明合用（FDA 说明书实测 AUC 升高约 190 倍）；中/强 CYP1A2 抑制剂均显著抬高暴露。",
+        "evidenceSourceId": "ev-ramelteon-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-ramelteon-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Rozerem (ramelteon) tablets.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ramelteon",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-ramelteon-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Karim A et al., Disposition Kinetics and Tolerance of Escalating Single Doses of Ramelteon (J Clin Pharmacol 2006).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=ramelteon+pharmacokinetics+Karim+M-II",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-ramelteon-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片剂（8 mg 空腹原药）",
+          "v1Liters": 1250.0,
+          "clLitersPerHour": 580.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.6,
+          "bioavailabilityF": 0.018,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1.5,
+            "tmaxHours": 0.8,
+            "referenceDoseMg": 8.0,
+            "referenceCmax": 4.8,
+            "referenceAucInf": 13.8,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 65.0,
+            "v1CvPercent": 55.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-ramelteon-pk",
+          "notes": "8 mg 空腹原药模型（F 仅 ~1.8%，Cmax ≈ 4.5–5.7 ng/mL，t1/2 ≈ 1.5 h）；体内活性代谢物 M-II 暴露量远高于原药且 t1/2 约 2–5 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-agomelatine",
+      "displayName": "阿戈美拉汀",
+      "genericName": "agomelatine",
+      "systematicName": "N-[2-(7-methoxynaphthalen-1-yl)ethyl]acetamide",
+      "casNumber": "138112-76-2",
+      "dosageForm": "口服片剂（25 mg）",
+      "aliases": [
+        {
+          "alias": "维度新",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Valdoxan",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "阿美宁",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Agomelatine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "助眠/镇静催眠药",
+        "抗抑郁药",
+        "褪黑素能药物"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n阿戈美拉汀具有独特的双重协同机制：1）高亲和力激动 **MT1 / MT2 褪黑素受体**（Ki ≈ 0.1 nM），同步恢复抑郁患者的昼夜节律与慢波睡眠结构；2）拮抗 **5-HT2C 受体**（Ki ≈ 630 nM），去抑制前额叶多巴胺与去甲肾上腺素释放，发挥抗抑郁和改善快感缺失作用。因不作用于 SERT，几乎**零性功能障碍、零体重增加、零停药撤药反应**。\n\n## 药代动力学与代谢\n- **极高首过代谢与短半衰期**：口服吸收迅速（>80%，Tmax 1–1.5 h），但经肝脏 **CYP1A2（~90%）** 广泛首过代谢，绝对生物利用度仅 **~3%–5%**（女性及口服避孕药使用者暴露量显著高于男性，吸烟者暴露降低）；原药消除半衰期仅 **1–2 h**，睡前单次服用即可触发整夜节律与抗抑郁下游级联反应。",
+        "targets": [
+          {
+            "name": "Melatonin MT1 Receptor (MTNR1A)",
+            "type": "Receptor",
+            "action": "Agonist",
+            "affinity": "Ki = 0.10 nM"
+          },
+          {
+            "name": "Melatonin MT2 Receptor (MTNR1B)",
+            "type": "Receptor",
+            "action": "Agonist",
+            "affinity": "Ki = 0.12 nM"
+          },
+          {
+            "name": "5-HT2C Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 630 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（强制肝功能监测！）\n- **特异质肝损伤风险（核心管控）**：存在剂量相关性（50 mg 显著高于 25 mg）肝转氨酶升高及罕见重度肝损伤/肝衰竭风险！**必须按规范在基线及用药第 3、6、12、24 周（及加量后同周期）强制复查 ALT/AST**；一旦 ALT/AST > 3 倍正常上限或出现黄疸/深色尿立即停药；肝硬化或活动性肝病禁用。\n- **绝对禁忌联用强效 CYP1A2 抑制剂**：严禁与**氟伏沙明**、**环丙沙星**联用（血药浓度可骤增数十倍并大幅放大肝毒性）。"
+      },
+      "effects": {
+        "markdown": "欧亚临床广受欢迎的“助眠+抗抑郁”双效药物，改善入睡与睡眠连续性且次日清爽、无性功能障碍和体重负担，但必须严守肝功能抽血随访制度。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "改善伴显著睡眠障碍的重性抑郁与快感缺失",
+            "description": "恢复正常睡眠结构而不抑制 REM 睡眠，同时改善抑郁心境与晨起精力。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "自然入睡感、无情感钝化",
+            "description": "多数患者反馈睡意温和自然，次日头脑清晰。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "头痛、恶心、头晕、转氨酶升高与轻度嗜睡",
+            "description": "性功能、体重及停药反应发生率极低。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "药物性肝损伤（DILI）",
+            "description": "主要严重风险，漏检肝功或合并酒精/CYP1A2 抑制剂时风险骤增。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.9
+          },
+          {
+            "enzyme": "CYP2C9",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.08
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "高度依赖 CYP1A2 首过代谢（~90%）；与氟伏沙明、环丙沙星等强 CYP1A2 抑制剂绝对禁忌（暴露可暴涨数十倍并显著增加肝毒性风险）。",
+        "evidenceSourceId": "ev-agomelatine-ema"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-agomelatine-ema",
+          "section": "GENERAL",
+          "citation": "EMA Summary of Product Characteristics: Valdoxan (agomelatine) 25 mg film-coated tablets.",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/valdoxan",
+          "license": "Official Regulatory Label"
+        },
+        {
+          "id": "ev-agomelatine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "EMA EPAR Assessment Report for Valdoxan; Millan MJ et al. (J Pharmacol Exp Ther 2003).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=agomelatine+pharmacokinetics+CYP1A2+bioavailability",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-agomelatine-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服薄膜衣片（25 mg，成人）",
+          "v1Liters": 2400.0,
+          "clLitersPerHour": 1100.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.6,
+          "bioavailabilityF": 0.04,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1.5,
+            "tmaxHours": 1.1,
+            "referenceDoseMg": 25.0,
+            "referenceCmax": 6.5,
+            "referenceAucInf": 22.7,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 75.0,
+            "v1CvPercent": 60.0,
+            "kaCvPercent": 55.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-agomelatine-pk",
+          "notes": "因 F 仅 ~3%–5% 且 CYP1A2 首过高度可变（个体间 CV% > 70%），25 mg Cmax 典型中位数约 5–12 ng/mL，t1/2 ≈ 1.5 h；吸烟显著降低暴露，女性偏高。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-lemborexant",
+      "displayName": "莱博雷生",
+      "genericName": "lemborexant",
+      "systematicName": "(1R,2S)-2-[(2,4-dimethylpyrimidin-5-yl)oxymethyl]-2-(3-fluorophenyl)-N-(5-fluoropyridin-2-yl)cyclopropane-1-carboxamide",
+      "casNumber": "1369764-02-2",
+      "dosageForm": "口服片剂（5 mg / 10 mg）",
+      "aliases": [
+        {
+          "alias": "达卫眠",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Dayvigo",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Lemborexant",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "LEM",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "助眠/镇静催眠药",
+        "食欲素受体拮抗剂 (DORA)"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n莱博雷生是新一代**双食欲素受体拮抗剂（DORA）**，竞争性阻滞促进觉醒的神经肽食欲素结合于 **OX1R（Ki = 6.1 nM）** 及强效阻滞 **OX2R（Ki = 0.55 nM）**。与传统 GABA 催眠药“广泛压抑大脑”不同，DORA 通过**精准关闭觉醒驱动开关**使大脑自然进入生理睡眠，保留正常睡眠结构，几乎**无呼吸抑制、无反跳失眠、依赖潜力极低**。\n\n## 药代动力学与代谢\n- **快速达峰与双相消除**：口服吸收迅速（空腹 Tmax 1–3 h，高脂餐推迟约 2 h）；蛋白结合率 ~94%，表观分布容积大（V/F ≈ 1,970 L），有效消除半衰期约 **17–19 h**（5–10 mg，稳态多室特征，实际夜间至次晨浓度下降主要受快速分布相主导）。\n- **CYP3A4 代谢**：主要经 **CYP3A4** 代谢为活性相似但脑通透度较低的 M10 代谢物；与中/强效 CYP3A4 抑制剂（伊曲康唑、氟康唑、红霉素、维拉帕米）合用禁忌或需显著减量，与弱抑制剂联用最大剂量 5 mg。",
+        "targets": [
+          {
+            "name": "Orexin-2 Receptor (OX2R / HCRTR2)",
+            "type": "Receptor",
+            "action": "Potent Competitive Antagonist",
+            "affinity": "Ki = 0.55 nM"
+          },
+          {
+            "name": "Orexin-1 Receptor (OX1R / HCRTR1)",
+            "type": "Receptor",
+            "action": "Competitive Antagonist",
+            "affinity": "Ki = 6.1 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **绝对禁忌症**：**发作性睡病（Narcolepsy）患者绝对禁用**（此类患者本身即缺乏食欲素信号）。\n- **睡眠瘫痪与入睡前幻觉**：部分使用者可能经历短暂的睡眠瘫痪（鬼压床）、入睡/醒前生动幻觉或类猝倒样短暂肌无力，以及多梦/噩梦。\n- **次日嗜睡与 CYP3A4 相互作用**：10 mg 剂量次晨困倦率高于 5 mg（建议 5 mg 起始）；禁止与中/强效 CYP3A4 抑制剂或诱导剂合用；对轻中度阻塞性睡眠呼吸暂停（OSA）安全性显著优于苯二氮䓬类。"
+      },
+      "effects": {
+        "markdown": "现代失眠治疗指南高推荐度的新机制一线药物，兼顾快速入睡与整夜维持，停药无反跳、无戒断反应，对老年人和合并轻度呼吸问题者安全性更佳。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "改善入睡困难与睡眠维持（无反跳）",
+            "description": "显著缩短入睡时间并减少后半夜觉醒，支持长期规范治疗而极少产生耐受。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "“开关式”自然困倦与生动梦境",
+            "description": "更接近生理疲倦感而非酒精/苯二氮䓬样醉酒昏沉，部分人觉梦境偏多。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、头痛、多梦/噩梦与轻度次日疲倦",
+            "description": "5 mg 剂量耐受性极佳，10 mg 次日困倦比例略增。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "睡眠瘫痪、入睡前幻觉与复杂睡眠行为",
+            "description": "虽罕见但需提前告知使用者识别，若频繁发生或伴复杂睡眠行为需停药。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.85
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2B6",
+            "action": "WEAK_INDUCER",
+            "foldEffect": 1.25
+          }
+        ],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "主要经 CYP3A4 代谢；FDA 说明书建议避免与中/强 CYP3A4 抑制剂及中/强诱导剂合用，弱抑制剂下限 5 mg。",
+        "evidenceSourceId": "ev-lemborexant-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-lemborexant-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Dayvigo (lemborexant) tablets. Eisai.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lemborexant",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-lemborexant-poppk",
+          "section": "PHARMACOLOGY",
+          "citation": "Landry I et al., Population Pharmacokinetics of Lemborexant in Healthy Subjects and Patients with Insomnia (Clin Pharmacol Drug Dev 2021).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=lemborexant+population+pharmacokinetics+Landry",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-lemborexant-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片剂（二室分布模型，5–10 mg）",
+          "v1Liters": 115.0,
+          "clLitersPerHour": 32.0,
+          "v2Liters": 550.0,
+          "q2LitersPerHour": 45.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.4,
+          "bioavailabilityF": 0.87,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 18.0,
+            "tmaxHours": 1.5,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 58.0,
+            "referenceAucInf": 313.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 50.0,
+            "q2CvPercent": 30.0,
+            "v2CvPercent": 35.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-lemborexant-poppk",
+          "notes": "二室模型精确体现莱博雷生“快速达峰（1.5 h）→ 夜间经外周再分布明显回落（减少次晨残留）→ 较长终末半衰期（17–19 h）”的临床药代特征。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-doxepin",
+      "displayName": "多塞平",
+      "genericName": "doxepin",
+      "systematicName": "(3E)-3-(6H-benzo[c][1]benzoxepin-11-ylidene)-N,N-dimethylpropan-1-amine",
+      "casNumber": "1668-19-5",
+      "dosageForm": "超低剂量助眠片（3 mg / 6 mg，Silenor）/ 普通抗抑郁片（25 mg，盐酸盐 CAS 1229-29-4）",
+      "aliases": [
+        {
+          "alias": "Silenor",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "多虑平",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "盐酸多塞平",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Doxepin",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "助眠/镇静催眠药",
+        "抗抑郁药",
+        "三环类抗抑郁药 (TCA)"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制（超低剂量高选择性 H1 催眠范式）\n多塞平对 **组胺 H1 受体** 的亲和力高达 **Ki = 0.24 nM**（强于其对 M1/α1/SERT/NET 亲和力数十至数百倍！）。因此：\n- **超低剂量（3–6 mg 睡前，FDA 获批专用于失眠维持）**：表现为**近乎纯选择性的 H1 受体拮抗剂**，显著减少后半夜觉醒和早醒，同时几乎无抗胆碱、体位性低血压、体重增加或心脏毒性，且完全无成瘾性！\n- **高剂量（75–300 mg/d）**：呈现典型 TCA 广谱阻滞（SERT/NET/M1/α1/Nav），用于难治性抑郁或焦虑，但副作用与过量心脏毒性显著增大。\n\n## 药代动力学与代谢\n- **吸收与分布**：口服吸收完全但首过代谢显著（F ≈ 29%），Tmax 约 2–4 h（高脂餐延后吸收且升高低剂量次晨嗜睡风险，故 Silenor 建议餐后 3 小时内勿服）；Vd ≈ 20 L/kg。\n- **代谢**：经 **CYP2C19** 与 **CYP2D6** 转化为活性代谢物 **去甲多塞平（Nordoxepin，t1/2 ≈ 31 h）**；原药 t1/2 约 **15 h**。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor",
+            "type": "Receptor",
+            "action": "Ultra-potent Antagonist",
+            "affinity": "Ki = 0.24 nM"
+          },
+          {
+            "name": "Alpha-1A Adrenoceptor",
+            "type": "Receptor",
+            "action": "Antagonist (High dose)",
+            "affinity": "Ki = 14–24 nM"
+          },
+          {
+            "name": "NET (SLC6A2)",
+            "type": "Transporter",
+            "action": "Inhibitor (High dose)",
+            "affinity": "Ki = 20–30 nM"
+          },
+          {
+            "name": "SERT (SLC6A4)",
+            "type": "Transporter",
+            "action": "Inhibitor (High dose)",
+            "affinity": "Ki = 60–68 nM"
+          },
+          {
+            "name": "Muscarinic M1 Receptor",
+            "type": "Receptor",
+            "action": "Antagonist (High dose)",
+            "affinity": "Ki = 80–120 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **剂量分化极大**：3–6 mg 超低剂量安全性极高（甚至获 AASM 指南推荐用于老年人睡眠维持障碍），但**切勿与 25–100 mg 抗抑郁剂量混为一谈**！\n- **高剂量 TCA 风险**：大剂量过量可引起心肌钠通道阻滞（QRS 增宽、恶性心律失常）、癫痫、严重抗胆碱谵妄及深昏迷。\n- **禁忌症**：未经治疗的闭角型青光眼、严重尿潴留、14 天内使用过 MAOI 者禁用；合用西咪替丁/氟伏沙明/CYP2D6 抑制剂可显著升高暴露量。"
+      },
+      "effects": {
+        "markdown": "AASM 失眠指南强烈推荐的睡眠维持一线非成瘾药物（3–6 mg 专治半夜易醒与早醒），无撤药反跳，但起效慢于 Z-药物，对单纯入睡困难作用偏弱。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "睡眠维持改善（减少早醒与夜间觉醒，3–6 mg）",
+            "description": "超低剂量选择性阻断 H1 觉醒通路，延长后半夜睡眠且不引起依赖。"
+          },
+          {
+            "category": "THERAPEUTIC",
+            "name": "抗抑郁与焦虑治疗（高剂量 75–150 mg）",
+            "description": "传统 TCA 用法，现多为二三线选择。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "夜间沉睡不易早醒",
+            "description": "3–6 mg 剂量次日清爽度通常良好，但 25 mg 以上易感显著困倦与口干。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、口干（高剂量）、头晕与便秘",
+            "description": "低剂量（3–6 mg）不良反应接近安慰剂水平。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "高剂量过量致死性 TCA 心脏传导毒性",
+            "description": "高剂量过量可迅速引发 QRS 增宽、室性心律失常、昏迷与癫痫。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C19",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.4
+          },
+          {
+            "enzyme": "CYP1A2",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "SEIZURE_THRESHOLD_LOWERING",
+          "ANTICHOLINERGIC",
+          "HYPONATREMIA",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "经 CYP2C19 与 CYP2D6 代谢；低剂量（3–6 mg 助眠）风险较低，但高剂量抗抑郁与强 CYP2D6/2C19 抑制剂合用须警惕三环类毒性。",
+        "evidenceSourceId": "ev-doxepin-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-doxepin-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Silenor (doxepin) 3 mg and 6 mg tablets; AASM Clinical Practice Guideline for Chronic Insomnia.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=doxepin+silenor",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-doxepin-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Krystal AD et al., Low-Dose Doxepin in Insomnia (Sleep / Clin Pharmacokinet); NIMH PDSP Ki Database.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=doxepin+pharmacokinetics+silenor+Cmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-doxepin-oral-lowdose",
+          "route": "ORAL",
+          "formulation": "口服片剂（3–6 mg 助眠或普通口服原药）",
+          "v1Liters": 4200.0,
+          "clLitersPerHour": 190.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.9,
+          "bioavailabilityF": 0.29,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 15.3,
+            "tmaxHours": 3.5,
+            "referenceDoseMg": 6.0,
+            "referenceCmax": 1.2,
+            "referenceAucInf": 31.6,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 50.0,
+            "v1CvPercent": 45.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-doxepin-pk",
+          "notes": "高首过代谢（F ≈ 29%），6 mg 低剂量原药 Cmax ≈ 1.0–1.5 ng/mL，t1/2 ≈ 15.3 h；体内活性代谢物去甲多塞平 t1/2 ≈ 31 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-methylphenidate",
+      "displayName": "哌甲酯",
+      "genericName": "methylphenidate",
+      "systematicName": "methyl 2-phenyl-2-(piperidin-2-yl)acetate",
+      "casNumber": "113-45-1",
+      "dosageForm": "渗透泵控释片（专注达 OROS 18/36/54 mg）/ 普通速释片（利他林 10 mg）（盐酸盐 CAS 298-59-9）",
+      "aliases": [
+        {
+          "alias": "专注达",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Concerta",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "利他林",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Ritalin",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸哌甲酯",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Methylphenidate",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "MPH",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "ADHD治疗药",
+        "中枢兴奋药",
+        "NDRI"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n哌甲酯是全球最经典的注意缺陷多动障碍（**ADHD**）一线中枢兴奋剂，亦用于发作性睡病。通过阻滞突触前 **多巴胺转运体（DAT，Ki ≈ 34 nM）** 与 **去甲肾上腺素转运体（NET，Ki ≈ 280 nM）**，提升前额叶皮层突触间隙 DA 与 NE 信号信噪比，从而显著改善注意力持续、执行功能、冲动控制及觉醒度（不直接大规模促囊泡释放，区别于苯丙胺类）。\n\n## 药代动力学与代谢\n- **快速酯酶水解与短半衰期**：经肠道/肝脏羧酸酯酶 **CES1A1** 快速去酯化为无活性的利他林酸，口服绝对生物利用度约 **30%**（右旋活性异构体受广泛首过），消除半衰期仅 **2.5–3.5 h**；因此临床广泛采用 **OROS 渗透泵控释片（专注达）**：外层 22% 速释（1–2 h 快速起效），内芯 78% 零级恒速泵出（6–8 h 达次峰，全程覆盖 10–12 小时）。\n- **几乎无 CYP 代谢**：不经主要 CYP450 清除，CYP 药物相互作用较少。",
+        "targets": [
+          {
+            "name": "DAT (SLC6A3)",
+            "type": "Transporter",
+            "action": "Inhibitor",
+            "affinity": "Ki = 34 nM (d-threo)"
+          },
+          {
+            "name": "NET (SLC6A2)",
+            "type": "Transporter",
+            "action": "Inhibitor",
+            "affinity": "Ki = 280 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（第一类精神药品严格管制）\n- **心血管评估**：可轻度升高心率（+3–6 bpm）与血压（+2–4 mmHg）；严重结构性心脏病、心肌病、恶性心律失常或未控重度高血压患者禁用/慎用，用药前后须定期监测血压、心率及儿童身高体重。\n- **误用依赖与精神风险**：属一类精神管制药品，严禁压碎/鼻吸/注射；偶可诱发或加重焦躁、抽动、躁狂转相或短暂精神病性症状，药效退去时部分人出现“黄昏反跳（Rebound Crash）”。\n- **禁忌症**：青光眼、嗜铬细胞瘤、14 天内使用 MAOI 禁用。"
+      },
+      "effects": {
+        "markdown": "起效极快（口服 30–60 分钟即显效，无需数周等待）的 ADHD 一线金标准药物，专注达（OROS）每日晨服一次即可平稳覆盖白天学习与工作时段。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "核心 ADHD 症状控制与促醒",
+            "description": "显著改善注意力涣散、启动困难、工作记忆、冲动多动及发作性睡病日间嗜睡。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "思维条理清晰、启动阻力下降与“退药疲惫”",
+            "description": "药效期内专注力与执行流畅度提升，傍晚退药期偶有短暂烦躁、疲倦或食欲反弹。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "食欲明显下降、入睡困难、口干、心率加快与轻度焦虑",
+            "description": "午后过晚服药易致失眠；儿童长期使用须监测生长曲线。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "高血压危象、心动过速、激越/幻觉与滥用依赖",
+            "description": "超剂量过量表现为严重交感风暴、高热、震颤、心律失常与癫痫。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CES1",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.85
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "主要经羧酸酯酶 CES1 脱酯水解，不依赖 CYP 氧化；注意乙醇可与哌甲酯经 CES1 发生酯交换生成乙基哌甲酯并改变缓释制剂释放速率。禁与 MAOI 合用。",
+        "evidenceSourceId": "ev-methylphenidate-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-methylphenidate-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Concerta (methylphenidate HCl extended-release) / Ritalin (methylphenidate HCl).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=methylphenidate",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-methylphenidate-poppk",
+          "section": "PHARMACOLOGY",
+          "citation": "Kimko HC et al., Pharmacokinetics and Clinical Effectiveness of Methylphenidate (Clin Pharmacokinet 1999); Modi et al. OROS PK.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=methylphenidate+OROS+pharmacokinetics+Cmax+Tmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-methylphenidate-oral-oros",
+          "route": "ORAL",
+          "formulation": "渗透泵控释片（专注达 OROS，零级恒速释放 10 h 近似）",
+          "v1Liters": 950.0,
+          "clLitersPerHour": 220.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "ZERO_ORDER",
+          "kaPerHour": null,
+          "bioavailabilityF": 0.3,
+          "lagTimeHours": 0.25,
+          "infusionDurationHours": 10.0,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 3.5,
+            "tmaxHours": 7.5,
+            "referenceDoseMg": 36.0,
+            "referenceCmax": 12.0,
+            "referenceAucInf": 164.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": null,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-methylphenidate-poppk",
+          "notes": "采用零级恒速释放（10 h）近似 OROS 渗透泵全天平台曲线（36 mg 成人典型峰浓度约 10–14 ng/mL，消除 t1/2 ≈ 3.0–3.5 h）；不可掰开或咀嚼。"
+        },
+        {
+          "id": "pk-methylphenidate-oral-ir",
+          "route": "ORAL",
+          "formulation": "普通速释片（利他林 IR）",
+          "v1Liters": 950.0,
+          "clLitersPerHour": 240.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.35,
+          "bioavailabilityF": 0.3,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.7,
+            "tmaxHours": 1.6,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 6.8,
+            "referenceAucInf": 41.7,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 32.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-methylphenidate-poppk",
+          "notes": "速释片单次药效持续约 3–4 h，Tmax ≈ 1.5–2 h，t1/2 ≈ 2.7 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-atomoxetine",
+      "displayName": "托莫西汀",
+      "genericName": "atomoxetine",
+      "systematicName": "(3R)-N-methyl-3-(2-methylphenoxy)-3-phenylpropan-1-amine",
+      "casNumber": "83015-26-3",
+      "dosageForm": "口服胶囊 / 口服溶液（盐酸盐，CAS 82248-59-7）",
+      "aliases": [
+        {
+          "alias": "择思达",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Strattera",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸托莫西汀",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Atomoxetine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "ATX",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "ADHD治疗药",
+        "选择性去甲肾上腺素再摄取抑制剂 (sNRI)"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n托莫西汀是高选择性 **去甲肾上腺素转运体（NET，Ki = 4.5 nM）抑制剂**，也是全球最核心的**非兴奋剂一线 ADHD 治疗药**。通过抑制前额叶皮层 NET（该脑区多巴胺清除主要依赖 NET）同时升高前额叶 NE 与 DA，但不增加伏隔核多巴胺释放，故**无成瘾性、非管制药品**，可实现 24 小时全天候平稳症状覆盖。\n\n## 药代动力学与代谢（典型 CYP2D6 基因双峰差异）\n- **CYP2D6 正常/快代谢者（EM）**：口服 F ≈ 63%，Tmax 1–2 h，CL/F ≈ 24.5 L/h，消除半衰期约 **5.2 h**。\n- **CYP2D6 慢代谢者（PM）或联用强 CYP2D6 抑制剂（氟西汀/帕罗西汀/安非他酮）**：F 升至 94%，CL/F 骤降近 **10 倍**，消除半衰期延长至 **21–24 h**，AUC 飙升约 10 倍，必须显著降低维持剂量！",
+        "targets": [
+          {
+            "name": "NET (SLC6A2)",
+            "type": "Transporter",
+            "action": "Potent Selective Inhibitor",
+            "affinity": "Ki = 4.5 nM"
+          },
+          {
+            "name": "SERT (SLC6A4)",
+            "type": "Transporter",
+            "action": "Weak Inhibitor",
+            "affinity": "Ki = 64–77 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **青少年自杀意念黑框警告**：用药初期或调量时需监测儿童/青少年异常情绪变化、激越与自杀意念。\n- **罕见重度肝损伤**：若出现黄疸、深色尿、右上腹痛或不明原因流感样乏力须立即查肝功并停药。\n- **心血管与泌尿系统**：可致心率及血压轻度升高、直立性头晕及去甲肾上腺素能排尿踌躇/尿潴留（男性多见）；严禁与 MAOI 联用，闭角型青光眼及嗜铬细胞瘤禁用。"
+      },
+      "effects": {
+        "markdown": "无成瘾性、不诱发抽动且适合合并焦虑症或物质使用史的 ADHD 患者；但起效慢（类似抗抑郁药，通常需连续服药 2–4 周起效、6–8 周达充分疗效）。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "全天候平稳改善 ADHD 症状",
+            "description": "无兴奋剂式“峰谷过山车”或傍晚反跳，适合伴抽动症或焦虑共病者。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "平缓专注、无“兴奋冲感”",
+            "description": "主观体感温和，部分患者初期感困倦或胃部不适（随餐服可缓解）。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "恶心、食欲下降、口干、失眠或嗜睡、出汗与排尿踌躇",
+            "description": "男性偶见勃起功能改变或排尿费力；儿童需留意食欲与体重。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "CYP2D6 慢代谢蓄积毒性与罕见肝损伤",
+            "description": "合用氟西汀/帕罗西汀未减量时不良反应（心悸、恶心、出汗、失眠）剧增。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.85
+          },
+          {
+            "enzyme": "CYP2C19",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "高度依赖 CYP2D6 清除；与氟西汀、帕罗西汀、安非他酮等强 CYP2D6 抑制剂合用时 AUC 可升高 6–8 倍（近似 CYP2D6 慢代谢型）。禁与 MAOI 合用。",
+        "evidenceSourceId": "ev-atomoxetine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-atomoxetine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Strattera (atomoxetine) capsules; CPIC Guideline for CYP2D6 and Atomoxetine.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=atomoxetine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-atomoxetine-poppk",
+          "section": "PHARMACOLOGY",
+          "citation": "Sauer JM et al., Clinical Pharmacokinetics of Atomoxetine (Clin Pharmacokinet 2005); NIMH PDSP Ki Database.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=atomoxetine+clinical+pharmacokinetics+Sauer+CYP2D6",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-atomoxetine-oral-em",
+          "route": "ORAL",
+          "formulation": "口服胶囊（CYP2D6 正常代谢成人 EM）",
+          "v1Liters": 185.0,
+          "clLitersPerHour": 24.5,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.75,
+          "bioavailabilityF": 0.63,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 5.2,
+            "tmaxHours": 1.5,
+            "referenceDoseMg": 40.0,
+            "referenceCmax": 175.0,
+            "referenceAucInf": 1633.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 45.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-atomoxetine-poppk",
+          "notes": "CYP2D6 正常代谢者参数（t1/2 ≈ 5.2 h）；注意 CYP2D6 慢代谢者或联用氟西汀/帕罗西汀/安非他酮者 CL/F 可骤降 5–10 倍、t1/2 延至 ~21 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-lisdexamfetamine",
+      "displayName": "二甲磺酸赖右苯丙胺",
+      "genericName": "lisdexamfetamine",
+      "systematicName": "(2S)-2,6-diamino-N-[(1S)-1-methyl-2-phenylethyl]hexanamide",
+      "casNumber": "608137-32-2",
+      "dosageForm": "口服胶囊 / 咀嚼片（二甲磺酸盐，CAS 608137-33-3；30 mg 二甲磺酸盐约含右旋苯丙胺碱 8.9 mg）",
+      "aliases": [
+        {
+          "alias": "Vyvanse",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Elvanse",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "赖右苯丙胺",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Lisdexamfetamine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "LDX",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "ADHD治疗药",
+        "中枢兴奋药",
+        "苯丙胺类"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制（红细胞限速水解前药设计）\n二甲磺酸赖右苯丙胺是将 L-赖氨酸共价偶联于 **右旋苯丙胺（d-Amphetamine）** 的无活性前体药物。口服吸收后在血液中经**红细胞水解酶**平稳、限速地裂解持续释放出活性右旋苯丙胺——通过抑制 DAT/NET 并经 VMAT2/TAAR1 促进多巴胺和去甲肾上腺素释放，发挥长达 **12–14 小时** 的超平稳 ADHD 治疗及中重度暴食障碍（BED）控制效应。因其依赖体内酶促转化，压碎鼻吸或注射均无法产生快速飙峰，显著降低非医疗滥用潜力。\n\n## 药代动力学与代谢\n- **前药与活性体**：原药吸收快（Tmax ≈ 1 h，t1/2 < 1 h），转化为活性 **右旋苯丙胺** 后 Tmax 约 **3.5–4.0 h**（高脂餐延迟约 1 h），活性体消除半衰期约 **10–12 h**（受尿液 pH 显著影响：酸性尿加速排泄，碱性尿显著延长半衰期）。",
+        "targets": [
+          {
+            "name": "DAT / NET (via d-Amphetamine)",
+            "type": "Transporter",
+            "action": "Substrate / Reuptake Inhibitor & Releaser",
+            "affinity": "Active metabolite mediated"
+          },
+          {
+            "name": "TAAR1 / VMAT2 (via d-Amphetamine)",
+            "type": "Receptor / Vesicular Transporter",
+            "action": "Agonist / Modulator",
+            "affinity": "Active metabolite mediated"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（欧美高度管制兴奋剂，中国大陆目前未常规上市）\n- **滥用与依赖黑框警告**：虽前药机制降低急性快感峰值，仍具显著中枢兴奋剂依赖与误用潜力。\n- **心血管风险**：监测心率、血压及外周血管病变（雷诺现象）；严重心血管疾病、未控高血压、甲亢、青光眼及 14 天内用 MAOI 禁忌。\n- **精神与食欲**：高剂量可致严重失眠、焦虑激越、磨牙、厌食体重骤降及罕见躁狂/精神病性发作。"
+      },
+      "effects": {
+        "markdown": "国际指南中成人与儿童 ADHD 疗效最强劲且曲线最平滑的长效兴奋剂之一（亦获 FDA 批准用于成人暴食障碍 BED），药效柔和持久、退药冲击通常轻于速释兴奋剂。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "全天长效 ADHD 控制与暴食障碍（BED）治疗",
+            "description": "单次晨服覆盖 12–14 小时，显著提升执行功能并减少暴食冲动。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "平滑升温的专注与动力",
+            "description": "通常服药 1.5–2 小时温和起效，持续稳定至傍晚。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "食欲减退、口干、失眠、心率增快、焦虑与体重下降",
+            "description": "需确保清晨服用并注意白天规律补充营养和水分。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "交感风暴、外周缺血（雷诺现象）、精神病性症状与依赖",
+            "description": "过量可致高热、横纹肌溶解、高血压危象、心律失常与癫痫。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.4
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEROTONERGIC"
+        ],
+        "notes": "先经红细胞肽酶水解为右旋苯丙胺（非 CYP），随后活性右旋苯丙胺部分经 CYP2D6 代谢及尿液 pH 依赖性肾排泄；强 2D6 抑制剂可增加暴露与 5-HT/交感负荷，禁与 MAOI 合用。",
+        "evidenceSourceId": "ev-ldx-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-ldx-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Vyvanse (lisdexamfetamine dimesylate) capsules and chewable tablets.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lisdexamfetamine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-ldx-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Pennick M, Absorption of Lisdexamfetamine Dimesylate and Its Enzymatic Conversion to d-Amphetamine (Neuropsychiatr Dis Treat 2010).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=lisdexamfetamine+pharmacokinetics+d-amphetamine+Cmax+70+mg",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-lisdexamfetamine-oral-active",
+          "route": "ORAL",
+          "formulation": "口服胶囊（以二甲磺酸赖右苯丙胺剂量 mg 计，输出活性右旋苯丙胺浓度）",
+          "v1Liters": 680.0,
+          "clLitersPerHour": 45.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.65,
+          "bioavailabilityF": 0.96,
+          "lagTimeHours": 0.5,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 10.5,
+            "tmaxHours": 3.8,
+            "referenceDoseMg": 70.0,
+            "referenceCmax": 80.0,
+            "referenceAucInf": 1556.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 24.0,
+            "v1CvPercent": 20.0,
+            "kaCvPercent": 30.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-ldx-pk",
+          "notes": "按服用的二甲磺酸赖右苯丙胺标示剂量（如 30/50/70 mg）直接输出体内活性右旋苯丙胺血药浓度（70 mg 典型 Cmax ≈ 80 ng/mL，Tmax ≈ 3.8 h，t1/2 ≈ 10.5 h）；由于前药吸收稳定，个体间 CV% 显著低于普通苯丙胺。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-dextroamphetamine",
+      "displayName": "右旋苯丙胺",
+      "genericName": "dextroamphetamine",
+      "systematicName": "(2S)-1-phenylpropan-2-amine",
+      "casNumber": "51-64-9",
+      "dosageForm": "口服速释片 / 缓释胶囊（硫酸盐 CAS 51-63-8；亦为 Adderall 混合苯丙胺盐 75% 核心活性组分）",
+      "aliases": [
+        {
+          "alias": "Dexedrine",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Adderall (主要活性组分)",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "右苯丙胺",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Dextroamphetamine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "d-AMP",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "ADHD治疗药",
+        "中枢兴奋药",
+        "苯丙胺类"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n右旋苯丙胺（d-Amphetamine）是苯丙胺的强效中枢活性对映异构体，不仅抑制 **DAT** 与 **NET**，还经转运体进入突触前末梢，激动 **TAAR1 受体** 并逆转 **VMAT2** 囊泡转运，促使突触前主动释放多巴胺与去甲肾上腺素，中枢兴奋和注意力增强效价显著强于左旋异构体。\n\n## 药代动力学与代谢\n- **高口服吸收与尿液 pH 敏感性**：口服 F > 90%，速释片 Tmax 2–3 h，缓释胶囊 Tmax 7–8 h；Vd ≈ 3.5–4.5 L/kg（~280 L）。\n- **代谢与排泄**：约 30%–45% 原形经肾排泄，其余经 CYP2D6 与脱氨代谢；消除半衰期成人平均 **10–11 h**，但高度受**尿液酸碱度**支配——大量维生素 C/酸化尿液（pH < 5.5）可使 t1/2 缩至 ~7 h，而碳酸氢钠/碱性尿（pH > 7.5）可使 t1/2 延至 20–30 h 以上！",
+        "targets": [
+          {
+            "name": "DAT (SLC6A3)",
+            "type": "Transporter",
+            "action": "Substrate / Releaser & Inhibitor",
+            "affinity": "EC50 ≈ 25 nM (release)"
+          },
+          {
+            "name": "NET (SLC6A2)",
+            "type": "Transporter",
+            "action": "Substrate / Releaser & Inhibitor",
+            "affinity": "EC50 ≈ 7 nM (release)"
+          },
+          {
+            "name": "TAAR1 (Trace Amine-Associated Receptor 1)",
+            "type": "Receptor",
+            "action": "Agonist",
+            "affinity": "EC50 ≈ 100–300 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（国际严格管制精神药品）\n- **高滥用与耐受潜力**：极易因非规范加量产生心理依赖、睡眠剥夺及苯丙胺性精神病（偏执妄想、幻听）。\n- **心血管与神经毒性**：严禁用于结构性心脏病、重度高血压、动脉硬化、甲亢、青光眼及 MAOI 联用者；与强效升 5-HT 药物合用亦增 5-羟色胺综合征风险。\n- **饮食酸碱相互作用**：高剂量维生素 C 或酸性果汁同服会明显降低吸收并加速排泄，抗酸碱化剂则大幅增加暴露与毒性。"
+      },
+      "effects": {
+        "markdown": "北美临床 ADHD 与发作性睡病核心处方兴奋剂（含单方及 Adderall 混合盐形式），起效迅速、驱动力强，但对食欲、睡眠和心血管的交感影响亦最明显。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效 ADHD 注意力提升与发作性睡病促醒",
+            "description": "迅速提升持续注意力、执行启动能力及日间清醒度。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "显著提神、动力增强与轻度欣快/紧绷",
+            "description": "常伴交感兴奋感、口干及时间专注投入感，退药期可出现明显疲乏。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "厌食、失眠、口干、心悸、焦虑、磨牙与血压升高",
+            "description": "剂量偏高时易出现情绪易怒、过度专注（Hyperfocus）或发冷手凉。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "高血压危象、心律失常、偏执精神病与重度依赖",
+            "description": "过量可致高热、抽搐、横纹肌溶解及脑出血。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.4
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "SEROTONERGIC"
+        ],
+        "notes": "部分经 CYP2D6 羟基化，很大比例取决于尿液 pH 的肾脏排泄（碱化尿液显著延长半衰期，酸化尿液加速排出）；禁与 MAOI 合用。",
+        "evidenceSourceId": "ev-damp-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-damp-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Dexedrine (dextroamphetamine sulfate) / Adderall XR.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=dextroamphetamine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-damp-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Heal DJ et al., Amphetamine, Past and Present – A Pharmacological and Clinical Perspective (J Psychopharmacol 2013).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=dextroamphetamine+pharmacokinetics+urinary+pH+half-life",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-dextroamphetamine-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通速释片（IR，中性尿液 pH 成人）",
+          "v1Liters": 280.0,
+          "clLitersPerHour": 18.5,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.15,
+          "bioavailabilityF": 0.9,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 10.5,
+            "tmaxHours": 2.5,
+            "referenceDoseMg": 10.0,
+            "referenceCmax": 29.0,
+            "referenceAucInf": 540.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 24.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-damp-pk",
+          "notes": "10 mg 速释片中性尿液成人典型参数（Cmax ≈ 28–32 ng/mL，t1/2 ≈ 10.5 h）；尿液偏酸时清除明显加速，偏碱时半衰期显著延长。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-guanfacine",
+      "displayName": "胍法辛",
+      "genericName": "guanfacine",
+      "systematicName": "N-(diaminomethylidene)-2-(2,6-dichlorophenyl)acetamide",
+      "casNumber": "29110-47-2",
+      "dosageForm": "口服缓释片（Intuniv ER 1/2/3/4 mg）/ 速释降压片（盐酸盐 CAS 29110-48-3）",
+      "aliases": [
+        {
+          "alias": "Intuniv",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Tenex",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸胍法辛",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Guanfacine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "GXR",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "ADHD治疗药",
+        "α2A-肾上腺素受体激动剂",
+        "躯体焦虑辅助药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n胍法辛是高选择性 **中枢 α2A-肾上腺素受体激动剂**（对 α2A 的选择性远高于可乐定，故镇静与降压副反应相对更温和）。通过直接激动前额叶皮层突触后 α2A 受体关闭 HCN 通道、强化前额叶网络连接，改善工作记忆、冲动控制、情绪易激惹与抽动症状，同时降低中枢交感输出。\n\n## 药代动力学与代谢\n- **吸收与缓释特征**：口服绝对生物利用度约 81%（ER 剂型相对生物利用度约 58%，Tmax ≈ 5 h；**高脂餐可使 ER 的 Cmax 暴增 75%**，故切忌与高脂餐同服！）。\n- **代谢与排泄**：约 50% 原形经肾排泄，约 50% 经 **CYP3A4** 代谢；V/F ≈ 450 L（~6.3 L/kg），消除半衰期约 **14–17 h**，支持每日一次给药。",
+        "targets": [
+          {
+            "name": "Alpha-2A Adrenoceptor",
+            "type": "Receptor",
+            "action": "Selective Agonist",
+            "affinity": "Ki = 10–30 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **低血压、心动过缓与晕厥**：剂量依赖性降低血压与心率，基线及每次调量时须监测血压与脉搏。\n- **严禁突然停药（反跳性高血压）**：骤停可引发显著血压反弹、心悸、头痛与焦虑（虽发生率略低于可乐定，但仍必须每 3–7 天递减 ≤1 mg 缓慢停药！）。\n- **CYP3A4 相互作用**：联用强 CYP3A4 抑制剂（酮康唑等）须剂量减半；联用强诱导剂（卡马西平、利福平）需酌情加倍。"
+      },
+      "effects": {
+        "markdown": "核心非兴奋剂 ADHD 药物（常单用或与哌甲酯/苯丙胺联用，既协同改善情绪冲动与抽动，又可抵消兴奋剂的失眠与心率加快），完全无成瘾性。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "ADHD 冲动/情绪失调、抽动症与交感亢进缓解",
+            "description": "获批用于儿童青少年 ADHD 单药或兴奋剂联合治疗，并广泛用于合并抽动障碍或睡前兴奋难眠者。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "情绪平稳、身心放松与轻度困倦",
+            "description": "常建议晚间服用以利用轻微镇静效应改善入睡。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、乏力、低血压、心动过缓、头晕与口干便秘",
+            "description": "起始 1–2 周困倦最明显，多数随耐受减轻。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "直立性晕厥、严重心动过缓与骤停反跳性高血压",
+            "description": "过量可致显著低血压、心动过缓、嗜睡昏迷及缩瞳。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.65
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "约半数经肾原形排泄，其余主要经 CYP3A4 代谢；强 CYP3A4 抑制剂使暴露升高约 3 倍，强诱导剂使其下降约 70%。与镇静/降压药合用增加低血压与心动过缓风险。",
+        "evidenceSourceId": "ev-guanfacine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-guanfacine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Intuniv (guanfacine) extended-release tablets.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=guanfacine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-guanfacine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Boellner SW et al., Pharmacokinetics of Guanfacine Extended Release (Clin Ther 2007); Kiechel JR (Br J Clin Pharmacol).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=guanfacine+extended+release+pharmacokinetics+Cmax+Tmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-guanfacine-oral-er",
+          "route": "ORAL",
+          "formulation": "缓释片（ER，空腹或清淡饮食）",
+          "v1Liters": 680.0,
+          "clLitersPerHour": 31.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.45,
+          "bioavailabilityF": 0.58,
+          "lagTimeHours": 0.5,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 15.2,
+            "tmaxHours": 5.0,
+            "referenceDoseMg": 2.0,
+            "referenceCmax": 2.3,
+            "referenceAucInf": 64.5,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-guanfacine-pk",
+          "notes": "ER 缓释片空腹成人 2 mg 典型参数（Cmax ≈ 2–2.5 ng/mL，Tmax ≈ 5 h，t1/2 ≈ 15 h）；高脂餐可使峰浓度升高约 75%。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-modafinil",
+      "displayName": "莫达非尼",
+      "genericName": "modafinil",
+      "systematicName": "2-[(diphenylmethyl)sulfinyl]acetamide",
+      "casNumber": "68693-11-8",
+      "dosageForm": "口服片剂（100 mg / 200 mg，消旋体）",
+      "aliases": [
+        {
+          "alias": "Provigil",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "莫达芬尼",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Modafinil",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "MOD",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "促醒药",
+        "非典型多巴胺转运体抑制剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n莫达非尼是经典非苯丙胺类**促醒药（Eugeroic）**，通过非典型构象弱效但高占据率地抑制 **多巴胺转运体（DAT）**，并间接激活下丘脑 **食欲素（Orexin）与结节乳头核组胺觉醒通路**、上调谷氨酸并下调局部 GABA 抑制。相比传统兴奋剂，它维持持久冷静清醒而较少引发欣快感、外周交感风暴或显著撤药崩溃。\n\n## 药代动力学与代谢\n- **对映体不对称清除**：消旋体中 R-异构体（阿莫达非尼）半衰期约 15 h，S-异构体仅约 4 h，故稳态时血液中绝大多数为 R-异构体，有效消除半衰期 **12–15 h**。口服 F > 80%，Tmax 2–4 h，Vd ≈ 0.9 L/kg（~63 L），CL/F ≈ 3.0 L/h。\n- **显著 CYP 酶双向相互作用**：自身主要经酰胺水解及 CYP3A4 代谢；同时**中度诱导 CYP3A4**（可使**激素类口服避孕药失效**，停药后需继续替代避孕 1 个月！）并**强效抑制 CYP2C19**（升高奥美拉唑、地西泮、舍曲林、艾司西酞普兰等浓度）。",
+        "targets": [
+          {
+            "name": "DAT (SLC6A3)",
+            "type": "Transporter",
+            "action": "Atypical Inhibitor",
+            "affinity": "Ki ≈ 2–6 uM (high in vivo occupancy)"
+          },
+          {
+            "name": "Hypothalamic Orexin / Histamine Wakefulness Pathways",
+            "type": "Pathway",
+            "action": "Indirect Activator",
+            "affinity": "Downstream modulation"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（中国列为第一类精神药品严格管制）\n- **罕见致死性重症药疹（SJS / TEN / DRESS）**：上市后报告极罕见但致命的多形红斑、SJS/TEN 和 DRESS，一旦出现任何皮疹或口腔黏膜水疱须立即永久停药（亦因此未获 FDA 批准用于儿童 ADHD）。\n- **避孕药失效警示**：因诱导 CYP3A4，甾体类避孕药效力显著下降，须配合非激素屏障避孕。\n- **精神与心血管风险**：偶可诱发躁狂、激越、焦虑及精神病性症状；左心室肥厚或二尖瓣脱垂合并严重中枢兴奋不良反应史者慎用。"
+      },
+      "effects": {
+        "markdown": "发作性睡病、阻塞性睡眠呼吸暂停残留嗜睡及倒班睡眠障碍的一线促醒药物；提供长达 10–14 小时的清晰警觉状态，但午后晚服极易导致整夜失眠。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "强效日间促醒与疲劳改善",
+            "description": "获批用于发作性睡病、OSA 持续嗜睡及倒班工作睡眠障碍（SWD）。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "清醒冷静、困意完全屏蔽",
+            "description": "较少出现咖啡因式手抖心慌或苯丙胺式强烈欣快，更偏向“不知疲倦的清醒感”。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "头痛（最常见）、失眠、恶心、口干、食欲减退与焦虑",
+            "description": "头痛发生率可达 20%–30%，保持充足补水常可缓解；尿液可伴特征性硫磺样气味。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "SJS/TEN 严重药疹、躁狂激越与 CYP3A4 避孕药失效",
+            "description": "任何不明皮疹均须立即停药评估。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.4
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP3A4",
+            "action": "MODERATE_INDUCER",
+            "foldEffect": 1.8
+          },
+          {
+            "enzyme": "CYP2C19",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.72
+          },
+          {
+            "enzyme": "CYP1A2",
+            "action": "WEAK_INDUCER",
+            "foldEffect": 1.25
+          },
+          {
+            "enzyme": "CYP2B6",
+            "action": "WEAK_INDUCER",
+            "foldEffect": 1.3
+          }
+        ],
+        "pdRiskTags": [],
+        "notes": "中度 CYP3A4 诱导剂（可降低激素类避孕药、喹硫平、阿普唑仑等底物浓度）及弱 CYP2C19 抑制剂（可略升高地西泮/艾司西酞普兰/奥美拉唑浓度）。",
+        "evidenceSourceId": "ev-modafinil-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-modafinil-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Provigil (modafinil) tablets.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=modafinil",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-modafinil-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Robertson P & Hellriegel ET, Clinical Pharmacokinetic Profile of Modafinil (Clin Pharmacokinet 2003).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=modafinil+clinical+pharmacokinetic+profile+Robertson",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-modafinil-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片剂（200 mg 成人典型值）",
+          "v1Liters": 60.0,
+          "clLitersPerHour": 3.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.15,
+          "bioavailabilityF": 0.85,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 13.9,
+            "tmaxHours": 2.5,
+            "referenceDoseMg": 200.0,
+            "referenceCmax": 3.0,
+            "referenceAucInf": 66.7,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 22.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-modafinil-pk",
+          "notes": "200 mg 消旋体单次口服典型参数（Cmax ≈ 3–5 mg/L，Tmax ≈ 2–3 h，有效 t1/2 ≈ 13–15 h）；重度肝损清除减半须减量 50%。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-armodafinil",
+      "displayName": "阿莫达非尼",
+      "genericName": "armodafinil",
+      "systematicName": "2-[(R)-(diphenylmethyl)sulfinyl]acetamide",
+      "casNumber": "112111-43-0",
+      "dosageForm": "口服片剂（50 mg / 150 mg / 250 mg，纯 R-对映异构体）",
+      "aliases": [
+        {
+          "alias": "Nuvigil",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "R-莫达非尼",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Armodafinil",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "ARMOD",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "促醒药",
+        "非典型多巴胺转运体抑制剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n阿莫达非尼是莫达非尼的纯 **R-(-)-对映异构体**，药理机制与莫达非尼相同（非典型 DAT 抑制及食欲素/组胺觉醒通路激活），但去除了快速消除的 S-异构体，因此在傍晚和后半日维持更高、更持久的血药浓度，150 mg 阿莫达非尼临床促醒效能约相当于 200 mg 消旋莫达非尼且下午衰退更慢。\n\n## 药代动力学与代谢\n- **单相长效消除**：空腹 Tmax 约 2 h（进食延后 2–4 h），V/F ≈ 47 L，CL/F ≈ 2.2 L/h，消除半衰期稳定在约 **15 h**，无双相对映体消除差异。\n- **代谢与酶效应**：同莫达非尼，中度诱导 **CYP3A4**（降低激素避孕药与环孢素等血药浓度）并抑制 **CYP2C19**。",
+        "targets": [
+          {
+            "name": "DAT (SLC6A3)",
+            "type": "Transporter",
+            "action": "Atypical Inhibitor",
+            "affinity": "Ki ≈ 2–6 uM"
+          },
+          {
+            "name": "Hypothalamic Orexin / Histamine Wakefulness Pathways",
+            "type": "Pathway",
+            "action": "Indirect Activator",
+            "affinity": "Downstream modulation"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（精神药品管制）\n- **重症皮肤反应**：同莫达非尼警示罕见 SJS/TEN/DRESS 及血管性水肿，出现皮疹立即停药。\n- **避孕药失效与 CYP2C19 抑制**：使用激素避孕者须加用非激素避孕措施直至停药后 1 个月。\n- **更强晚间失眠倾向**：因后半日血药浓度高于等量莫达非尼，务必清晨尽早服用。"
+      },
+      "effects": {
+        "markdown": "较莫达非尼覆盖时间更偏后半日（下午至傍晚清醒度保持更佳）的长效促醒剂，广泛用于发作性睡病、OSA 残留嗜睡及夜班工作者。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "全天持久促醒（后半日覆盖更稳）",
+            "description": "单次 150 mg 晨服即可在下午和傍晚保持更稳定的警觉度。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "持久清醒与专注感",
+            "description": "起效平稳、下午“断崖疲惫”少于速释兴奋剂或咖啡因。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "头痛、恶心、头晕、失眠与口干",
+            "description": "不良反应谱与莫达非尼高度相似，晚服易致入睡困难。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "罕见 SJS/TEN、躁狂/焦虑加重与避孕药失效",
+            "description": "严重肝损患者须减半剂量。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.4
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP3A4",
+            "action": "MODERATE_INDUCER",
+            "foldEffect": 1.8
+          },
+          {
+            "enzyme": "CYP2C19",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.72
+          },
+          {
+            "enzyme": "CYP1A2",
+            "action": "WEAK_INDUCER",
+            "foldEffect": 1.25
+          }
+        ],
+        "pdRiskTags": [],
+        "notes": "莫达非尼 R-对映体，具有相同的中度 CYP3A4 诱导与弱 CYP2C19 抑制特征。",
+        "evidenceSourceId": "ev-armodafinil-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-armodafinil-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Nuvigil (armodafinil) tablets.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=armodafinil",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-armodafinil-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Darwish M et al., Pharmacokinetic Profile of Armodafinil Compared with Modafinil (Clin Drug Investig 2009).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=armodafinil+pharmacokinetics+Darwish+150+mg",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-armodafinil-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片剂（150 mg 空腹成人）",
+          "v1Liters": 47.0,
+          "clLitersPerHour": 2.2,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.35,
+          "bioavailabilityF": 0.85,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 14.8,
+            "tmaxHours": 2.2,
+            "referenceDoseMg": 150.0,
+            "referenceCmax": 2.9,
+            "referenceAucInf": 68.2,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 26.0,
+            "v1CvPercent": 20.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-armodafinil-pk",
+          "notes": "150 mg 空腹单次口服典型参数（Cmax ≈ 2.9–3.4 mg/L，Tmax ≈ 2 h，t1/2 ≈ 15 h）；进食可使 Tmax 延至 4–6 h 但不降低总暴露。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-propranolol",
+      "displayName": "普萘洛尔",
+      "genericName": "propranolol",
+      "systematicName": "1-(naphthalen-1-yloxy)-3-(propan-2-ylamino)propan-2-ol",
+      "casNumber": "525-66-6",
+      "dosageForm": "口服普通片剂（10 mg）/ 缓释胶囊（盐酸盐，CAS 318-98-9）",
+      "aliases": [
+        {
+          "alias": "心得安",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Inderal",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸普萘洛尔",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Propranolol",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "躯体焦虑辅助药",
+        "副作用对抗辅助药",
+        "β-受体阻滞剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n普萘洛尔是高脂溶性、可自由透过血脑屏障的**非选择性 β1/β2 肾上腺素受体拮抗剂**（Ki ≈ 1.5–1.8 nM）。在精神科与神经科拥有三大王牌辅助用途：\n1. **抗精神病药所致静坐不能（Akathisia）的一线首选对抗药**（30–80 mg/d）。\n2. **碳酸锂或丙戊酸所致姿势性手震颤**的一线对抗药。\n3. **操作性/社交躯体焦虑（演讲、面试、演出前心悸、手抖、声颤、出汗）**的按需一线急救药（10–40 mg 提前 30–60 分钟），且完全无镇静与成瘾性！此外还是偏头痛预防与原发性震颤一线药。\n\n## 药代动力学与代谢\n- **高首过代谢与短半衰期**：口服吸收近完全但经肝脏 **CYP2D6 / CYP1A2** 广泛首过代谢，绝对生物利用度仅 **~25%–30%**（随餐可升高生物利用度约 50%），Tmax 约 1.5–2 h，消除半衰期 **3.5–5 h**。",
+        "targets": [
+          {
+            "name": "Beta-1 Adrenoceptor (ADRB1)",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 1.5 nM"
+          },
+          {
+            "name": "Beta-2 Adrenoceptor (ADRB2)",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 1.8 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **支气管哮喘 / COPD 绝对禁忌！**：阻断支气管平滑肌 β2 受体可诱发**致命性支气管痉挛**，哮喘病史者严禁使用（可考虑心脏选择性 β1 阻滞剂评估，但对震颤/静坐不能疗效较弱）。\n- **心动过缓、低血压与传导阻滞**：窦性心动过缓（静息心率 < 55 bpm）、II/III 度房室传导阻滞、心源性休克及失代偿心衰禁用。\n- **掩盖低血糖症状**：糖尿病患者需警惕普萘洛尔会掩盖低血糖时的心悸与手抖预警（但不掩盖出汗）。\n- **长期每日服用切忌骤停**：尤其合并冠心病者骤停可诱发反跳性心动过速、高血压及心绞痛。"
+      },
+      "effects": {
+        "markdown": "阻断“心慌手抖 → 恐慌升级”躯体正反馈环路的经典神药，不损伤思维敏捷度、不成瘾；也是精神科对抗静坐不能与锂盐手抖的首选王牌。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "缓解躯体焦虑、静坐不能与药物性手震颤",
+            "description": "迅速平复心悸、手抖、声颤与面红出汗，一线用于静坐不能、锂盐震颤及表演/演讲焦虑。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "心跳沉稳、躯体冷静而头脑清醒",
+            "description": "不直接消除内心担忧想法，但显著消除胸口狂跳与发抖感。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "心率偏慢、轻度乏力、手脚发凉、头晕与多梦/失眠",
+            "description": "高脂溶性偶可致生动梦境或轻度运动耐量下降。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "哮喘急性发作、严重心动过缓与低血压休克",
+            "description": "大剂量过量具钠通道膜稳定心脏毒性（QRS 增宽、难治性低血压与癫痫）。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          },
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.35
+          },
+          {
+            "enzyme": "CYP2C19",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.8
+          }
+        ],
+        "pdRiskTags": [
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "高首过效应，经 CYP2D6 与 CYP1A2 双途径清除；氟伏沙明、氟西汀或帕罗西汀可显著抬高普萘洛尔浓度并加重心动过缓/低血压。",
+        "evidenceSourceId": "ev-propranolol-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-propranolol-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Inderal / Propranolol Hydrochloride Tablets.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=propranolol",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-propranolol-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Routledge PA & Shand DG, Clinical Pharmacokinetics of Propranolol (Clin Pharmacokinet 1979); NIMH PDSP Ki Database.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=propranolol+clinical+pharmacokinetics+first+pass+Cmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-propranolol-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通速释片（IR，成人空腹）",
+          "v1Liters": 650.0,
+          "clLitersPerHour": 115.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.35,
+          "bioavailabilityF": 0.26,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 3.9,
+            "tmaxHours": 1.7,
+            "referenceDoseMg": 40.0,
+            "referenceCmax": 45.0,
+            "referenceAucInf": 348.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 55.0,
+            "v1CvPercent": 40.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-propranolol-pk",
+          "notes": "40 mg 空腹口服典型参数（Cmax ≈ 40–60 ng/mL，t1/2 ≈ 4 h）；因首过代谢显著，随餐服用或联用 CYP2D6/1A2 抑制剂（氟西汀/帕罗西汀/氟伏沙明）时血药浓度可明显升高。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-trihexyphenidyl",
+      "displayName": "苯海索",
+      "genericName": "trihexyphenidyl",
+      "systematicName": "1-cyclohexyl-1-phenyl-3-(piperidin-1-yl)propan-1-ol",
+      "casNumber": "144-11-6",
+      "dosageForm": "口服片剂（2 mg，盐酸盐 CAS 52-49-3）",
+      "aliases": [
+        {
+          "alias": "安坦",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Artane",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸苯海索",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Trihexyphenidyl",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "THP",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "副作用对抗辅助药",
+        "中枢抗胆碱药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n苯海索是中枢性 **毒蕈碱 M1 乙酰胆碱受体竞争性拮抗剂**（Ki ≈ 1–3 nM）。当抗精神病药（如氟哌啶醇、利培酮等）强效阻滞黑质-纹状体 D2 受体导致纹状体乙酰胆碱相对亢进时，苯海索通过阻断 M1 受体重建多巴胺-乙酰胆碱平衡，迅速缓解**急性肌张力障碍（斜颈、动眼危象）**及**药物性帕金森样表现（震颤、肌强直、面具脸）**。\n\n## 药代动力学与代谢\n- **吸收与消除**：口服吸收迅速（1 小时内起效，Tmax 约 1.5–2.5 h），经肝脏羟化与结合代谢，消除半衰期约 **4–6 h**（终末相可达 10 h），通常每日分 2–3 次口服。",
+        "targets": [
+          {
+            "name": "Muscarinic M1 Receptor (CHRM1)",
+            "type": "Receptor",
+            "action": "Competitive Antagonist",
+            "affinity": "Ki = 1.6–3.0 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **严禁常规预防性长期滥用**：长期联用抗胆碱药会**损害记忆与认知功能、加重迟发性运动障碍（TD）**，并有轻度欣快/致幻滥用倾向！现代精神科指南强调仅在出现 EPS 后短期使用，3 个月后应尝试逐步减停。\n- **绝对禁忌与抗胆碱危象**：**闭角型青光眼、麻痹性肠梗阻、重症肌无力、重度前列腺增生尿潴留禁用**；与氯氮平、奥氮平、阿米替林等强抗胆碱药物叠加极易诱发**抗胆碱谵妄（高热、无汗、瞳孔散大、躁动幻觉、尿潴留与肠梗阻）**。\n- **老年人高危**：Beers 标准列为老年人极易诱发谵妄与认知跌落的高危药物。"
+      },
+      "effects": {
+        "markdown": "中国精神科最常用的抗锥体外系反应（EPS）解救与对抗药，对急性斜颈/动眼危象及药物性帕金森症起效迅速，但对静坐不能效果不及普萘洛尔，且必须防范认知和抗胆碱副作用。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "快速缓解药物性帕金森症与急性肌张力障碍",
+            "description": "显著改善抗精神病药引起的肢体僵硬、震颤、流涎及急性眼外肌/颈肌痉挛。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "肢体松快感、口干与轻度头脑发飘",
+            "description": "肌肉僵直常在服药 1 小时左右缓解，偶伴轻微兴奋或思维迟钝。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "口干、视物模糊、便秘、排尿困难、心动过速与记忆减退",
+            "description": "典型外周及中枢抗胆碱不良反应，高龄者尤易出现意识模糊。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "中枢抗胆碱综合征（谵妄、高热、尿潴留）与加重 TD",
+            "description": "切勿与氯氮平等强抗胆碱药盲目联用；严禁用于迟发性运动障碍治疗。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "ANTICHOLINERGIC",
+          "CNS_DEPRESSION"
+        ],
+        "notes": "中枢强抗胆碱药；与氯氮平、奥氮平、三环类、帕罗西汀、苯海拉明等合用易叠加外周与中枢抗胆碱负荷（便秘、尿潴留、谵妄）。",
+        "evidenceSourceId": "ev-thp-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-thp-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Trihexyphenidyl Hydrochloride Tablets.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=trihexyphenidyl",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-thp-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Burke RE & Fahn S, Pharmacokinetics of Trihexyphenidyl After Short-Term and Long-Term Administration (Ann Neurol 1985).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=trihexyphenidyl+pharmacokinetics+Burke+Fahn",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-trihexyphenidyl-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片剂（2–5 mg）",
+          "v1Liters": 650.0,
+          "clLitersPerHour": 95.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.4,
+          "bioavailabilityF": 0.8,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 4.7,
+            "tmaxHours": 1.8,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 5.9,
+            "referenceAucInf": 52.6,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 42.0,
+            "v1CvPercent": 35.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-thp-pk",
+          "notes": "5 mg 单次口服典型参数（Cmax ≈ 5–6 ng/mL，Tmax ≈ 1.5–2.5 h，主相 t1/2 ≈ 4–5 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-hydroxyzine",
+      "displayName": "羟嗪",
+      "genericName": "hydroxyzine",
+      "systematicName": "2-[2-[4-[(4-chlorophenyl)-phenylmethyl]piperazin-1-yl]ethoxy]ethanol",
+      "casNumber": "68-88-2",
+      "dosageForm": "口服片剂 / 胶囊 / 糖浆（盐酸盐 CAS 2192-20-3；双羟萘酸盐 CAS 10246-75-0）",
+      "aliases": [
+        {
+          "alias": "安泰乐",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Atarax",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Vistaril",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸羟嗪",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Hydroxyzine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "躯体焦虑辅助药",
+        "助眠/镇静催眠药",
+        "抗焦虑药",
+        "第一代抗组胺药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n羟嗪是哌嗪类第一代抗组胺药，是少数获得 FDA 正式批准用于**焦虑紧张症状缓解**的非苯二氮䓬药物。核心机制为强效反向激动/拮抗中枢 **组胺 H1 受体（Ki ≈ 2–10 nM）**，并具中等 **5-HT2A 受体拮抗**（贡献于其独特抗焦虑活性）与较弱的 α1/M1 拮抗作用；完全不作用于 GABAA 受体，**无依赖性与成瘾风险**。\n\n## 药代动力学与代谢\n- **快速起效与长效代谢物**：口服迅速吸收（F ≈ 80%，Tmax ≈ 2 h，通常 15–30 分钟开始镇静抗焦虑），V/F 极大（~16 L/kg ≈ 1,100 L），成人消除半衰期约 **18–20 h**（老年及肝损延长至 29–37 h）。\n- **代谢为西替利嗪**：经肝脏醇脱氢酶与 CYP3A4/3A5 代谢生成主要活性抗组胺代谢物 **西替利嗪（Cetirizine，t1/2 ≈ 8–10 h）**。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor",
+            "type": "Receptor",
+            "action": "Inverse Agonist / Antagonist",
+            "affinity": "Ki = 2–10 nM"
+          },
+          {
+            "name": "5-HT2A Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki ≈ 50–170 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **QTc 间期延长警示（EMA / FDA 警示）**：高剂量可阻滞心脏 hERG 钾通道引起 QTc 延长和尖端扭转型室速（TdP）！**成人最大日剂量建议不超过 100 mg/d（老年人 ≤ 50 mg/d）**，先天性长 QT、显著低钾血症或合并延长 QT 药物（如艾司西酞普兰高剂量、氨磺必利、氟哌啶醇、胺碘酮）者慎用/禁用。\n- **抗胆碱与镇静**：老年患者易致认知混乱、口干、尿潴留及跌倒（Beers 标准警示避免用于老年人）；妊娠早期禁用。"
+      },
+      "effects": {
+        "markdown": "精神科门诊极受欢迎的“苯二氮䓬替代按需抗焦虑药”，适合焦虑急性发紧、睡前烦躁或皮肤瘙痒伴焦虑且希望规避成瘾风险的青壮年患者。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "非成瘾性急性焦虑缓解、助眠与止痒",
+            "description": "快速缓解焦虑紧张、躯体躁动与入睡困难，亦用于荨麻疹及术前镇静。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "温和松弛与明显困倦感",
+            "description": "抗焦虑常伴随显著睡意，日间大剂量服用可能影响警觉和驾驶。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、口干、头晕与轻度次日昏沉",
+            "description": "抗胆碱作用弱于苯海拉明但仍存在口干和轻微视物模糊。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "QTc 延长 / TdP 与过量抗胆碱谵妄",
+            "description": "严守日剂量上限并排查合并延长 QT 药物是安全关键。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.35
+          },
+          {
+            "enzyme": "CYP2D6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "WEAK_INHIBITOR",
+            "foldEffect": 0.8
+          }
+        ],
+        "pdRiskTags": [
+          "QTC_PROLONGATION",
+          "CNS_DEPRESSION",
+          "ANTICHOLINERGIC"
+        ],
+        "notes": "主要经醇脱氢酶转化为西替利嗪并部分经 CYP 代谢；具有明确 QTc 延长警示（EMA 限日剂量 ≤100 mg），避免与其他 QTc 延长药联用。",
+        "evidenceSourceId": "ev-hydroxyzine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-hydroxyzine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Vistaril (hydroxyzine pamoate) / Atarax (hydroxyzine HCl); EMA PRAC QT Restriction Review (2015).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=hydroxyzine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-hydroxyzine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Simons FE et al., Pharmacokinetics and Antipruritic Effects of Hydroxyzine in Adults (J Allergy Clin Immunol 1984).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=hydroxyzine+pharmacokinetics+Simons+half-life+Cmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-hydroxyzine-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片 / 胶囊（成人）",
+          "v1Liters": 650.0,
+          "clLitersPerHour": 23.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.6,
+          "bioavailabilityF": 0.8,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 19.6,
+            "tmaxHours": 2.3,
+            "referenceDoseMg": 50.0,
+            "referenceCmax": 70.0,
+            "referenceAucInf": 2174.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 32.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-hydroxyzine-pk",
+          "notes": "50 mg 单次口服成人典型参数（Cmax ≈ 70 ng/mL，Tmax ≈ 2 h，t1/2 ≈ 20 h）；老年人及肝功不全半衰期显著延长。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-clonidine",
+      "displayName": "可乐定",
+      "genericName": "clonidine",
+      "systematicName": "N-(2,6-dichlorophenyl)-4,5-dihydro-1H-imidazol-2-amine",
+      "casNumber": "4205-90-7",
+      "dosageForm": "口服片剂（0.075/0.1 mg）/ 缓释片（Kapvay）/ 透皮贴片（盐酸盐 CAS 4205-91-8）",
+      "aliases": [
+        {
+          "alias": "Catapres",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Kapvay",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸可乐定",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Clonidine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "副作用对抗辅助药",
+        "ADHD治疗药",
+        "躯体焦虑辅助药",
+        "α2-肾上腺素受体激动剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n可乐定是中枢 **α2A/α2B/α2C 肾上腺素受体及咪唑啉 I1 受体激动剂**，强效抑制脑干蓝斑核（Locus Coeruleus）去甲肾上腺素能放电，显著压低全身交感神经张力。精神科广泛用于：**阿片/酒精/尼古丁戒断期交感风暴缓解**、**ADHD 与 Tourette 抽动症**、**抗精神病药难治性静坐不能**、**PTSD 过度警觉/噩梦**及兴奋剂所致入睡困难。\n\n## 药代动力学与代谢\n- **高生物利用度与宽剂型**：口服 F ≈ 75%–95%，Tmax 约 1.5–3 h（贴片可稳定释放 7 天）；Vd ≈ 2.1 L/kg（~150 L），CL/F ≈ 8.5 L/h，消除半衰期成人约 **12–14 h**（重度肾衰延至 30–40 h）。约 40%–60% 以原形经肾排泄，其余经肝脏 CYP2D6 等代谢。",
+        "targets": [
+          {
+            "name": "Alpha-2A Adrenoceptor",
+            "type": "Receptor",
+            "action": "Agonist",
+            "affinity": "Ki = 4–12 nM"
+          },
+          {
+            "name": "Imidazoline I1 Receptor",
+            "type": "Receptor",
+            "action": "Agonist",
+            "affinity": "Ki ≈ 4 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（极高反跳性高血压警示！）\n- **严禁突然停药**：连续规律使用后骤停可引发剧烈的**交感反跳性高血压危象**、严重心动过速、头痛、出汗、震颤与重度焦虑（尤其联用 β 受体阻滞剂时更为凶险——需先停 β 阻滞剂再缓慢减停可乐定！）。\n- **镇静、心动过缓与低血压**：镇静与降压效应强于胍法辛，易致直立性头晕、晕厥及口干；儿童意外误服极小剂量即可引起昏迷、缩瞳、心动过缓和呼吸抑制（须严密远离儿童）。"
+      },
+      "effects": {
+        "markdown": "多面手型中枢抗交感辅助药，强力平复蓝斑核过度唤醒状态（戒断、抽动、激越、噩梦、ADHD 冲动），但镇静、口干及停药反跳风险高于胍法辛。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "戒断交感风暴、抽动症、ADHD 与高唤醒缓解",
+            "description": "有效控制阿片戒断出汗心悸、Tourette 抽动、儿童 ADHD、兴奋剂失眠及难治性静坐不能。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "明显镇静松弛、口干发黏",
+            "description": "交感紧绷感显著卸下，常伴困倦与口腔干燥。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、显著口干、低血压、心动过缓、头晕与便秘",
+            "description": "体位变换时易感眼前发黑，须缓慢起身。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "骤停反跳性高血压危象与过量呼吸/循环抑制",
+            "description": "停药须在数日至 1–2 周内阶梯减量。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.4
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION"
+        ],
+        "notes": "约半数经肾原形排泄，代谢部分主要经 CYP2D6；与 β 阻滞剂、镇静药或 α1 拮抗剂合用加重低血压/心动过缓，且骤停可致反跳性高血压。",
+        "evidenceSourceId": "ev-clonidine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-clonidine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Catapres / Kapvay (clonidine hydrochloride).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clonidine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-clonidine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Lowenthal DT et al., Clinical Pharmacokinetics of Clonidine (Clin Pharmacokinet 1988).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=clonidine+clinical+pharmacokinetics+Lowenthal",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-clonidine-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片剂（0.1 mg，成人）",
+          "v1Liters": 150.0,
+          "clLitersPerHour": 8.5,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.35,
+          "bioavailabilityF": 0.85,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 12.2,
+            "tmaxHours": 2.2,
+            "referenceDoseMg": 0.1,
+            "referenceCmax": 0.58,
+            "referenceAucInf": 11.8,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 24.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-clonidine-pk",
+          "notes": "0.1 mg（100 mcg）单次口服典型参数（Cmax ≈ 0.5–0.7 ng/mL，Tmax ≈ 2 h，t1/2 ≈ 12 h）；肾功不全清除显著减慢。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-prazosin",
+      "displayName": "哌唑嗪",
+      "genericName": "prazosin",
+      "systematicName": "[4-(4-amino-6,7-dimethoxyquinazolin-2-yl)piperazin-1-yl]-(furan-2-yl)methanone",
+      "casNumber": "19216-56-9",
+      "dosageForm": "口服片剂 / 胶囊（1 mg / 2 mg，盐酸盐 CAS 19237-84-4）",
+      "aliases": [
+        {
+          "alias": "Minipress",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸哌唑嗪",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Prazosin",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "副作用对抗辅助药",
+        "α1-肾上腺素受体拮抗剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n哌唑嗪是可有效透过血脑屏障的高选择性 **α1-肾上腺素受体拮抗剂**（Ki ≈ 0.1–0.5 nM）。除经典外周扩血管降压外，在精神科最核心的循证用途是**阻断中枢夜间过度的 α1 去甲肾上腺素信号**，从而特异性减少 **创伤后应激障碍（PTSD）相关的创伤性噩梦、夜间惊醒与梦境重演**，且不致日间镇静或依赖。\n\n## 药代动力学与代谢\n- **快速起效与短半衰期**：口服生物利用度约 50%–70%，Tmax 约 1–3 h，高度血浆蛋白结合（~95%），V/F ≈ 65 L，CL/F ≈ 16 L/h，消除半衰期仅 **2.5–3.0 h**；主要经肝脏脱甲基和结合代谢随胆汁排泄。",
+        "targets": [
+          {
+            "name": "Alpha-1A / 1B / 1D Adrenoceptors",
+            "type": "Receptor",
+            "action": "Potent Selective Antagonist",
+            "affinity": "Ki = 0.1–0.5 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **“首剂晕厥现象（First-Dose Syncope）”核心警示**：首次服药或快速加量后 30–90 分钟内极易出现剧烈直立性低血压甚至突然晕厥！**务必以 1 mg 最低剂量于睡前躺床时服用**，夜间起夜务必先坐床边片刻再缓慢站立。\n- **联用降压/扩血管药**：与 PDE5 抑制剂（西地那非/他达拉非）、利尿剂、β 阻滞剂或曲唑酮/喹硫平等 α1 阻滞药合用时直立性低血压风险成倍叠加。\n- **白内障手术警示**：所有 α1 拮抗剂均可引起术中虹膜松弛综合征（IFIS），眼科手术前务必告知医师。"
+      },
+      "effects": {
+        "markdown": "精神科针对 PTSD 创伤性噩梦与睡眠中断最具特色的靶向非成瘾辅助药（通常睡前 1 mg 起始、按血压耐受缓慢滴定至 2–10 mg），亦不干扰正常睡眠结构。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "特异性减少 PTSD 创伤性噩梦与夜间惊醒",
+            "description": "临床广泛用于 PTSD 噩梦及伴随的夜间大汗惊恐（超说明书但获多项指南推荐）。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "夜间梦境平稳、起身略感头晕",
+            "description": "无直接催眠困意，但显著降低噩梦强度与惊醒频率。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "直立性头晕、头痛、鼻塞、乏力与反射性心悸",
+            "description": "多见于首次给药或加量初期。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "首剂晕厥与跌倒外伤、罕见阴茎异常勃起",
+            "description": "过量可致严重顽固性低血压与休克。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "ORTHOSTATIC_HYPOTENSION",
+          "CNS_DEPRESSION"
+        ],
+        "notes": "强效外周 α1 拮抗剂；与曲唑酮、喹硫平、氯氮平、氯丙嗪或 PDE5 抑制剂联用显著增加首剂晕厥与体位性低血压风险。",
+        "evidenceSourceId": "ev-prazosin-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-prazosin-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Minipress (prazosin hydrochloride) capsules; AASM Position Paper for Nightmare Disorder.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=prazosin",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-prazosin-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Jaillon P, Clinical Pharmacokinetics of Prazosin (Clin Pharmacokinet 1980).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=prazosin+clinical+pharmacokinetics+Jaillon",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-prazosin-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片 / 胶囊（成人）",
+          "v1Liters": 68.0,
+          "clLitersPerHour": 17.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.35,
+          "bioavailabilityF": 0.6,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.8,
+            "tmaxHours": 1.5,
+            "referenceDoseMg": 1.0,
+            "referenceCmax": 10.0,
+            "referenceAucInf": 58.8,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-prazosin-pk",
+          "notes": "1 mg 单次口服典型参数（Cmax ≈ 9–12 ng/mL，Tmax ≈ 1.5 h，t1/2 ≈ 2.8 h）；老年及心衰患者清除率下降。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-cyproheptadine",
+      "displayName": "赛庚啶",
+      "genericName": "cyproheptadine",
+      "systematicName": "4-(2-tricyclo[9.4.0.03,8]pentadeca-1(15),3,5,7,9,11,13-heptaenylidene)-1-methylpiperidine",
+      "casNumber": "129-03-3",
+      "dosageForm": "口服片剂（4 mg）/ 糖浆（盐酸盐 CAS 969-33-5）",
+      "aliases": [
+        {
+          "alias": "Periactin",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸赛庚啶",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Cyproheptadine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "副作用对抗辅助药",
+        "5-HT2/H1 受体拮抗剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n赛庚啶是强效 **5-HT2A / 5-HT2C 受体拮抗剂（Ki ≈ 1–5 nM）** 与 **组胺 H1 受体拮抗剂（Ki ≈ 1–2 nM）**，兼有中度抗胆碱 M1 作用。在精神科具有三大独特临床价值：\n1. **5-羟色胺综合征（Serotonin Syndrome）的特异性口服解毒剂**（通过直接拮抗中枢 5-HT2A 受体逆转高热、肌阵挛与激越，通常首剂 12 mg 随后每 2 小时 2 mg）。\n2. **对抗兴奋剂/抗抑郁药所致重度食欲减退与体重不增**（儿科与精神科经典促食欲用法）。\n3. **偶用于按需对抗 SSRI 所致性高潮障碍、多汗症或抗精神病药静坐不能**。\n\n## 药代动力学与代谢\n- **吸收与消除**：口服吸收良好，Tmax 约 4–6 h，经肝脏 N-去甲基和葡萄糖醛酸化广泛代谢，主消除半衰期约 **8–10 h**（活性/结合代谢物持续时间更长）。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 1–2 nM"
+          },
+          {
+            "name": "5-HT2A Receptor",
+            "type": "Receptor",
+            "action": "Potent Antagonist",
+            "affinity": "Ki = 1–5 nM"
+          },
+          {
+            "name": "5-HT2C Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 2–6 nM"
+          },
+          {
+            "name": "Muscarinic M1 Receptor",
+            "type": "Receptor",
+            "action": "Moderate Antagonist",
+            "affinity": "Ki ≈ 100 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **逆转 SSRI/SNRI 抗抑郁疗效警示**：因强效阻断 5-HT2 受体，长期规律服用赛庚啶可能削弱 SSRI/SNRI 的抗抑郁/抗强迫疗效！\n- **显著镇静与体重增加**：强 H1 + 5-HT2C 拮抗导致明显困倦与食欲大增。\n- **抗胆碱禁忌**：闭角型青光眼、幽门十二指肠梗阻、症状性前列腺增生、正在使用 MAOI 及高龄衰弱老人禁用/慎用。"
+      },
+      "effects": {
+        "markdown": "急诊 5-羟色胺综合征的核心特异性 5-HT2A 拮抗解毒剂，也是临床经典促食欲与抗过敏辅助药，但镇静感明显。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "5-羟色胺综合征解毒、促食欲与 SSRI 副作用对抗",
+            "description": "急诊拮抗 5-HT 过度激活，并辅助改善兴奋剂厌食、SSRI 多汗及偏头痛预防。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "明显困倦与强烈饥饿感",
+            "description": "服药数小时后常感睡意和食欲显著增强。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、体重增加、口干、头晕与轻度共济失调",
+            "description": "服药期间避免高空作业与驾驶。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "抗胆碱谵妄（儿童/老人过量）与削弱 SSRI 疗效",
+            "description": "儿童过量可现反常兴奋、幻觉、发热及癫痫发作。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "UGT1A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.5
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.25
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "ANTICHOLINERGIC"
+        ],
+        "notes": "5-HT2A 拮抗剂（临床用于解救 5-羟色胺综合征），可能拮抗 SSRI/SNRI 抗抑郁疗效；同时具明显镇静与抗胆碱叠加作用。",
+        "evidenceSourceId": "ev-cyproheptadine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-cyproheptadine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Cyproheptadine Hydrochloride Tablets; Boyer EW & Shannon M, The Serotonin Syndrome (N Engl J Med 2005).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=cyproheptadine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-cyproheptadine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Gunja N et al., Clinical Pharmacokinetics of Cyproheptadine; NIMH PDSP Ki Database.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=cyproheptadine+pharmacokinetics+human+Cmax+Tmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-cyproheptadine-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片剂（4–8 mg）",
+          "v1Liters": 190.0,
+          "clLitersPerHour": 15.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.45,
+          "bioavailabilityF": 0.7,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 8.8,
+            "tmaxHours": 4.8,
+            "referenceDoseMg": 8.0,
+            "referenceCmax": 29.0,
+            "referenceAucInf": 533.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 40.0,
+            "v1CvPercent": 35.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-cyproheptadine-pk",
+          "notes": "8 mg 单次口服成人典型参数（Cmax ≈ 28–32 ng/mL，Tmax ≈ 4–5 h，主相 t1/2 ≈ 8–9 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-metformin",
+      "displayName": "二甲双胍",
+      "genericName": "metformin",
+      "systematicName": "3-(diaminomethylidene)-1,1-dimethylguanidine",
+      "casNumber": "657-24-9",
+      "dosageForm": "口服缓释片（ER，胃肠耐受佳）/ 普通片（IR）（盐酸盐 CAS 1115-70-4）",
+      "aliases": [
+        {
+          "alias": "格华止",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Glucophage",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸二甲双胍",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Metformin",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "MET",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "副作用对抗辅助药",
+        "代谢保护/双胍类"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n二甲双胍虽为经典 2 型糖尿病一线药，但在现代精神科已成为**预防和逆转抗精神病药（奥氮平、氯氮平、喹硫平等）所致体重增加（AIWG）与胰岛素抵抗的循证一线辅助药**！通过抑制肝线粒体复合物 I、激活 **AMPK** 通路减少肝糖异生、增强外周胰岛素敏感性并升高抑食欲因子 GDF15，安全减轻体重、降低甘油三酯及预防新发糖尿病，且单用极少引起低血糖。\n\n## 药代动力学与代谢\n- **不经肝脏代谢、100% 肾小管主动分泌排泄**：口服生物利用度 50%–60%（小肠可饱和吸收），IR Tmax ≈ 2.5 h，ER Tmax ≈ 5–7 h；血浆蛋白结合率近零，血浆主消除半衰期约 **4.5–6.2 h**，CL/F ≈ 65 L/h，完全依赖肾功能（eGFR）清除。",
+        "targets": [
+          {
+            "name": "Mitochondrial Complex I / AMPK Pathway",
+            "type": "Enzyme / Pathway",
+            "action": "Inhibitor / Indirect Activator",
+            "affinity": "mM (mitochondrial accumulation)"
+          },
+          {
+            "name": "GDF15-GFRAL Appetite Axis",
+            "type": "Pathway",
+            "action": "Indirect Inducer",
+            "affinity": "Systemic metabolic signaling"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **乳酸酸中毒黑框警告（罕见但致命）**：重度肾功能不全（**eGFR < 30 mL/min/1.73m2 绝对禁用**；eGFR 30–45 慎用/减量）、严重心衰/休克/缺氧、重度肝损及大量酗酒显著增加乳酸酸中毒风险；使用含碘造影剂前后需按肾功能规范暂停。\n- **长期使用致维生素 B12 缺乏**：长期服用 >1–2 年可干扰回肠维生素 B12 吸收，诱发巨幼贫血或周围神经病变（甚至加重抑郁/疲劳），建议每年监测血清维生素 B12。\n- **胃肠道不耐受**：以 500 mg 随餐起始或选用 **缓释片（ER）** 可极大降低腹泻和恶心发生率。"
+      },
+      "effects": {
+        "markdown": "精神科对抗奥氮平/氯氮平/丙戊酸代谢副作用的最具性价比与循证证据的保护性药物，早期同步联用（如起始奥氮平/氯氮平时）减重保护效果优于发胖后补救。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "对抗抗精神病药体重增加与胰岛素抵抗",
+            "description": "平均可减轻或防止 2–4 kg 体重上升，显著改善空腹胰岛素、血糖及多囊卵巢/月经紊乱。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "食欲略收敛、初期腹部微胀",
+            "description": "无任何中枢镇静、情绪钝化或成瘾作用。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "腹泻、恶心、腹胀、口腔金属味与维生素 B12 下降",
+            "description": "胃肠反应多为一过性，换用缓释片及随餐服用显著改善。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "乳酸酸中毒（肾衰/缺氧/酗酒诱发）",
+            "description": "出现深大呼吸、极度乏力、肌痛腹痛与低体温须立即急诊查血气与乳酸。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "OCT2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.85
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "不经肝 CYP 代谢，经肾脏 OCT2/MATE 转运体原形排泄；无典型精神科 CYP 相互作用，但过量酒精或肾功能恶化会增加乳酸性酸中毒风险。",
+        "evidenceSourceId": "ev-metformin-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-metformin-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Glucophage / Glucophage XR (metformin hydrochloride); Fitzgerald et al. Metformin for Antipsychotic-Induced Weight Gain Guideline (2022).",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=metformin",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-metformin-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Graham GG et al., Clinical Pharmacokinetics of Metformin (Clin Pharmacokinet 2011).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=metformin+clinical+pharmacokinetics+Graham+2011",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-metformin-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片剂（IR，500 mg 肾功正常成人）",
+          "v1Liters": 420.0,
+          "clLitersPerHour": 65.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.9,
+          "bioavailabilityF": 0.55,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 4.5,
+            "tmaxHours": 2.3,
+            "referenceDoseMg": 500.0,
+            "referenceCmax": 0.85,
+            "referenceAucInf": 7.7,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-metformin-pk",
+          "notes": "500 mg 速释片肾功能正常成人参数（Cmax ≈ 0.85–1.1 mg/L，t1/2 ≈ 4.5–5 h）；CL/F 严格随 eGFR 下降而降低。"
+        },
+        {
+          "id": "pk-metformin-oral-er",
+          "route": "ORAL",
+          "formulation": "口服缓释片（ER 500 mg，胃肠耐受更佳）",
+          "v1Liters": 420.0,
+          "clLitersPerHour": 65.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.25,
+          "bioavailabilityF": 0.55,
+          "lagTimeHours": 0.5,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 5.0,
+            "tmaxHours": 5.5,
+            "referenceDoseMg": 500.0,
+            "referenceCmax": 0.6,
+            "referenceAucInf": 7.7,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 40.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-metformin-pk",
+          "notes": "ER 缓释片平缓释放显著降低峰浓度与胃肠刺激，推荐晚间随餐服用。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-diphenhydramine",
+      "displayName": "苯海拉明",
+      "genericName": "diphenhydramine",
+      "systematicName": "2-benzhydryloxy-N,N-dimethylethanamine",
+      "casNumber": "58-73-1",
+      "dosageForm": "口服片剂 / 胶囊 / 注射液（盐酸盐，CAS 147-24-0）",
+      "aliases": [
+        {
+          "alias": "Benadryl",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "ZzzQuil",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "盐酸苯海拉明",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Diphenhydramine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "DPH",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "副作用对抗辅助药",
+        "助眠/镇静催眠药",
+        "第一代抗组胺药",
+        "中枢抗胆碱药"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n苯海拉明是乙醇胺类强效第一代抗组胺药，同时强效拮抗中枢 **组胺 H1 受体（Ki ≈ 9–17 nM）** 与 **毒蕈碱 M1 受体（Ki ≈ 50–100 nM）**。在精神科/急诊扮演双重角色：\n1. **抗精神病药急性肌张力障碍（斜颈、舌肌痉挛、动眼危象）的急诊一线解救药**（肌注/静注/口服 25–50 mg 迅速起效）。\n2. **非处方（OTC）临时助眠与抗过敏药**（但催眠耐受极快，连续用 3–4 天即明显衰减，且抗胆碱负担重，不建议作为慢性失眠长期用药）。\n\n## 药代动力学与代谢\n- **吸收与代谢**：口服 F ≈ 45%–60%，Tmax 约 1.5–2.5 h，Vd ≈ 4–7 L/kg，成人消除半衰期约 **6–9 h**（老年人可延至 13–17 h）。经肝脏 **CYP2D6** 等代谢，同时自身为**中度 CYP2D6 抑制剂**（可影响美托洛尔、利培酮、去甲替林等代谢）。",
+        "targets": [
+          {
+            "name": "Histamine H1 Receptor",
+            "type": "Receptor",
+            "action": "Inverse Agonist / Antagonist",
+            "affinity": "Ki = 10–17 nM"
+          },
+          {
+            "name": "Muscarinic M1 Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "Ki = 50–100 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **老年认知损伤与痴呆风险（Beers 标准强禁忌）**：强抗胆碱负荷极易诱发老年人急性谵妄、记忆下降、尿潴留与跌倒，65 岁以上强烈避免用于助眠。\n- **大剂量过量致幻谵妄与心脏毒性**：高剂量过量可引发极其凶险的**中枢抗胆碱谵妄**（恐怖视幻觉、胡言乱语、高热无汗、瞳孔散大）、**癫痫发作**及心肌钠通道阻滞（**QRS 增宽与恶性心律失常**）。\n- **快速耐受与不宁腿加重**：作为助眠药极易快速耐受，且会显著加重不宁腿综合征（RLS）。"
+      },
+      "effects": {
+        "markdown": "急诊抢救抗精神病药急性肌张力障碍的可靠老药；作为临时助眠虽易购得但次晨昏沉重、易耐受且长期抗胆碱负担高。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "急性肌张力障碍急诊解救与偶发短期助眠",
+            "description": "迅速解除抗精神病药所致的斜颈、眼睑/眼球上翻等急性肌张力危象，并用于过敏与晕动症。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "沉重困意、口干与次日脑雾",
+            "description": "镇静感较浑浊，次日反应速度和专注度常受拖累。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、口干、便秘、视物模糊、尿潴留与加重不宁腿",
+            "description": "闭角型青光眼、前列腺增生与老年人群不良反应尤为突出。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "抗胆碱谵妄、癫痫与过量心脏 QRS/QTc 传导毒性",
+            "description": "超剂量吞服有致命心脏与神经风险。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.4
+          },
+          {
+            "enzyme": "CYP1A2",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.2
+          },
+          {
+            "enzyme": "CYP2C9",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2D6",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.45
+          }
+        ],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "ANTICHOLINERGIC"
+        ],
+        "notes": "常被忽视的中度 CYP2D6 抑制剂（可抬高文拉法辛、阿立哌唑、去甲替林、托莫西汀等浓度），且具较强中枢抗胆碱与镇静叠加。",
+        "evidenceSourceId": "ev-dph-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-dph-fda",
+          "section": "GENERAL",
+          "citation": "FDA Drug Facts / Prescribing Information: Diphenhydramine Hydrochloride; AGS Beers Criteria.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=diphenhydramine",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-dph-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Blyden GT et al., Pharmacokinetics of Diphenhydramine and a Demethylated Metabolite (J Clin Pharmacol 1986).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=diphenhydramine+pharmacokinetics+Blyden+Cmax",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-diphenhydramine-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服普通片 / 胶囊（50 mg 成人）",
+          "v1Liters": 600.0,
+          "clLitersPerHour": 58.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.3,
+          "bioavailabilityF": 0.5,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 7.2,
+            "tmaxHours": 2.1,
+            "referenceDoseMg": 50.0,
+            "referenceCmax": 68.0,
+            "referenceAucInf": 862.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 32.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-dph-pk",
+          "notes": "50 mg 单次口服成人典型参数（Cmax ≈ 65–75 ng/mL，Tmax ≈ 2 h，t1/2 ≈ 7–8 h）；老年人半衰期延长至 13–17 h。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-caffeine",
+      "displayName": "咖啡因",
+      "genericName": "caffeine",
+      "systematicName": "1,3,7-trimethylpurine-2,6-dione",
+      "casNumber": "58-08-2",
+      "dosageForm": "饮品（咖啡/茶/能量饮料/可乐）/ 口服提神片（每杯美式约 80–150 mg，单份浓缩 ~65 mg，茶 ~30–60 mg）",
+      "aliases": [
+        {
+          "alias": "咖啡碱",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Caffeine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "1,3,7-三甲基黄嘌呤",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "CAF",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "日常精神活性物",
+        "促醒/腺苷受体拮抗剂",
+        "黄嘌呤类"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n咖啡因是全球消耗最广泛的甲基黄嘌呤类中枢兴奋物质，核心机制为竞争性拮抗中枢 **腺苷 A1 与 A2A 受体（Ki ≈ 1–12 μM）**，阻断内源性睡眠压力信号“腺苷”的蓄积效应，同时经 A2A–D2 异聚体间接增强纹状体多巴胺传递，提升警觉度、反应速度与主观精力。\n\n## 药代动力学与代谢（精神科极高频 CYP1A2 相互作用！）\n- **几乎 100% 吸收**：口服生物利用度 **~99%**，Tmax 仅 **0.5–1.0 h**，均匀分布于全身水分（Vd ≈ 0.6 L/kg ≈ 42 L）。\n- **几乎 100% 经 CYP1A2 代谢**：成人典型 CL/F ≈ 5.8 L/h，消除半衰期平均 **5.0 h**（个体范围 3–7 h），生成主要活性代谢物副黄嘌呤（Paraxanthine）。\n- **关键精神科交互**：\n  - **氟伏沙明**（极强 CYP1A2 抑制剂）可使咖啡因半衰期暴增至 **30–50 小时**，少量咖啡即可引发严重心悸、震颤、失眠与焦虑！\n  - **吸烟**诱导 CYP1A2 使咖啡因清除加快约 50%（t1/2 缩至 ~3 h）；**妊娠期或口服避孕药**可使 t1/2 延长至 9–15 h。\n  - **骤停咖啡因**会使**碳酸锂**排泄减少、血锂意外升高；与**氯氮平/奥氮平**竞争 CYP1A2（高量咖啡因可升高氯氮平浓度）。",
+        "targets": [
+          {
+            "name": "Adenosine A2A Receptor (ADORA2A)",
+            "type": "Receptor",
+            "action": "Competitive Antagonist",
+            "affinity": "Ki ≈ 2.4–12 uM"
+          },
+          {
+            "name": "Adenosine A1 Receptor (ADORA1)",
+            "type": "Receptor",
+            "action": "Competitive Antagonist",
+            "affinity": "Ki ≈ 10–12 uM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **安全摄入上限**：FDA / EFSA 建议健康非孕成人每日不超过 **400 mg**（孕妇 ≤ **200 mg/d**）；单次 > 300–400 mg 易诱发惊恐发作、心悸、手抖与胃食管反流。\n- **精神科干扰**：午后摄入（尤其距睡前 < 8–10 小时）显著削减深睡眠（慢波睡眠），加剧失眠、惊恐障碍、广泛性焦虑及双相躁狂。\n- **撤药反应**：规律每日摄入后停用 12–24 小时即可出现搏动性撤药头痛、极度疲倦、烦躁与注意力涣散（持续 2–9 天）。\n- **致死过量**：纯咖啡因粉误服 > 5–10 g 可致严重低钾血症、顽固室颤、癫痫与死亡。"
+      },
+      "effects": {
+        "markdown": "日常提神与提升注意力的核心饮品活性物；合理记录摄入时间与毫克数有助于精准追踪失眠、焦虑波动以及与氟伏沙明/氯氮平/锂盐的相互作用。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "日间提神、提升警觉与对抗轻度困倦",
+            "description": "适度剂量（50–200 mg）改善反应时、警觉性与运动耐力，复方用于偏头痛/紧张性头痛增效。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "清醒提振、思维加速或焦躁心慌",
+            "description": "低中剂量感精力充沛，敏感者或高剂量易感胸闷、手微抖与思绪发紧。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "失眠、浅睡、心悸、焦虑加重、胃酸反流与利尿",
+            "description": "焦虑症与失眠症患者常因低估咖啡因残留而形成恶性循环。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "咖啡因中毒（惊恐、心律失常、低钾）与撤药头痛",
+            "description": "合用氟伏沙明时极易发生咖啡因蓄积中毒。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.9
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "经典 CYP1A2 探针底物（~90%）：氟伏沙明可使咖啡因半衰期延长 5–10 倍并诱发严重心悸/焦虑；高剂量咖啡因亦可竞争 CYP1A2 略抬高氯氮平浓度。",
+        "evidenceSourceId": "ev-caffeine-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-caffeine-fda",
+          "section": "GENERAL",
+          "citation": "EFSA Scientific Opinion on the Safety of Caffeine (2015); US FDA Consumer Guidance on Caffeine.",
+          "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4102",
+          "license": "Public Domain / Open Access"
+        },
+        {
+          "id": "ev-caffeine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Blanchard J & Sawers SJ, The Absolute Bioavailability of Caffeine in Man (Eur J Clin Pharmacol 1983); Institute of Medicine Caffeine Pharmacology.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=caffeine+pharmacokinetics+CYP1A2+half-life+Blanchard",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-caffeine-oral-ir",
+          "route": "ORAL",
+          "formulation": "饮品 / 口服片（非吸烟成人典型值）",
+          "v1Liters": 42.0,
+          "clLitersPerHour": 5.8,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 3.0,
+          "bioavailabilityF": 0.99,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 5.0,
+            "tmaxHours": 0.8,
+            "referenceDoseMg": 200.0,
+            "referenceCmax": 4.2,
+            "referenceAucInf": 34.5,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 38.0,
+            "v1CvPercent": 20.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-caffeine-pk",
+          "notes": "非吸烟健康成人 200 mg 口服参数（Cmax ≈ 4–5 mg/L，t1/2 ≈ 5 h）；吸烟者 t1/2 缩至 ~3 h，口服避孕药/孕期延至 9–15 h，合用氟伏沙明延至 >30 h！"
+        }
+      ]
+    },
+    {
+      "id": "catalog-l-theanine",
+      "displayName": "L-茶氨酸",
+      "genericName": "l-theanine",
+      "systematicName": "(2S)-2-amino-5-(ethylamino)-5-oxopentanoic acid",
+      "casNumber": "3081-61-6",
+      "dosageForm": "茶叶饮品（绿茶每杯约 10–30 mg）/ 口服胶囊与片剂（常用补充剂 100–200 mg）",
+      "aliases": [
+        {
+          "alias": "茶氨酸",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "L-Theanine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "Suntheanine",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "N-乙基-L-谷氨酰胺",
+          "type": "LOCALIZED",
+          "language": "zh"
+        }
+      ],
+      "activityClasses": [
+        "日常精神活性物",
+        "膳食补充剂/氨基酸"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\nL-茶氨酸是绿茶（*Camellia sinensis*）中特有的非蛋白氨基酸，经大中性氨基酸转运体（LAT1）穿过血脑屏障。作为谷氨酸结构类似物，微弱拮抗 **AMPA / Kainate / NMDA 谷氨酸受体** 并轻度调节中枢 GABA、5-HT 与多巴胺平衡，在脑电图上表现为**增加清醒放松相关的 α 波（8–13 Hz）活动**。与咖啡因按约 2:1（如 200 mg 茶氨酸 + 100 mg 咖啡因）联用时，可平滑咖啡因引起的紧张心慌并协同提升注意力切换表现。\n\n## 药代动力学与代谢\n- **快速吸收与短半衰期**：口服吸收迅速，Tmax 约 **0.5–1.0 h**，血浆消除半衰期约 **1.0–1.2 h**；主要在肾脏经磷酸盐非依赖性谷氨酰胺酶水解为谷氨酸与乙胺并随尿排泄。",
+        "targets": [
+          {
+            "name": "Ionotropic Glutamate Receptors (AMPA / Kainate / NMDA)",
+            "type": "Ion Channel",
+            "action": "Weak Competitive Antagonist",
+            "affinity": "IC50 ≈ 100–300 uM"
+          },
+          {
+            "name": "Cortical Alpha-Wave Oscillations",
+            "type": "Neurophysiological Marker",
+            "action": "Modulator / Enhancer",
+            "affinity": "50–200 mg oral"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **极高安全性**：获美国 FDA GRAS 认证，无成瘾性、无镇静嗜睡及运动损伤，极少不良反应。\n- **注意事项**：极少数敏感者高剂量（≥400 mg）偶感轻微头痛、胃肠微不适或轻度血压偏低；与降压药合用时留意轻度血压叠加下降。"
+      },
+      "effects": {
+        "markdown": "温和的“清醒松弛型”日常功能氨基酸，不致困倦，广泛用于平滑咖啡因焦躁、缓解轻度日常压力及辅助睡前放松。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "轻度减压放松与咖啡因协同专注",
+            "description": "临床研究提示可温和降低主观应激反应、缓解咖啡因引起的紧张感并轻度改善主观睡眠质量。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "头脑安静、无昏沉的放松感",
+            "description": "服药后 30–60 分钟感紧张棱角变柔和，但不影响清醒工作效率。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "偶发轻度头痛或头昏（极低发生率）",
+            "description": "整体耐受性极佳。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "未见明确临床急性器官毒性",
+            "description": "日常 100–400 mg 范围内安全边界极宽。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "氨基酸类膳食成分，经肾脏与一般氨基酸途径代谢，无临床显著 CYP 相互作用。",
+        "evidenceSourceId": "ev-theanine-pk"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-theanine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "van der Pijl PC et al., Human Pharmacokinetics of L-Theanine (J Funct Foods 2010); Scheid L et al. (J Nutr 2012).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=L-theanine+human+pharmacokinetics+Cmax+Tmax",
+          "license": "Academic Reference"
+        },
+        {
+          "id": "ev-theanine-clin",
+          "section": "EFFECTS",
+          "citation": "Williams JL et al., The Effects of Green Tea Amino Acid L-Theanine Consumption on the Ability to Manage Stress and Anxiety Levels (Plant Foods Hum Nutr 2020).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=L-theanine+stress+anxiety+caffeine+systematic+review",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-l-theanine-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服胶囊 / 茶饮溶液（100 mg 成人）",
+          "v1Liters": 18.0,
+          "clLitersPerHour": 12.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.4,
+          "bioavailabilityF": 0.9,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1.04,
+            "tmaxHours": 0.75,
+            "referenceDoseMg": 100.0,
+            "referenceCmax": 3.4,
+            "referenceAucInf": 8.3,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-theanine-pk",
+          "notes": "100 mg 单次口服人体典型参数（Cmax ≈ 3–4 mg/L ≈ 20 uM，Tmax ≈ 0.7–0.9 h，t1/2 ≈ 1.0 h）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-nicotine",
+      "displayName": "尼古丁",
+      "genericName": "nicotine",
+      "systematicName": "3-[(2S)-1-methylpyrrolidin-2-yl]pyridine",
+      "casNumber": "54-11-5",
+      "dosageForm": "吸入（卷烟/电子烟，单支卷烟实际吸收约 1–2 mg）/ 口腔黏膜（口香糖/含片/口含袋）/ 透皮贴片（7/14/21 mg/24h）",
+      "aliases": [
+        {
+          "alias": "烟碱",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Nicorette",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Nicotine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "NIC",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "日常精神活性物",
+        "烟碱型乙酰胆碱受体激动剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n尼古丁是高亲和力 **烟碱型乙酰胆碱受体（nAChR，尤其是中脑边缘 α4β2 亚基，Ki ≈ 1–10 nM）激动剂**，迅速触发中脑多巴胺奖赏通路、去甲肾上腺素及谷氨酸释放，带来短暂的警觉提神、注意力集中、焦虑缓解感与极强的强化成瘾性。\n\n## 药代动力学与代谢（精神科吸烟状态联动极重要！）\n- **途径决定动力学**：\n  - **肺部吸入**：10–20 秒即达大脑（动脉峰极尖，Tmax 3–10 min），强化成瘾性最强。\n  - **口腔黏膜（口香糖/口含袋）**：Tmax ≈ 25–35 min，峰值平缓。\n  - **透皮贴剂**：零级恒速释放 16–24 h，平稳缓解戒断渴求。\n- **代谢**：主要经肝脏 **CYP2A6** 代谢为长半衰期生物标志物 **可替宁（Cotinine，t1/2 ≈ 16–20 h）**；尼古丁原药分布容积 ~2.6 L/kg（180 L），CL ≈ 72 L/h，消除半衰期仅 **2.0 h**。\n- **精神科核心警示（燃烧烟草 vs 纯尼古丁）**：**燃烧烟草烟雾中的多环芳烃（而非尼古丁本身！）强效诱导 CYP1A2**，使**氯氮平、奥氮平、氟伏沙明、度洛西汀、咖啡因**清除率暴增 40%–100%；因此**患者戒烟或从卷烟改用纯尼古丁贴片/电子烟后 1–2 周，氯氮平与奥氮平血药浓度会大幅飙升，必须及时复查并下调精神科药量！**",
+        "targets": [
+          {
+            "name": "Nicotinic AChR (α4β2 Subtype)",
+            "type": "Ion Channel",
+            "action": "Potent Agonist (Rapid Desensitization)",
+            "affinity": "Ki = 1–10 nM"
+          },
+          {
+            "name": "Nicotinic AChR (α7 Subtype)",
+            "type": "Ion Channel",
+            "action": "Agonist",
+            "affinity": "Ki ≈ 100–500 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **极高成瘾性与戒断反应**：停止吸入数小时内即可出现强烈渴求、易怒、焦虑、注意力崩溃、食欲大增与失眠（常被误认为原本精神症状恶化）。\n- **心血管与急性中毒**：收缩血管、升高心率与血压；高浓度烟油皮肤接触或儿童误服可致急性胆碱能中毒（恶心呕吐、冷汗、流涎、心动过速→缓、癫痫及呼吸麻痹）。\n- **戒烟引发的精神科药物蓄积**：使用氯氮平或奥氮平者计划戒烟时，务必提前与精神科医生制定减量与血药监测计划。"
+      },
+      "effects": {
+        "markdown": "高频日常神经活性物质；在 PsyLog 中准确记录吸烟/尼古丁替代剂量，既能追踪情绪焦虑与睡眠，也能预警 CYP1A2 变动引发的抗精神病药血药浓度漂移。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "尼古丁替代疗法（NRT 贴片/口香糖）辅助戒烟",
+            "description": "通过平稳血药浓度缓解戒断渴求，帮助脱离高致癌与 CYP1A2 诱导的燃烧卷烟。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "瞬间提神、短暂解压与随后的渴求周期",
+            "description": "吸入后数秒感头脑微清、焦虑暂缓，但 1–2 小时后随血药回落迅速出现新一轮烦躁渴求。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "心率增快、血压波动、头晕恶心（“醉烟”）、失眠与口咽刺激",
+            "description": "晚间高频摄入或整夜贴片常导致多梦、噩梦与入睡困难。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "强成瘾、急性烟碱中毒及燃烧烟草致癌/心脑血管危害",
+            "description": "同时需高度警惕戒烟后氯氮平/奥氮平蓄积中毒风险。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2A6",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.8
+          },
+          {
+            "enzyme": "CYP2B6",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.1
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "尼古丁本身主要经 CYP2A6 代谢且不诱导 CYP1A2；注意「燃烧烟草烟雾中的多环芳烃 (PAH)」才是强 CYP1A2 诱导剂（戒烟或改用纯尼古丁替代时，氯氮平/奥氮平浓度可能大幅上升）。",
+        "evidenceSourceId": "ev-nicotine-pk"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-nicotine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Benowitz NL, Hukkanen J, Jacob P 3rd. Nicotine Chemistry, Metabolism, Kinetics and Biomarkers (Handb Exp Pharmacol 2009).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Benowitz+Hukkanen+nicotine+metabolism+kinetics+2009",
+          "license": "Academic Reference"
+        },
+        {
+          "id": "ev-nicotine-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: NicoDerm CQ Transdermal Patch / Nicorette Gum; Smoking Cessation & CYP1A2 Psychiatric Interaction Reviews.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=nicotine+transdermal",
+          "license": "Public Domain (US Government)"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-nicotine-inhaled",
+          "route": "INHALATION",
+          "formulation": "肺部吸入（卷烟 / 电子烟，按实际吸入吸收剂量 mg 计，单支卷烟约 1.5 mg）",
+          "v1Liters": 65.0,
+          "clLitersPerHour": 72.0,
+          "v2Liters": 115.0,
+          "q2LitersPerHour": 150.0,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 18.0,
+          "bioavailabilityF": 0.9,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.0,
+            "tmaxHours": 0.12,
+            "referenceDoseMg": 1.5,
+            "referenceCmax": 16.0,
+            "referenceAucInf": 18.8,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 32.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": 30.0,
+            "v2CvPercent": 30.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-nicotine-pk",
+          "notes": "二室模型精确体现吸入尼古丁的极速达峰（5–10 分钟，单支 ~1.5 mg 吸入约达 15–20 ng/mL）、快速分布下降及约 2 h 终末消除半衰期。"
+        },
+        {
+          "id": "pk-nicotine-sublingual-gum",
+          "route": "SUBLINGUAL",
+          "formulation": "口腔黏膜（尼古丁口香糖 / 含片 / 口含袋，按标示 mg 计）",
+          "v1Liters": 240.0,
+          "clLitersPerHour": 90.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 5.5,
+          "bioavailabilityF": 0.55,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 2.0,
+            "tmaxHours": 0.5,
+            "referenceDoseMg": 2.0,
+            "referenceCmax": 6.5,
+            "referenceAucInf": 22.2,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 30.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-nicotine-pk",
+          "notes": "2 mg 口香糖或含片典型参数（Cmax ≈ 6–8 ng/mL，Tmax ≈ 30 min，吞咽过多唾液会因首过代谢降低吸收并刺激胃部）。"
+        },
+        {
+          "id": "pk-nicotine-transdermal-patch",
+          "route": "TRANSDERMAL",
+          "formulation": "24 小时透皮贴剂（7 / 14 / 21 mg，零级恒速释放）",
+          "v1Liters": 180.0,
+          "clLitersPerHour": 72.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "ZERO_ORDER",
+          "kaPerHour": null,
+          "bioavailabilityF": 0.85,
+          "lagTimeHours": 0.5,
+          "infusionDurationHours": 24.0,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 3.5,
+            "tmaxHours": 18.0,
+            "referenceDoseMg": 21.0,
+            "referenceCmax": 10.5,
+            "referenceAucInf": 248.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 25.0,
+            "kaCvPercent": null,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-nicotine-fda",
+          "notes": "21 mg/24h 贴剂经 24 小时零级恒速透皮释放，约 6–10 h 达平台期（~10–15 ng/mL）并持续维持至 24 h 揭除；如致噩梦可睡前揭除换用 16 h 模式。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-ethanol",
+      "displayName": "乙醇（酒精）",
+      "genericName": "ethanol",
+      "systematicName": "ethanol",
+      "casNumber": "64-17-5",
+      "dosageForm": "酒类饮品（1 标准杯 ≈ 14 g = 14,000 mg 纯乙醇，约相当于 350 mL 5% 啤酒 / 150 mL 12% 葡萄酒 / 45 mL 40% 烈酒）",
+      "aliases": [
+        {
+          "alias": "酒精",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Alcohol",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "Ethanol",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "EtOH",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "日常精神活性物",
+        "中枢抑制剂",
+        "GABAA正向调节剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n乙醇是广谱中枢神经系统抑制剂，通过正向变构增强 **GABAA 受体**、抑制 **NMDA 谷氨酸受体**，并间接激活内源性阿片肽与中脑多巴胺通路，呈现经典双相效应：低浓度上升期出现去抑制、社交放松与微醺感；高浓度与下降期呈现全面镇静、判断力/运动协调丧失、睡眠碎片化及次日反跳焦虑（“宿醉焦虑 Hangxiety”）。\n\n## 药代动力学与代谢（经典米氏非线性饱和消除！）\n- **快速吸收与全身水分分布**：空腹口服吸收极快（Tmax 0.5–1.0 h，进食显著延缓并降低峰浓度），均匀分布于全身水分（Vd ≈ 0.65 L/kg ≈ 45 L，女性体脂比例略高故同体重下 Vd 偏小约 0.55 L/kg、血酒浓度更高）。\n- **零级/米氏饱和消除（Michaelis-Menten）**：肝脏 **乙醇脱氢酶（ADH）** 在极低血药浓度（Km ≈ 100 mg/L = 0.01% BAC）即达饱和，使普通成人以近乎恒定的最大速率 **Vmax ≈ 7–9 g/h**（约 **150–180 mg/L/h ≈ 15–18 mg/dL/h**）代谢！随后经 **乙醛脱氢酶（ALDH2）** 转为乙酸——约 35%–45% 东亚人群携带 **ALDH2*2** 变异导致乙醛蓄积（饮酒脸红、心悸恶心、食管癌风险剧增）。",
+        "targets": [
+          {
+            "name": "GABAA Receptor (δ/γ-containing)",
+            "type": "Ion Channel",
+            "action": "Positive Allosteric Modulator",
+            "affinity": "mM range"
+          },
+          {
+            "name": "NMDA Glutamate Receptor",
+            "type": "Ion Channel",
+            "action": "Non-competitive Antagonist",
+            "affinity": "mM range"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（精神科用药第一大高危交互物质！）\n- **致命呼吸抑制联用禁忌**：与 **苯二氮䓬类、Z-药物、普瑞巴林/加巴喷丁、阿片类、曲唑酮、镇静型抗精神病药** 联用可产生协同致命呼吸抑制、深昏迷与误吸窒息！\n- **特定药物严重冲突**：\n  - **度洛西汀 / 阿戈美拉汀 / 丙戊酸**：大幅加重肝毒性与肝衰竭风险。\n  - **安非他酮**：骤停饮酒或酗酒时极易诱发癫痫发作。\n  - **二甲双胍**：酗酒诱发致命性乳酸酸中毒。\n  - **双硫仑样反应**：与甲硝唑、部分头孢类（头孢哌酮等）合用可致休克。\n- **血酒浓度（BAC）参考**：200–500 mg/L（0.02%–0.05%）微醺放松；800 mg/L（0.08%）法定酒驾线/明显共济失调；>2000 mg/L 意识混乱呕吐；>3000–4000 mg/L 昏迷呼吸抑制危及生命。\n- **长期戒断危及生命**：重度酒精依赖骤停可致震颤谵妄（DTs）与撤药癫痫，须医疗监护下用苯二氮䓬替代解毒。"
+      },
+      "effects": {
+        "markdown": "日常高频且对几乎所有精神科药物疗效、睡眠质量和安全边界都有深远影响的物质；即使少量助眠饮酒也会显著破坏后半夜 REM 与深睡眠并诱发次日焦虑情绪低落。",
+        "entries": [
+          {
+            "category": "SUBJECTIVE",
+            "name": "上升期去抑制与微醺放松",
+            "description": "低剂量短暂缓解社交拘谨，但随后判断力与冲动控制同步下降。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "后半夜睡眠碎片化、脱水头痛与次日反跳焦虑",
+            "description": "虽缩短入睡时间，但代谢后触发交感反跳致早醒、心悸与情绪低落。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "共济失调、记忆断片（Blackout）与胃黏膜刺激",
+            "description": "高浓度阻断海马长时程增强导致顺行性片段失忆。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "急性酒精中毒、联合用药呼吸抑制与长期肝/神经/成瘾损害",
+            "description": "东亚 ALDH2 缺陷者（喝酒脸红）患食管癌与心血管损伤风险显著升高。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2E1",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "CNS_DEPRESSION",
+          "ORTHOSTATIC_HYPOTENSION",
+          "SEIZURE_THRESHOLD_LOWERING"
+        ],
+        "notes": "主要经醇脱氢酶 ADH 零级/米氏消除（次要经 CYP2E1）。急性饮酒与苯二氮䓬、Z-药、阿片、加巴喷丁类叠加极易致过度镇静/呼吸抑制；骤停戒断显著降低癫痫阈值。",
+        "evidenceSourceId": "ev-ethanol-pk"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-ethanol-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Holford NH, Clinical Pharmacokinetics of Ethanol (Clin Pharmacokinet 1987); Jones AW, Evidence-based Survey of the Elimination Rates of Ethanol (Forensic Sci Int 2010).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Holford+clinical+pharmacokinetics+of+ethanol+Michaelis+Menten",
+          "license": "Academic Reference"
+        },
+        {
+          "id": "ev-ethanol-tox",
+          "section": "TOXICOLOGY",
+          "citation": "NIAAA Alcohol-Medication Interactions Clinical Reference; WHO Global Status Report on Alcohol and Health.",
+          "url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/harmful-interactions-mixing-alcohol-with-medicines",
+          "license": "Public Domain (US Government)"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-ethanol-oral-mm",
+          "route": "ORAL",
+          "formulation": "饮品口服（Michaelis-Menten 饱和消除模型，剂量按纯乙醇 mg 计：1 标准杯 = 14000 mg）",
+          "v1Liters": 45.0,
+          "clLitersPerHour": 0.35,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": false,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 2.8,
+          "bioavailabilityF": 0.9,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": {
+            "vmaxMgPerHour": 8000.0,
+            "kmMgPerLiter": 100.0
+          },
+          "nca": {
+            "halfLifeHours": 1.8,
+            "tmaxHours": 0.7,
+            "referenceDoseMg": 14000.0,
+            "referenceCmax": 220.0,
+            "referenceAucInf": null,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 22.0,
+            "v1CvPercent": 18.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-ethanol-pk",
+          "notes": "采用经典 Michaelis-Menten 非线性消除模型（Vmax = 8000 mg/h ≈ 8 g/h，Km = 100 mg/L ≈ 0.01% BAC，加微量肾/肺线性消除 0.35 L/h）。记录剂量请按纯乙醇 mg（1 罐 330 mL 5% 啤酒 ≈ 13,000 mg）；输出浓度 mg/L 除以 10,000 即为 BAC 百分比（如 800 mg/L = 0.08% BAC = 80 mg/dL）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-theobromine",
+      "displayName": "可可碱",
+      "genericName": "theobromine",
+      "systematicName": "3,7-dimethylpurine-2,6-dione",
+      "casNumber": "83-67-0",
+      "dosageForm": "黑巧克力 / 可可粉 / 膳食补充剂（50 g 70% 黑巧克力约含可可碱 300–450 mg）",
+      "aliases": [
+        {
+          "alias": "柯柯豆碱",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Theobromine",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "3,7-二甲基黄嘌呤",
+          "type": "LOCALIZED",
+          "language": "zh"
+        }
+      ],
+      "activityClasses": [
+        "日常精神活性物",
+        "黄嘌呤类"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n可可碱是可可与黑巧克力中的最主要甲基黄嘌呤生物碱（同时也是咖啡因在体内的次要代谢物）。其对中枢腺苷 A1/A2A 受体的亲和力弱于咖啡因约 5–10 倍，同时温和抑制磷酸二酯酶（PDE），因此表现出**更温和、更偏心血管舒张与支气管舒张的平缓提神效应**，极少诱发咖啡因式的剧烈紧张或手抖。\n\n## 药代动力学与代谢\n- **较长半衰期**：口服吸收近完全（F > 90%），Tmax 约 2.0–2.5 h，分布于全身水分（Vd ≈ 0.75 L/kg ≈ 52 L）；主要经 **CYP1A2**（占主要）与 CYP2E1 代谢，消除半衰期约 **7–10 h**（显著长于咖啡因！）。",
+        "targets": [
+          {
+            "name": "Adenosine A1 / A2A Receptors",
+            "type": "Receptor",
+            "action": "Weak Antagonist",
+            "affinity": "Ki ≈ 50–150 uM"
+          },
+          {
+            "name": "Phosphodiesterase (PDE)",
+            "type": "Enzyme",
+            "action": "Weak Non-selective Inhibitor",
+            "affinity": "uM–mM range"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **人类安全性极高**：人类代谢可可碱高效，常规膳食摄入安全边界极宽；仅大剂量（>1,000 mg）偶致轻度恶心、心率增快、出汗、头痛或睡眠变浅（因半衰期长达 7–10 h，晚间大量食用高纯黑巧仍可能轻度影响敏感者睡眠）。\n- **伴侣动物剧毒警示**：犬猫缺乏代谢可可碱的能力，**巧克力对狗和猫具有致命心脏与神经毒性**。"
+      },
+      "effects": {
+        "markdown": "温和、持久、低焦虑感的天然甲基黄嘌呤，贡献于黑巧克力的轻度愉悦、舒张血管与柔和提神感。",
+        "entries": [
+          {
+            "category": "SUBJECTIVE",
+            "name": "平缓提神、轻度心境愉悦与温暖舒张感",
+            "description": "相较咖啡因几乎不引起急促心慌或“断崖疲惫”。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "高剂量胃酸反流、轻度心悸、头痛与浅睡",
+            "description": "松弛食管下括约肌可加重胃食管反流；晚间大量进食高浓度黑巧可轻度干扰入睡。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "人类急性毒性极低（但对宠物犬猫剧毒）",
+            "description": "成人常规饮食难以达到中毒阈值。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP1A2",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.75
+          },
+          {
+            "enzyme": "CYP2E1",
+            "role": "MINOR",
+            "isProdrugActivation": false,
+            "fm": 0.15
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "黄嘌呤类，主要经 CYP1A2 脱甲基清除；强 CYP1A2 抑制剂（如氟伏沙明）可显著延长其清除。",
+        "evidenceSourceId": "ev-theobromine-pk"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-theobromine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Tarka SM Jr et al., Theobromine Kinetics and Metabolic Disposition in Man (Clin Pharmacol Ther 1983); Baggott MJ et al. (Psychopharmacology 2013).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=theobromine+pharmacokinetics+human+half-life+Tarka",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-theobromine-oral-ir",
+          "route": "ORAL",
+          "formulation": "口服膳食 / 胶囊（成人）",
+          "v1Liters": 52.0,
+          "clLitersPerHour": 4.9,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.2,
+          "bioavailabilityF": 0.92,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 7.4,
+            "tmaxHours": 2.3,
+            "referenceDoseMg": 500.0,
+            "referenceCmax": 7.8,
+            "referenceAucInf": 102.0,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 30.0,
+            "v1CvPercent": 22.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-theobromine-pk",
+          "notes": "500 mg 单次口服典型参数（Cmax ≈ 7.5–9 mg/L，Tmax ≈ 2–2.5 h，t1/2 ≈ 7.4 h）；与黑巧克力的脂肪基质同服时吸收会略有延缓。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-taurine",
+      "displayName": "牛磺酸",
+      "genericName": "taurine",
+      "systematicName": "2-aminoethanesulfonic acid",
+      "casNumber": "107-35-7",
+      "dosageForm": "能量饮料（每罐通常含 1000 mg）/ 口服胶囊与粉剂（常见补充剂 500–2000 mg）",
+      "aliases": [
+        {
+          "alias": "2-氨基乙磺酸",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "Taurine",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "日常精神活性物",
+        "膳食补充剂/氨基酸"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n牛磺酸是人体内源性高丰度含硫 β-氨基酸（脑、视网膜与心肌含量极高），广泛添加于功能能量饮料中。其在中枢神经系统并非兴奋剂，反而作为 **甘氨酸受体（GlyR）与 GABAA 受体（含 δ 亚基）的弱激动剂** 以及细胞渗透压/钙稳态调节剂，发挥神经抑制稳态、抗氧化及缓解高剂量咖啡因心悸紧张的辅助缓冲作用。\n\n## 药代动力学与代谢\n- **快速达峰与肾脏稳态排泄**：空腹口服 Tmax 约 **1.2–1.8 h**（4 g 单剂 Cmax 约 86 mg/L），血浆分布容积 ~30 L，CL/F ≈ 21 L/h，血浆消除半衰期仅 **1.0 h**，多余牛磺酸几乎全部以原形经肾排泄（部分参与胆汁酸结合）。",
+        "targets": [
+          {
+            "name": "Glycine Receptor (GlyR)",
+            "type": "Ion Channel",
+            "action": "Weak Agonist",
+            "affinity": "EC50 ≈ 0.5–1 mM"
+          },
+          {
+            "name": "GABAA Receptor (Extrasynaptic δ-containing)",
+            "type": "Ion Channel",
+            "action": "Weak Agonist",
+            "affinity": "uM–mM range"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- **极高安全性**：EFSA 评估常规补充剂及能量饮料中的牛磺酸本身毒性极低（每日 3–6 g 长期研究耐受良好）。\n- **能量饮料混淆警示**：饮用功能饮料后出现的心悸、失眠或焦虑通常源于其中伴随的**高剂量咖啡因与糖分**，而非牛磺酸本身；重度肾功能不全者避免盲目大剂量补充。"
+      },
+      "effects": {
+        "markdown": "常见于能量饮料和运动补剂的温和神经稳态/渗透压调节成分，单独服用通常无明显主观兴奋感，反而偏轻度平静与抗疲劳支持。",
+        "entries": [
+          {
+            "category": "SUBJECTIVE",
+            "name": "温和抗疲劳与缓冲咖啡因焦躁",
+            "description": "单服主观体感极轻微，联用咖啡因时有助于减少部分人的心慌紧绷感。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "大剂量偶见轻度胃部不适",
+            "description": "常规 500–2000 mg 剂量几乎无明显不良反应。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "急性毒性极低",
+            "description": "主要经肾清除，肾衰患者勿超量摄入。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [],
+        "modifiers": [],
+        "pdRiskTags": [],
+        "notes": "内源性含硫氨基酸，主要经肾脏原形排泄，无已知临床显著 CYP 相互作用。",
+        "evidenceSourceId": "ev-taurine-pk"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-taurine-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Ghandforoush-Sattari M et al., Pharmacokinetics of Oral Taurine in Healthy Volunteers (J Amino Acids 2010).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22312456/",
+          "license": "CC BY (Open Access)"
+        },
+        {
+          "id": "ev-taurine-efsa",
+          "section": "TOXICOLOGY",
+          "citation": "EFSA Panel on Food Additives: Scientific Opinion on the Use of Taurine and D-Glucurono-gamma-lactone as Constituents of Energy Drinks (2009).",
+          "url": "https://www.efsa.europa.eu/en/efsajournal/pub/935",
+          "license": "Open Access"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-taurine-oral-ir",
+          "route": "ORAL",
+          "formulation": "能量饮料 / 口服胶囊（空腹成人）",
+          "v1Liters": 31.0,
+          "clLitersPerHour": 21.1,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.9,
+          "bioavailabilityF": 0.85,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 1.02,
+            "tmaxHours": 1.3,
+            "referenceDoseMg": 4000.0,
+            "referenceCmax": 55.0,
+            "referenceAucInf": 190.0,
+            "concentrationUnit": "mg/L"
+          },
+          "iiv": {
+            "clCvPercent": 35.0,
+            "v1CvPercent": 28.0,
+            "kaCvPercent": 45.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-taurine-pk",
+          "notes": "基于人体单次 4 g 口服药代研究（Ghandforoush-Sattari 2010：CL/F ≈ 21.1 L/h，t1/2 ≈ 1.0 h，Tmax ≈ 1.3–1.5 h）；人体基线内源性血浆牛磺酸约 5–10 mg/L，本模型模拟外源性增量。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-arecoline",
+      "displayName": "槟榔碱",
+      "genericName": "arecoline",
+      "systematicName": "methyl 1-methyl-3,6-dihydro-2H-pyridine-5-carboxylate",
+      "casNumber": "63-75-2",
+      "dosageForm": "咀嚼槟榔果（每颗咀嚼槟榔约含槟榔碱 2–10 mg，口腔黏膜快速吸收）",
+      "aliases": [
+        {
+          "alias": "槟榔素",
+          "type": "COMMON",
+          "language": "zh"
+        },
+        {
+          "alias": "Arecoline",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "Betel Nut Alkaloid",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "日常精神活性物",
+        "毒蕈碱受体激动剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n槟榔碱是槟榔果（*Areca catechu*）中最主要的精神活性吡啶生物碱，作为非选择性 **毒蕈碱型乙酰胆碱受体（M1–M5）完全/部分激动剂** 及弱效 **烟碱型受体（nAChR）激动剂**，通过口腔黏膜迅速吸收入脑，产生短暂提神、温热发汗、心率增快、流涎及轻度欣快感。\n\n## 药代动力学与代谢\n- **极速黏膜吸收与超短半衰期**：咀嚼时在碱性石灰环境下大量游离经口腔黏膜快速入血（Tmax 约 10–30 min），随即被血浆与肝脏羧酸酯酶极快水解为槟榔次碱（Arecaidine）等代谢物，原药消除半衰期极短（仅 **0.2–0.8 h**）。",
+        "targets": [
+          {
+            "name": "Muscarinic ACh Receptors (M1 / M2 / M3)",
+            "type": "Receptor",
+            "action": "Agonist",
+            "affinity": "Ki ≈ 100–500 nM"
+          },
+          {
+            "name": "Nicotinic ACh Receptors (α4β2 / α7)",
+            "type": "Ion Channel",
+            "action": "Weak Partial Agonist",
+            "affinity": "uM range"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（WHO / IARC 1 类致癌物高危警示！）\n- **明确口腔致癌与口腔黏膜下纤维化（OSF）**：世界卫生组织国际癌症研究机构（IARC）将槟榔果列为 **1 类明确致癌物**，槟榔碱经亚硝化生成强致癌亚硝胺，长期咀嚼极易诱发不可逆的口腔黏膜下纤维化（张口受限）及**口腔鳞状细胞癌**！\n- **精神科药物冲突**：强效胆碱能激动可**直接拮抗苯海索等抗胆碱药疗效、诱发或加重抗精神病药所致锥体外系反应（EPS/震颤僵硬）**；并可诱发支气管哮喘发作、心悸胸闷及精神依赖。"
+      },
+      "effects": {
+        "markdown": "亚太及中国南方高频日常咀嚼精神活性物；起效迅猛但持续极短、成瘾性强且具极高口腔致癌风险，精神科服药期间记录有助于排查 EPS 波动与心血管不适。",
+        "entries": [
+          {
+            "category": "SUBJECTIVE",
+            "name": "瞬间提神、面部发热发汗、胸口微紧与唾液增多",
+            "description": "咀嚼数分钟内出现强烈胆碱能与交感复合体感，持续约 20–40 分钟。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "心悸、头晕、恶心、咽喉紧缩感与口腔黏膜灼痛",
+            "description": "初次咀嚼者常感明显胸闷发慌（“醉槟榔”）。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "口腔癌（1 类致癌）、口腔纤维化、哮喘诱发与加重 EPS",
+            "description": "强烈建议戒除槟榔咀嚼习惯。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CES1",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.7
+          }
+        ],
+        "modifiers": [],
+        "pdRiskTags": [
+          "OTHER"
+        ],
+        "notes": "主要经羧酸酯酶水解为槟榔次碱；具拟胆碱（毒蕈碱激动）效应，与抗胆碱药（苯海索/三环类/苯海拉明）存在药效拮抗。",
+        "evidenceSourceId": "ev-arecoline-iarc"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-arecoline-iarc",
+          "section": "TOXICOLOGY",
+          "citation": "IARC Monographs Vol. 85 & Vol. 100E: Betel-quid and Areca-nut Chewing (Group 1 Carcinogen).",
+          "url": "https://publications.iarc.fr/",
+          "license": "WHO Public Health Reference"
+        },
+        {
+          "id": "ev-arecoline-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Liu YJ et al., Pharmacology, Toxicology and Pharmacokinetics of Arecoline (J Ethnopharmacol / PubMed Review).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=arecoline+pharmacokinetics+human+chewing+half-life",
+          "license": "Academic Reference"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-arecoline-sublingual-chew",
+          "route": "SUBLINGUAL",
+          "formulation": "咀嚼口腔黏膜吸收（按单颗约 5 mg 槟榔碱估算）",
+          "v1Liters": 200.0,
+          "clLitersPerHour": 260.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 6.0,
+          "bioavailabilityF": 0.6,
+          "lagTimeHours": null,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 0.53,
+            "tmaxHours": 0.35,
+            "referenceDoseMg": 5.0,
+            "referenceCmax": 16.0,
+            "referenceAucInf": 19.2,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 50.0,
+            "v1CvPercent": 45.0,
+            "kaCvPercent": 55.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-arecoline-pk",
+          "notes": "咀嚼口腔黏膜快速吸收近似模型（Tmax ≈ 15–25 min，原药经酯酶迅速水解 t1/2 ≈ 0.5 h）；实际单颗槟榔果含碱量波动较大（2–10 mg）。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-cannabidiol",
+      "displayName": "大麻二酚 (CBD)",
+      "genericName": "cannabidiol",
+      "systematicName": "2-[(1R,6R)-3-methyl-6-prop-1-en-2-ylcyclohex-2-en-1-yl]-5-pentylbenzene-1,3-diol",
+      "casNumber": "13956-29-1",
+      "dosageForm": "口服油滴剂 / 软胶囊 / 处方口服液（Epidiolex，注意各地严格法律合规性）",
+      "aliases": [
+        {
+          "alias": "CBD",
+          "type": "ABBREVIATION",
+          "language": "en"
+        },
+        {
+          "alias": "Epidiolex",
+          "type": "BRAND",
+          "language": "en"
+        },
+        {
+          "alias": "Cannabidiol",
+          "type": "COMMON",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "日常精神活性物",
+        "抗癫痫药",
+        "大麻素调节剂"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n大麻二酚（**CBD**）是大麻植物中的**非致醉（无 THC 致幻欣快感）**核心植物大麻素。不同于 THC 激动 CB1 受体，CBD 是 **CB1 受体负向变构调节剂**，同时作用于 **5-HT1A 受体（部分激动/增强）**、**GPR55 拮抗**、**TRPV1 通道脱敏**及腺苷再摄取抑制。高纯处方制剂（Epidiolex）获 FDA 批准用于难治性儿童癫痫（Dravet / Lennox-Gastaut 综合征），海外低中剂量常被用作日常抗焦虑/助眠补充剂。\n\n## 药代动力学与代谢（极强食物效应与重要 CYP 抑制！）\n- **极低空腹生物利用度与 4–5 倍高脂餐增效**：口服空腹首过代谢剧烈，生物利用度仅 **~6%–10%**；**与高脂餐同服可使 Cmax 与 AUC 飙升 4–5 倍**！极高亲脂性导致分布容积巨大（V/F 达数千升），多次给药在脂肪蓄积后消除半衰期可达 **24–60 h**。\n- **强效抑制 CYP2C19 与中度抑制 CYP3A4 / UGT**：可使 **氯巴占活性代谢物（N-去甲氯巴占）暴升 3 倍**，并显著升高 **西酞普兰/艾司西酞普兰、舍曲林、地西泮、奥美拉唑、华法林、他克莫司** 等经 CYP2C19/3A4 代谢药物的血药浓度！",
+        "targets": [
+          {
+            "name": "GPR55 Receptor",
+            "type": "Receptor",
+            "action": "Antagonist",
+            "affinity": "IC50 ≈ 445 nM"
+          },
+          {
+            "name": "CB1 Receptor (CNR1)",
+            "type": "Receptor",
+            "action": "Negative Allosteric Modulator",
+            "affinity": "Modulatory uM range"
+          },
+          {
+            "name": "5-HT1A Receptor",
+            "type": "Receptor",
+            "action": "Partial Agonist / Positive Modulator",
+            "affinity": "uM range"
+          },
+          {
+            "name": "TRPV1 Channel",
+            "type": "Ion Channel",
+            "action": "Agonist / Desensitizer",
+            "affinity": "EC50 ≈ 1–3.5 uM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界（法律合规与肝酶警示）\n- **法律合规提示**：CBD 在全球各法域监管差异极大（例如在中国大陆属严格管控成分，禁止用于食品及化妆品，仅极少数地区允许特定合规医疗或补充剂用途），务必严格遵守所在地法律法规。\n- **与丙戊酸合用致肝酶飙升**：高剂量处方 CBD 具剂量相关性转氨酶升高风险，**与丙戊酸联用时肝损伤发生率骤增**，必须严密监测肝功。\n- **强 CYP2C19 相互作用**：正在服用艾司西酞普兰、舍曲林、氯巴占、地西泮或抗凝药者，合用 CBD 易致合用药物蓄积镇静或毒性；非处方油剂亦需警惕混有未标示 THC 导致药检阳性或焦虑诱发。"
+      },
+      "effects": {
+        "markdown": "非致醉大麻素，海外高频用于日常放松/睡眠辅助及处方难治性癫痫，但在精神科最需警惕其对 CYP2C19/3A4 药物（SSRI、苯二氮䓬）及丙戊酸肝功的显著干扰。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "难治性癫痫控制（高剂量处方）与轻度放松减压",
+            "description": "处方级高剂量明确减少 Dravet/LGS 癫痫发作；中低剂量在海外常用于缓解紧张与辅助睡眠。"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "无致幻感的轻度躯体松弛或嗜睡",
+            "description": "不会产生 THC 样“上头/醉态”，中高剂量多感困倦放松。"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "嗜睡、腹泻、食欲下降、疲劳与口干",
+            "description": "高剂量处方用药常见胃肠不适与转氨酶升高。"
+          },
+          {
+            "category": "TOXIC",
+            "name": "肝酶升高（联用丙戊酸尤甚）与 CYP2C19 合并用药蓄积",
+            "description": "与氯巴占、苯二氮䓬或酒精同服显著加重过度镇静。"
+          }
+        ]
+      },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2C19",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.45
+          },
+          {
+            "enzyme": "CYP3A4",
+            "role": "MAJOR",
+            "isProdrugActivation": false,
+            "fm": 0.35
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP2C19",
+            "action": "STRONG_INHIBITOR",
+            "foldEffect": 0.2
+          },
+          {
+            "enzyme": "CYP1A2",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.45
+          },
+          {
+            "enzyme": "UGT2B7",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.55
+          },
+          {
+            "enzyme": "UGT1A9",
+            "action": "MODERATE_INHIBITOR",
+            "foldEffect": 0.55
+          }
+        ],
+        "pdRiskTags": [
+          "CNS_DEPRESSION"
+        ],
+        "notes": "FDA 标示强效 CYP2C19 抑制剂及中度 CYP1A2/UGT 抑制剂：可显著升高地西泮、艾司西酞普兰、氯氮平、咖啡因等浓度；与丙戊酸联用需监测转氨酶升高风险。",
+        "evidenceSourceId": "ev-cbd-fda"
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-cbd-fda",
+          "section": "GENERAL",
+          "citation": "FDA Prescribing Information: Epidiolex (cannabidiol) oral solution.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=epidiolex+cannabidiol",
+          "license": "Public Domain (US Government)"
+        },
+        {
+          "id": "ev-cbd-pk",
+          "section": "PHARMACOLOGY",
+          "citation": "Millar SA et al., A Systematic Review on the Pharmacokinetics of Cannabidiol in Humans (Front Pharmacol 2018); Taylor et al. (CNS Drugs 2018).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30534073/",
+          "license": "CC BY 4.0"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-cannabidiol-oral-fed",
+          "route": "ORAL",
+          "formulation": "口服油剂 / 胶囊（随常规餐服，成人单次近似）",
+          "v1Liters": 6500.0,
+          "clLitersPerHour": 300.0,
+          "v2Liters": null,
+          "q2LitersPerHour": null,
+          "v3Liters": null,
+          "q3LitersPerHour": null,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 0.9,
+          "bioavailabilityF": 0.15,
+          "lagTimeHours": 0.25,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": null,
+          "nonlinear": null,
+          "nca": {
+            "halfLifeHours": 15.0,
+            "tmaxHours": 3.5,
+            "referenceDoseMg": 100.0,
+            "referenceCmax": 13.0,
+            "referenceAucInf": 333.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 65.0,
+            "v1CvPercent": 60.0,
+            "kaCvPercent": 55.0,
+            "q2CvPercent": null,
+            "v2CvPercent": null
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-cbd-pk",
+          "notes": "随常规餐单次口服近似参数（F 随餐约 15%–20%，空腹仅 ~6%）；长期连续服用因脂肪深度蓄积终末半衰期可延至 30–60 h。"
+        }
+      ]
+    }
+  ]
+}

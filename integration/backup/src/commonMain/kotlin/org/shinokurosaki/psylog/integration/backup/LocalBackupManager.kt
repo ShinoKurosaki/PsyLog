@@ -10,7 +10,10 @@ import org.shinokurosaki.psylog.integration.drugcatalog.CatalogDrugDto
 import org.shinokurosaki.psylog.integration.drugcatalog.CatalogImportPackage
 import org.shinokurosaki.psylog.integration.drugcatalog.DrugAliasDto
 import org.shinokurosaki.psylog.integration.drugcatalog.DrugCatalogJsonImporter
+import org.shinokurosaki.psylog.integration.drugcatalog.DrugDdiProfileDto
 import org.shinokurosaki.psylog.integration.drugcatalog.DrugEffectDto
+import org.shinokurosaki.psylog.integration.drugcatalog.DrugEnzymeModifierDto
+import org.shinokurosaki.psylog.integration.drugcatalog.DrugEnzymeSubstrateDto
 import org.shinokurosaki.psylog.integration.drugcatalog.DrugTargetDto
 import org.shinokurosaki.psylog.integration.drugcatalog.EffectsDto
 import org.shinokurosaki.psylog.integration.drugcatalog.EvidenceSourceDto
@@ -234,6 +237,19 @@ class LocalBackupManager(
                         DrugEffectDto(it.category.name, it.name, it.description)
                     }
                 ),
+                ddiProfile = drug.ddiProfile?.takeIf { !it.isEmpty() }?.let { ddi ->
+                    DrugDdiProfileDto(
+                        substrates = ddi.substrates.map {
+                            DrugEnzymeSubstrateDto(it.enzyme, it.fm, it.role.name, it.isProdrugActivation)
+                        },
+                        modifiers = ddi.modifiers.map {
+                            DrugEnzymeModifierDto(it.enzyme, it.action.name, it.kiMgPerLiter, it.foldEffect)
+                        },
+                        pdRiskTags = ddi.pdRiskTags.map { it.name },
+                        evidenceSourceId = ddi.evidenceSourceId?.value,
+                        notes = ddi.notes
+                    )
+                },
                 evidenceSources = drug.evidenceSources.map {
                     EvidenceSourceDto(it.id.value, it.section.name, it.citation, it.url, it.license)
                 },

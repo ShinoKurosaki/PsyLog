@@ -80,6 +80,36 @@
           }
         ]
       },
+      "ddiProfile": {
+        "substrates": [
+          {
+            "enzyme": "CYP2D6",
+            "fm": 0.65,
+            "role": "MAJOR",
+            "isProdrugActivation": false
+          },
+          {
+            "enzyme": "CYP3A4",
+            "fm": 0.25,
+            "role": "MINOR",
+            "isProdrugActivation": false
+          }
+        ],
+        "modifiers": [
+          {
+            "enzyme": "CYP1A2",
+            "action": "STRONG_INHIBITOR",
+            "kiMgPerLiter": 0.04,
+            "foldEffect": 0.15
+          }
+        ],
+        "pdRiskTags": [
+          "SEROTONERGIC",
+          "QTC_PROLONGATION"
+        ],
+        "evidenceSourceId": "ev-example-pk-001",
+        "notes": "可选字段：substrates（底物酶与代谢占比 fm）、modifiers（酶抑/酶诱强度、可选 Ki mg/L 或 foldEffect）、pdRiskTags（药效风险叠加标签）。"
+      },
       "evidenceSources": [
         {
           "id": "ev-example-001",

@@ -346,6 +346,7 @@ class SqlDelightPkProfileRepository(
         normalized.contains("xl") || normalized.contains("24") || normalized.contains("控释") -> "XL"
         normalized.contains("sr") || normalized.contains("12") -> "SR"
         normalized.contains("lai") || normalized.contains("油剂") || normalized.contains("长效") -> "LAI"
+        normalized.contains("鼻") || normalized.contains("nasal") -> "NASAL"
         normalized.contains("xr") || normalized.contains("er") || normalized.contains("cr") || normalized.contains("缓释") -> "ER"
         normalized.contains("dr") || normalized.contains("肠溶") -> "DR"
         normalized.contains("ir") || normalized.contains("速释") || normalized.contains("普通") || normalized.contains("口崩") -> "IR"

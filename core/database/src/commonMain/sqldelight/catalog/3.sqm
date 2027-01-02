@@ -1,0 +1,1 @@
+ALTER TABLE drug ADD COLUMN ddi_profile_json TEXT;
