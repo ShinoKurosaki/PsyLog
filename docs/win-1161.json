@@ -1,0 +1,156 @@
+{
+      "id": "catalog-methiodone",
+      "displayName": "WIN-1161-3",
+      "genericName": "methiodone",
+      "systematicName": "4-(ethylsulfonyl)-N,N-dimethyl-4,4-diphenylbutan-2-amine",
+      "casNumber": "114538-73-7",
+      "dosageForm": "口服片剂 / 缓释制剂",
+      "aliases": [
+        {
+          "alias": "商品名示例",
+          "type": "BRAND",
+          "language": "zh"
+        },
+        {
+          "alias": "Common Alias",
+          "type": "COMMON",
+          "language": "en"
+        },
+        {
+          "alias": "中文通用名别名",
+          "type": "LOCALIZED",
+          "language": "zh"
+        },
+        {
+          "alias": "EXA",
+          "type": "ABBREVIATION",
+          "language": "en"
+        }
+      ],
+      "activityClasses": [
+        "活性分类示例 1",
+        "活性分类示例 2"
+      ],
+      "pharmacology": {
+        "markdown": "## 作用机制\n在此使用 **Markdown** 编写药理学说明、代谢途径（如 CYP 酶系）、蛋白结合率及组织分布特征。",
+        "targets": [
+          {
+            "name": "Target-Alpha",
+            "type": "Receptor",
+            "action": "Partial Agonist",
+            "affinity": "Ki = 4.2 nM"
+          },
+          {
+            "name": "Target-Beta",
+            "type": "Transporter",
+            "action": "Inhibitor",
+            "affinity": "IC50 = 18 nM"
+          }
+        ]
+      },
+      "toxicology": {
+        "markdown": "## 毒理学与安全边界\n- 常见过量体征与监测要点\n- 禁忌症与重要相互作用说明"
+      },
+      "effects": {
+        "markdown": "整体效应特征与起效/维持/消退观察摘要。",
+        "entries": [
+          {
+            "category": "THERAPEUTIC",
+            "name": "预期治疗效应示例",
+            "description": "对应效应说明"
+          },
+          {
+            "category": "SUBJECTIVE",
+            "name": "常见主观体感示例",
+            "description": "对应体感说明"
+          },
+          {
+            "category": "ADVERSE",
+            "name": "常见不良反应示例",
+            "description": "对应不良反应说明"
+          },
+          {
+            "category": "TOXIC",
+            "name": "高剂量毒性风险示例",
+            "description": "对应毒性警示说明"
+          }
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "ev-example-001",
+          "section": "GENERAL",
+          "citation": "Author et al., Example Pharmacology Monograph (2025)",
+          "url": "https://example.org/monograph",
+          "license": "CC BY 4.0"
+        },
+        {
+          "id": "ev-example-pk-001",
+          "section": "PHARMACOLOGY",
+          "citation": "Author et al., Population Pharmacokinetics Study (2025)",
+          "url": "https://example.org/poppk",
+          "license": "CC BY 4.0"
+        },
+        {
+          "id": "ev-example-tox-001",
+          "section": "TOXICOLOGY",
+          "citation": "Example Toxicology Reference (2025)",
+          "url": "https://example.org/tox",
+          "license": "CC0"
+        },
+        {
+          "id": "ev-example-eff-001",
+          "section": "EFFECTS",
+          "citation": "Example Clinical Effects Review (2025)",
+          "url": "https://example.org/effects",
+          "license": "CC BY 4.0"
+        }
+      ],
+      "pkProfiles": [
+        {
+          "id": "pk-example-oral-poppk",
+          "route": "ORAL",
+          "formulation": "普通片剂（PopPK 完整参数示例）",
+          "v1Liters": 42.0,
+          "clLitersPerHour": 5.2,
+          "v2Liters": 65.0,
+          "q2LitersPerHour": 8.0,
+          "v3Liters": 120.0,
+          "q3LitersPerHour": 1.8,
+          "isApparentOverF": true,
+          "absorptionModel": "FIRST_ORDER",
+          "kaPerHour": 1.35,
+          "bioavailabilityF": 0.85,
+          "lagTimeHours": 0.25,
+          "infusionDurationHours": null,
+          "transitCount": null,
+          "transitRatePerHour": null,
+          "metabolite": {
+            "name": "Example-Active-Metabolite",
+            "kMetPerHour": 0.08,
+            "vmLiters": 55.0,
+            "clmLitersPerHour": 3.5
+          },
+          "nonlinear": {
+            "vmaxMgPerHour": 40.0,
+            "kmMgPerLiter": 5.0
+          },
+          "nca": {
+            "halfLifeHours": 14.0,
+            "tmaxHours": 1.8,
+            "referenceDoseMg": 20.0,
+            "referenceCmax": 320.0,
+            "referenceAucInf": 3846.0,
+            "concentrationUnit": "ng/mL"
+          },
+          "iiv": {
+            "clCvPercent": 28.0,
+            "v1CvPercent": 22.0,
+            "kaCvPercent": 35.0,
+            "q2CvPercent": 25.0,
+            "v2CvPercent": 30.0
+          },
+          "referenceWeightKg": 70.0,
+          "evidenceSourceId": "ev-example-pk-001",
+          "notes": "所有高级字段均已列出；不需要某项（如三室、代谢物链、非线性消除）时设为 null 即可。"
+        },

@@ -1,6 +1,6 @@
 {
   "sourceName": "psylog-bundled-catalog",
-  "sourceVersion": "0.1.1",
+  "sourceVersion": "0.1.2",
   "items": [
     {
       "id": "catalog-sertraline",
@@ -2870,7 +2870,7 @@
           "q3LitersPerHour": null,
           "isApparentOverF": true,
           "absorptionModel": "FIRST_ORDER",
-          "kaPerHour": 0.4,
+          "kaPerHour": 0.3,
           "bioavailabilityF": 0.95,
           "lagTimeHours": null,
           "infusionDurationHours": null,
